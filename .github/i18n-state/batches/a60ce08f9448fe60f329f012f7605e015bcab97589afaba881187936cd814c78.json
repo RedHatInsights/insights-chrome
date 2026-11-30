@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "key": "a60ce08f9448fe60f329f012f7605e015bcab97589afaba881187936cd814c78",
+  "phase": "creating",
+  "repository": "RedHatInsights/insights-chrome",
+  "baseRef": "master",
+  "sourceCommit": "a8c801338a7c1a964cd65480d604316bf7c795cb",
+  "sourceDigest": "6dd42803370febfb8d0462f04ccc975d1d7f782228849d781cbd7819d1f7c152",
+  "config": {
+    "projectUid": "LFsYhKphLpXQ0WWa47VZ19",
+    "region": "eu",
+    "sourceCatalog": {
+      "path": "locales/translation-template.json",
+      "filename": "insights-chrome.ui.en.json",
+      "adapter": "formatjs-json",
+      "locale": "en",
+      "useProjectFileImportSettings": true
+    },
+    "targetAdapter": "formatjs-json",
+    "targetLocales": [
+      {
+        "phraseLocale": "fr",
+        "repositoryLocale": "fr",
+        "outputPath": "src/locales/fr.json"
+      },
+      {
+        "phraseLocale": "ja",
+        "repositoryLocale": "ja",
+        "outputPath": "src/locales/ja.json"
+      },
+      {
+        "phraseLocale": "ko",
+        "repositoryLocale": "ko",
+        "outputPath": "src/locales/ko.json"
+      },
+      {
+        "phraseLocale": "zh_cn",
+        "repositoryLocale": "zh-cn",
+        "outputPath": "src/locales/zh-cn.json"
+      }
+    ],
+    "completionPolicy": {
+      "default": "per-locale"
+    }
+  },
+  "createdAt": "2026-11-30T05:27:08.130Z",
+  "jobs": [],
+  "warningCount": 0,
+  "locales": {
+    "fr": {
+      "phase": "pending"
+    },
+    "ja": {
+      "phase": "pending"
+    },
+    "ko": {
+      "phase": "pending"
+    },
+    "zh_cn": {
+      "phase": "pending"
+    }
+  }
+}
