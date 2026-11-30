@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import type { Frame, FullConfig } from '@playwright/test';
+import type { Frame, FullConfig, Request } from '@playwright/test';
 import type { Page } from 'playwright';
 import { login } from '../helpers/auth';
 import { AUTH_TIMEOUT, NAVIGATION_TIMEOUT } from './constants';
@@ -11,8 +11,16 @@ interface NetworkEvent {
   resourceType: string;
   status?: number;
   statusText?: string;
+  elapsedMs?: number;
   responseHeaders?: Record<string, string>;
   error?: string;
+}
+
+interface PendingBootstrapRequest {
+  url: string;
+  method: string;
+  resourceType: string;
+  startedAt: number;
 }
 
 const DIAGNOSTIC_RESPONSE_HEADERS = new Set([
@@ -46,7 +54,30 @@ function redactText(value: string): string {
     .replace(/\bBearer\s+[A-Z0-9._~+/-]+=*/gi, 'Bearer [redacted]')
     .replace(/\beyJ[A-Z0-9_-]{10,}\.[A-Z0-9_-]+\.[A-Z0-9_-]+\b/gi, '[token]')
     .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[email]')
+    .replace(/https?:\/\/[^\s"'<>]+/g, (url) => safeUrl(url))
     .slice(0, 500);
+}
+
+function safeProxyAddress(value?: string): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value.includes('://') ? value : `http://${value}`);
+    return `${url.protocol}//${url.hostname}${url.port ? `:${url.port}` : ''}`;
+  } catch {
+    return '[configured]';
+  }
+}
+
+function noProxyMatches(noProxy: string, hostname: string): boolean {
+  const target = hostname.toLowerCase();
+  return noProxy.split(',').some((rawEntry) => {
+    const entry = rawEntry
+      .trim()
+      .toLowerCase()
+      .replace(/^\*?\./, '')
+      .replace(/:\d+$/, '');
+    return entry === '*' || target === entry || target.endsWith(`.${entry}`);
+  });
 }
 
 async function summarizeFrame(frame: Frame) {
@@ -106,24 +137,52 @@ async function summarizeFrame(frame: Frame) {
   }
 }
 
-async function logPageDiagnostics(page: Page, networkEvents: NetworkEvent[], browserProxyConfigured: boolean) {
+async function logPageDiagnostics(
+  page: Page,
+  networkEvents: NetworkEvent[],
+  pendingBootstrapRequests: Map<Request, PendingBootstrapRequest>,
+  browserConsoleErrors: string[],
+  browserPageErrors: string[],
+  browserProxyConfigured: boolean
+) {
   try {
     const frames = await Promise.all(page.frames().slice(0, 5).map(summarizeFrame));
-    const proxyEnvironmentConfigured = ['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy'].some((name) =>
-      Boolean(process.env[name])
-    );
     const noProxy = process.env.NO_PROXY || process.env.no_proxy || '';
+    const proxyEnvironment = {
+      http: safeProxyAddress(process.env.HTTP_PROXY || process.env.http_proxy),
+      https: safeProxyAddress(process.env.HTTPS_PROXY || process.env.https_proxy),
+      all: safeProxyAddress(process.env.ALL_PROXY || process.env.all_proxy),
+    };
     console.error(
       'Global setup page diagnostics:',
       JSON.stringify(
         {
-          proxy: {
-            browserProxyConfigured,
-            proxyEnvironmentConfigured,
-            noProxyConfigured: Boolean(noProxy),
-            noProxyEntryCount: noProxy.split(',').filter(Boolean).length,
+          runtime: {
+            node: process.version,
+            platform: `${process.platform}/${process.arch}`,
+            browser: page.context().browser()?.version() || '[unavailable]',
+          },
+          environment: {
+            ci: Boolean(process.env.CI),
+            konfluxRun: Boolean(process.env.KONFLUX_RUN),
+            nodeTlsVerificationDisabled: process.env.NODE_TLS_REJECT_UNAUTHORIZED === '0',
+            playwrightProxyConfigured: browserProxyConfigured,
+            globalSetupExplicitBrowserProxyApplied: false,
+            proxyEnvironment,
+            noProxy: {
+              configured: Boolean(noProxy),
+              entryCount: noProxy.split(',').filter(Boolean).length,
+              bypassesStageFoo: noProxyMatches(noProxy, 'stage.foo.redhat.com'),
+              bypassesConsoleStage: noProxyMatches(noProxy, 'console.stage.redhat.com'),
+            },
           },
           networkEvents,
+          pendingBootstrapRequests: Array.from(pendingBootstrapRequests.values()).map(({ startedAt, ...request }) => ({
+            ...request,
+            elapsedMs: Date.now() - startedAt,
+          })),
+          browserConsoleErrors,
+          browserPageErrors,
           frames,
         },
         null,
@@ -160,22 +219,44 @@ async function globalSetup(config: FullConfig) {
   const networkEvents: NetworkEvent[] = [];
   const recordNetworkEvent = (event: NetworkEvent) => {
     networkEvents.push(event);
-    if (networkEvents.length > 50) networkEvents.shift();
+    if (networkEvents.length > 100) networkEvents.shift();
   };
   const isBootstrapConfigRequest = (url: string) => /(?:sso-config-generated|fed-modules-generated|fed-modules)\.json/.test(url);
+  const requestStartTimes = new WeakMap<Request, number>();
+  const pendingBootstrapRequests = new Map<Request, PendingBootstrapRequest>();
+  const browserConsoleErrors: string[] = [];
+  const browserPageErrors: string[] = [];
+  const recordBrowserError = (errors: string[], message: string) => {
+    errors.push(redactText(message));
+    if (errors.length > 20) errors.shift();
+  };
+  page.on('console', (message) => {
+    if (message.type() === 'error') recordBrowserError(browserConsoleErrors, message.text());
+  });
+  page.on('pageerror', (error) => recordBrowserError(browserPageErrors, error.message));
   page.on('request', (request) => {
+    const startedAt = Date.now();
+    requestStartTimes.set(request, startedAt);
     if (isBootstrapConfigRequest(request.url())) {
-      recordNetworkEvent({
-        kind: 'request',
+      const pending = {
         url: safeUrl(request.url()),
         method: request.method(),
         resourceType: request.resourceType(),
+        startedAt,
+      };
+      pendingBootstrapRequests.set(request, pending);
+      recordNetworkEvent({
+        kind: 'request',
+        url: pending.url,
+        method: pending.method,
+        resourceType: pending.resourceType,
       });
     }
   });
   page.on('response', (response) => {
     const request = response.request();
     if (isBootstrapConfigRequest(response.url()) || request.resourceType() === 'document' || response.status() >= 400) {
+      const startedAt = requestStartTimes.get(request);
       recordNetworkEvent({
         kind: 'response',
         url: safeUrl(response.url()),
@@ -183,17 +264,22 @@ async function globalSetup(config: FullConfig) {
         resourceType: request.resourceType(),
         status: response.status(),
         statusText: response.statusText(),
+        ...(startedAt !== undefined && { elapsedMs: Date.now() - startedAt }),
         responseHeaders: Object.fromEntries(Object.entries(response.headers()).filter(([name]) => DIAGNOSTIC_RESPONSE_HEADERS.has(name.toLowerCase()))),
       });
     }
+    pendingBootstrapRequests.delete(request);
   });
   page.on('requestfailed', (request) => {
+    pendingBootstrapRequests.delete(request);
     if (!request.url().includes('consent.trustarc.com')) {
+      const startedAt = requestStartTimes.get(request);
       recordNetworkEvent({
         kind: 'requestfailed',
         url: safeUrl(request.url()),
         method: request.method(),
         resourceType: request.resourceType(),
+        ...(startedAt !== undefined && { elapsedMs: Date.now() - startedAt }),
         error: redactText(request.failure()?.errorText || 'unknown'),
       });
     }
@@ -212,7 +298,7 @@ async function globalSetup(config: FullConfig) {
     console.log('✓ Authentication state saved with analytics disabled');
   } catch (error) {
     console.error('Global setup failed:', error);
-    await logPageDiagnostics(page, networkEvents, Boolean(config.projects[0].use.proxy));
+    await logPageDiagnostics(page, networkEvents, pendingBootstrapRequests, browserConsoleErrors, browserPageErrors, Boolean(config.projects[0].use.proxy));
     throw error;
   } finally {
     await context.close();
