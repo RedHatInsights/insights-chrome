@@ -10,8 +10,23 @@ interface NetworkEvent {
   method: string;
   resourceType: string;
   status?: number;
+  statusText?: string;
+  responseHeaders?: Record<string, string>;
   error?: string;
 }
+
+const DIAGNOSTIC_RESPONSE_HEADERS = new Set([
+  'content-type',
+  'server',
+  'via',
+  'www-authenticate',
+  'x-cache',
+  'x-rh-edge-cache-status',
+  'x-rh-edge-reference-id',
+  'x-rh-edge-request-id',
+  'x-rh-insights-request-id',
+  'x-request-id',
+]);
 
 function safeUrl(value: string): string {
   try {
@@ -167,6 +182,8 @@ async function globalSetup(config: FullConfig) {
         method: request.method(),
         resourceType: request.resourceType(),
         status: response.status(),
+        statusText: response.statusText(),
+        responseHeaders: Object.fromEntries(Object.entries(response.headers()).filter(([name]) => DIAGNOSTIC_RESPONSE_HEADERS.has(name.toLowerCase()))),
       });
     }
   });
