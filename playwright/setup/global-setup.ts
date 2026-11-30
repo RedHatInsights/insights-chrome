@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import type { FullConfig } from '@playwright/test';
-import { disableCookiePrompt, login } from '@redhat-cloud-services/playwright-test-auth';
+import { login } from '../helpers/auth';
 import { AUTH_TIMEOUT, NAVIGATION_TIMEOUT } from './constants';
 
 async function globalSetup(config: FullConfig) {
@@ -24,31 +24,14 @@ async function globalSetup(config: FullConfig) {
 
   // Set higher timeout for CI environments where network/SSO may be slower
   page.setDefaultTimeout(AUTH_TIMEOUT);
+  page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
 
   try {
-    // Disable cookie prompts before navigation
-    await disableCookiePrompt(page);
+    // Use the repo's auth wrapper, which handles both a direct authenticated
+    // landing and the SSO login form, and disables analytics for test runs.
+    await login(page);
 
-    // Navigate to the application
-    await page.goto(baseURL || '/', { waitUntil: 'load', timeout: NAVIGATION_TIMEOUT });
-
-    const user = process.env.E2E_USER;
-    const password = process.env.E2E_PASSWORD;
-
-    if (!user || !password) {
-      throw new Error('E2E_USER and E2E_PASSWORD environment variables must be set');
-    }
-
-    // Perform login using shared package
-    await login(page, user, password);
-
-    // CRITICAL: Disable analytics for testing (insights-chrome specific)
-    await page.evaluate(() => {
-      localStorage.setItem('chrome:analytics:disable', 'true');
-      localStorage.setItem('chrome:segment:disable', 'true');
-    });
-
-    // Save the authenticated state (including analytics flags)
+    // Save the authenticated state (including analytics flags set by login).
     await context.storageState({ path: storageState as string });
 
     console.log('✓ Authentication state saved with analytics disabled');
