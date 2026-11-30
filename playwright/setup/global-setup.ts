@@ -4,6 +4,15 @@ import type { Page } from 'playwright';
 import { login } from '../helpers/auth';
 import { AUTH_TIMEOUT, NAVIGATION_TIMEOUT } from './constants';
 
+interface NetworkEvent {
+  kind: 'response' | 'requestfailed';
+  url: string;
+  method: string;
+  resourceType: string;
+  status?: number;
+  error?: string;
+}
+
 function safeUrl(value: string): string {
   try {
     const url = new URL(value);
@@ -82,10 +91,30 @@ async function summarizeFrame(frame: Frame) {
   }
 }
 
-async function logPageDiagnostics(page: Page) {
+async function logPageDiagnostics(page: Page, networkEvents: NetworkEvent[], browserProxyConfigured: boolean) {
   try {
     const frames = await Promise.all(page.frames().slice(0, 5).map(summarizeFrame));
-    console.error('Global setup page diagnostics:', JSON.stringify({ frames }, null, 2));
+    const proxyEnvironmentConfigured = ['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'http_proxy', 'https_proxy', 'all_proxy'].some((name) =>
+      Boolean(process.env[name])
+    );
+    const noProxy = process.env.NO_PROXY || process.env.no_proxy || '';
+    console.error(
+      'Global setup page diagnostics:',
+      JSON.stringify(
+        {
+          proxy: {
+            browserProxyConfigured,
+            proxyEnvironmentConfigured,
+            noProxyConfigured: Boolean(noProxy),
+            noProxyEntryCount: noProxy.split(',').filter(Boolean).length,
+          },
+          networkEvents,
+          frames,
+        },
+        null,
+        2
+      )
+    );
   } catch {
     console.error('Global setup page diagnostics unavailable.');
   }
@@ -113,6 +142,34 @@ async function globalSetup(config: FullConfig) {
   // Set higher timeout for CI environments where network/SSO may be slower
   page.setDefaultTimeout(AUTH_TIMEOUT);
   page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
+  const networkEvents: NetworkEvent[] = [];
+  const recordNetworkEvent = (event: NetworkEvent) => {
+    networkEvents.push(event);
+    if (networkEvents.length > 50) networkEvents.shift();
+  };
+  page.on('response', (response) => {
+    const request = response.request();
+    if (request.resourceType() === 'document' || response.status() >= 400) {
+      recordNetworkEvent({
+        kind: 'response',
+        url: safeUrl(response.url()),
+        method: request.method(),
+        resourceType: request.resourceType(),
+        status: response.status(),
+      });
+    }
+  });
+  page.on('requestfailed', (request) => {
+    if (!request.url().includes('consent.trustarc.com')) {
+      recordNetworkEvent({
+        kind: 'requestfailed',
+        url: safeUrl(request.url()),
+        method: request.method(),
+        resourceType: request.resourceType(),
+        error: redactText(request.failure()?.errorText || 'unknown'),
+      });
+    }
+  });
 
   try {
     // Keep authentication routed through ../helpers/auth. Do not replace it
@@ -127,7 +184,7 @@ async function globalSetup(config: FullConfig) {
     console.log('✓ Authentication state saved with analytics disabled');
   } catch (error) {
     console.error('Global setup failed:', error);
-    await logPageDiagnostics(page);
+    await logPageDiagnostics(page, networkEvents, Boolean(config.projects[0].use.proxy));
     throw error;
   } finally {
     await context.close();
