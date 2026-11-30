@@ -5,7 +5,7 @@ import { login } from '../helpers/auth';
 import { AUTH_TIMEOUT, NAVIGATION_TIMEOUT } from './constants';
 
 interface NetworkEvent {
-  kind: 'response' | 'requestfailed';
+  kind: 'request' | 'response' | 'requestfailed';
   url: string;
   method: string;
   resourceType: string;
@@ -147,9 +147,20 @@ async function globalSetup(config: FullConfig) {
     networkEvents.push(event);
     if (networkEvents.length > 50) networkEvents.shift();
   };
+  const isBootstrapConfigRequest = (url: string) => /(?:sso-config-generated|fed-modules-generated|fed-modules)\.json/.test(url);
+  page.on('request', (request) => {
+    if (isBootstrapConfigRequest(request.url())) {
+      recordNetworkEvent({
+        kind: 'request',
+        url: safeUrl(request.url()),
+        method: request.method(),
+        resourceType: request.resourceType(),
+      });
+    }
+  });
   page.on('response', (response) => {
     const request = response.request();
-    if (request.resourceType() === 'document' || response.status() >= 400) {
+    if (isBootstrapConfigRequest(response.url()) || request.resourceType() === 'document' || response.status() >= 400) {
       recordNetworkEvent({
         kind: 'response',
         url: safeUrl(response.url()),
