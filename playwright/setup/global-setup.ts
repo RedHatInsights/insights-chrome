@@ -27,8 +27,10 @@ async function globalSetup(config: FullConfig) {
   page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
 
   try {
-    // Use the repo's auth wrapper, which handles both a direct authenticated
-    // landing and the SSO login form, and disables analytics for test runs.
+    // Keep authentication routed through ../helpers/auth. Do not replace it
+    // with the shared package's login: this wrapper handles Console SSO redirects
+    // and authenticated landings, and disables analytics. Bypassing it has caused
+    // global setup to time out while waiting for the SSO username field.
     await login(page);
 
     // Save the authenticated state (including analytics flags set by login).
