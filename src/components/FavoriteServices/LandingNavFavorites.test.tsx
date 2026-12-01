@@ -16,7 +16,7 @@ jest.mock('../../hooks/useFavoritedServices', () => ({
 
 const SCALPRUM_CONFIG = {};
 
-const favorites = (chrome: { language?: string }) => (
+const favorites = (chrome: { locale?: string; language?: string }) => (
   <ScalprumProvider config={SCALPRUM_CONFIG} api={{ chrome }}>
     <IntlProvider locale="en" messages={{ someTenantId: 'Tenant text', userPreferences: 'Tenant preferences' }}>
       <FormattedMessage id="someTenantId" />
@@ -57,6 +57,20 @@ describe('federated LandingNavFavorites', () => {
       else html.dataset.consoleLanguage = originalConsoleLanguage;
       consoleError.mockRestore();
     }
+  });
+
+  it('uses the French catalog when Chrome reports a French locale', async () => {
+    render(favorites({ locale: 'fr' }));
+    expect(await screen.findByText(frenchCatalog.userPreferences)).toBeInTheDocument();
+  });
+
+  it('prefers Chrome locale over language when both are present', async () => {
+    const { rerender } = render(favorites({ locale: 'fr' }));
+    expect(await screen.findByText(frenchCatalog.userPreferences)).toBeInTheDocument();
+
+    rerender(favorites({ locale: 'en', language: 'fr' }));
+    expect(screen.getByText(englishCatalog.userPreferences)).toBeInTheDocument();
+    expect(screen.queryByText(frenchCatalog.userPreferences)).not.toBeInTheDocument();
   });
 
   it.each([
