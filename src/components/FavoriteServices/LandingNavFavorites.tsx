@@ -9,6 +9,7 @@ import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import messages from '../../locales/Messages';
 import useFavoritedServices from '../../hooks/useFavoritedServices';
+import withChromeIntl from '../ChromeIntlProvider/withChromeIntl';
 import EmptyState from '../FavoriteServices/EmptyState';
 import { getBundleDisplayTitle } from '../../hooks/useBundle';
 import './LandingNavFavorites.scss';
@@ -90,4 +91,4 @@ const LandingNavFavorites = () => {
   );
 };
 
-export default LandingNavFavorites;
+export default withChromeIntl(LandingNavFavorites);
