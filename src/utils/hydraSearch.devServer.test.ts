@@ -13,9 +13,9 @@ describe('hydraSearch on the webpack dev server', () => {
     localStorage.clear();
   });
 
-  it('uses the same-origin /hydra dev server proxy route to avoid the stage lockdown CORS failure', () => {
-    expect(getHydraSearchBaseUrl().toString()).toBe('https://stage.foo.redhat.com:1337/hydra/rest/search/platform/portal');
-    expect(buildHydraSearchUrl('inventory').origin).toBe('https://stage.foo.redhat.com:1337');
+  it('calls the stage Hydra endpoint directly instead of the dev server origin', () => {
+    expect(getHydraSearchBaseUrl().toString()).toBe('https://access.stage.redhat.com/hydra/rest/search/platform/portal');
+    expect(buildHydraSearchUrl('inventory').origin).toBe('https://access.stage.redhat.com');
   });
 
   it('still honors an explicit endpoint override', () => {

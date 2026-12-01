@@ -111,16 +111,10 @@ function getUrlOverride(): URL | undefined {
   return undefined;
 }
 
-/** The webpack dev server (`*.foo.redhat.com`) proxies `/hydra/rest/search/` to stage through the corp proxy. */
-const isDevServerHost = () => window.location.hostname.endsWith('.foo.redhat.com');
-
 export function getHydraSearchBaseUrl(): URL {
   const override = getUrlOverride();
   if (override) {
     return override;
-  }
-  if (isDevServerHost()) {
-    return new URL(HYDRA_SEARCH_PATH, window.location.origin);
   }
   return new URL(`https://access.${isProd() ? '' : 'stage.'}redhat.com${HYDRA_SEARCH_PATH}`);
 }

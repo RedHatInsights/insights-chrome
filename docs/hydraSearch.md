@@ -56,8 +56,7 @@ localStorage.setItem('chrome:search:hydra:url', 'https://access.redhat.com/hydra
 
 Then reload and use "Search for services". The `chrome.search-query` analytics event includes `source: 'hydra' | 'local'`.
 
-- In local dev (`npm run dev`, `*.foo.redhat.com`) chrome calls `/hydra/rest/search/...` on its own origin. The webpack dev server forwards it to `access.stage.redhat.com` through `squid.corp.redhat.com:3128` (override with `HYDRA_PROXY_URL`), as it does for the rest of console stage. Restart the dev server after pulling this change.
-  - Why: a browser that is not on the corp proxy gets Akamai's "Preprod Lockdown" page from `access.stage.redhat.com`. It answers the CORS preflight with a `403`, which the browser reports as a CORS error. Hydra's own CORS config allows `stage.foo.redhat.com:1337`, `console.stage.redhat.com` and `console.redhat.com`.
+- Requests go straight to `access[.stage].redhat.com`, including in local dev (`*.foo.redhat.com`). Hydra's CORS config allows `stage.foo.redhat.com:1337`, `console.stage.redhat.com` and `console.redhat.com`.
 - Prod (`access.redhat.com`) is reachable without VPN.
 - Command-line check against stage: `curl -x http://squid.corp.redhat.com:3128 'https://access.stage.redhat.com/hydra/rest/search/platform/portal?q=inventory&fq=documentKind:ModuleDefinition&rows=3'`
 
