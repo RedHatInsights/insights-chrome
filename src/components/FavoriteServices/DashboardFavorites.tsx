@@ -5,6 +5,7 @@ import React from 'react';
 import { useIntl } from 'react-intl';
 
 import useFavoritedServices from '../../hooks/useFavoritedServices';
+import withChromeIntl from '../ChromeIntlProvider/withChromeIntl';
 import EmptyState from '../FavoriteServices/EmptyState';
 import { getBundleDisplayTitle } from '../../hooks/useBundle';
 import { Link } from 'react-router-dom';
@@ -51,4 +52,4 @@ const DashboardFavorites = () => {
   );
 };
 
-export default DashboardFavorites;
+export default withChromeIntl(DashboardFavorites);

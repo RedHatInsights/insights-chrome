@@ -13,6 +13,7 @@ import IPWhitelistTable from '../components/Satellite/IPWhitelistTable';
 import { getEnv } from '../utils/common';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import NotFoundRoute from '../components/NotFoundRoute';
+import withChromeIntl from '../components/ChromeIntlProvider/withChromeIntl';
 
 // CLI syntax is copied verbatim and must not be translated.
 const LIST_SATELLITE_ORGANIZATIONS_COMMAND = 'hammer organization list';
@@ -130,4 +131,4 @@ const SatelliteToken: React.FC = () => {
   );
 };
 
-export default SatelliteToken;
+export default withChromeIntl(SatelliteToken);

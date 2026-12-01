@@ -9,6 +9,7 @@ import { useRemoteHook } from '@scalprum/react-core';
 import { getOpenShiftIntercomStore, useOpenShiftIntercomStore } from '../../state/stores/openShiftIntercomStore';
 import './OpenShiftIntercom.scss';
 import { useFlag } from '@unleash/proxy-client-react';
+import withChromeIntl from '../ChromeIntlProvider/withChromeIntl';
 
 // Intercom positioning constants
 const INTERCOM_CONFIG = {
@@ -196,4 +197,4 @@ const OpenShiftIntercomModule: React.FC<OpenShiftIntercomModuleProps> = ({ class
   ) : null;
 };
 
-export default OpenShiftIntercomModule;
+export default withChromeIntl(OpenShiftIntercomModule);
