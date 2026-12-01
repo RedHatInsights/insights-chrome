@@ -230,6 +230,8 @@ export function insertEntry(db: Orama<typeof entrySchema>, entry: SearchEntry) {
 const registeredSearchEntriesAtom = atom(() => new Map<string, SearchEntry>());
 export const insertSearchEntryAtom = atom(null, async (get, _set, entry: SearchEntry) => {
   const snapshot = { ...entry, altTitle: entry.altTitle?.slice() };
+  // Orama generates an id for an empty one, so the registry could not replay it.
+  if (snapshot.id === '') throw new Error('Search entry requires a nonempty id');
   const document = validateSearchEntry(snapshot);
   if (!document) return undefined;
   const entries = get(registeredSearchEntriesAtom);
