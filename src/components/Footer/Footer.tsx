@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 import { Dialog } from '@rhds/elements/react/rh-dialog/rh-dialog.js';
 import { FooterCopyright } from '@rhds/elements/react/rh-footer/rh-footer-copyright.js';
@@ -10,89 +12,85 @@ import CookieConsentElement from './CookieConsentElement';
 import './Footer.scss';
 
 const ChromeFooter = () => {
+  const intl = useIntl();
   return (
     <React.Fragment>
       <Dialog trigger="browser-support-link" variant="small">
-        <h3 slot="header">Browser Support</h3>
-        <p>
-          Red Hat captures and regularly reviews statistical data from our actual web visitors and registered users, rather than generic industry data, to
-          identify the browsers we need to support in alignment with our customers’ needs. Additionally, to safeguard customer data, only browsers which receive
-          security updates from the browser manufacturer are considered for support. We have implemented this policy to ensure that we can provide an excellent
-          experience to a wide user base.
-        </p>
-        <h4>Cookies and Javascript </h4>
-        <p>To successfully interact with our websites and services, your browser must meet the following feature requirements:</p>
+        <h3 slot="header">{intl.formatMessage(messages.browserSupportDialogTitle)}</h3>
+        <p>{intl.formatMessage(messages.browserSupportPolicy)}</p>
+        <h4>{intl.formatMessage(messages.browserCookiesAndJavascriptHeading)}</h4>
+        <p>{intl.formatMessage(messages.browserFeatureRequirements)}</p>
         <ul>
-          <li>The browser must be configured to accept cookies</li>
-          <li>The browser must be configured to execute JavaScript</li>
+          <li>{intl.formatMessage(messages.browserAcceptCookiesRequirement)}</li>
+          <li>{intl.formatMessage(messages.browserExecuteJavascriptRequirement)}</li>
         </ul>
-        <h4>Specific browser support </h4>
-        <p>We validate against and fully support our customers&#39; use of the past two major releases of the following browsers:</p>
+        <h4>{intl.formatMessage(messages.specificBrowserSupportHeading)}</h4>
+        <p>{intl.formatMessage(messages.supportedBrowserReleases)}</p>
         <ul>
-          <li>Mozilla Firefox</li>
-          <li>Google Chrome</li>
-          <li>Apple Safari</li>
-          <li>Microsoft Edge</li>
+          <li>{intl.formatMessage(messages.firefoxProductName)}</li>
+          <li>{intl.formatMessage(messages.chromeBrowserProductName)}</li>
+          <li>{intl.formatMessage(messages.safariProductName)}</li>
+          <li>{intl.formatMessage(messages.edgeProductName)}</li>
         </ul>
       </Dialog>
       <FooterUniversal>
         <h3 slot="links-primary" className="pf-v6-u-w-100 pf-v6-u-pb-md">
-          About
+          {intl.formatMessage(messages.footerAboutHeading)}
         </h3>
         <ul slot="links-primary">
           <li>
-            <a href="https://redhat.com/en/about/company">About Red Hat</a>
+            <a href="https://redhat.com/en/about/company">{intl.formatMessage(messages.footerAboutRedHat)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/jobs">Jobs</a>
+            <a href="https://redhat.com/en/jobs">{intl.formatMessage(messages.footerJobs)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/events">Events</a>
+            <a href="https://redhat.com/en/events">{intl.formatMessage(messages.footerEvents)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/about/office-locations">Locations</a>
+            <a href="https://redhat.com/en/about/office-locations">{intl.formatMessage(messages.footerLocations)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/contact">Contact Red Hat</a>
+            <a href="https://redhat.com/en/contact">{intl.formatMessage(messages.footerContactRedHat)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/blog">Red Hat Blog</a>
+            <a href="https://redhat.com/en/blog">{intl.formatMessage(messages.footerRedHatBlog)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/about/our-culture/inclusion">Inclusion at Red Hat</a>
+            <a href="https://redhat.com/en/about/our-culture/inclusion">{intl.formatMessage(messages.footerInclusion)}</a>
           </li>
           <li>
-            <a href="https://coolstuff.redhat.com/">Cool Stuff Store</a>
+            <a href="https://coolstuff.redhat.com/">{intl.formatMessage(messages.footerCoolStuffStore)}</a>
           </li>
           <li>
-            <a href="https://www.redhat.com/en/summit">Red Hat Summit</a>
+            <a href="https://www.redhat.com/en/summit">{intl.formatMessage(messages.footerRedHatSummit)}</a>
           </li>
         </ul>
         <h3 slot="links-secondary" className="pf-v6-u-w-100 pf-v6-u-pb-md">
-          Privacy and legal
+          {intl.formatMessage(messages.footerPrivacyAndLegalHeading)}
         </h3>
         <ul slot="links-secondary">
           <li>
-            <a href="https://redhat.com/en/about/privacy-policy">Privacy statement</a>
+            <a href="https://redhat.com/en/about/privacy-policy">{intl.formatMessage(messages.footerPrivacyStatement)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/about/terms-use">Terms of use</a>
+            <a href="https://redhat.com/en/about/terms-use">{intl.formatMessage(messages.footerTermsOfUse)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/about/all-policies-guidelines">All policies and guidelines</a>
+            <a href="https://redhat.com/en/about/all-policies-guidelines">{intl.formatMessage(messages.footerPoliciesAndGuidelines)}</a>
           </li>
           <li>
-            <a href="https://redhat.com/en/about/digital-accessibility">Digital accessibility</a>
+            <a href="https://redhat.com/en/about/digital-accessibility">{intl.formatMessage(messages.footerDigitalAccessibility)}</a>
           </li>
           <li>
             <a href="#" id="browser-support-link">
-              Browser support
+              {intl.formatMessage(messages.footerBrowserSupportLink)}
             </a>
           </li>
           <CookieConsentElement />
         </ul>
         <FooterCopyright slot="links-secondary" className="pf-v6-u-pt-md">
-          © 2026 Red Hat
+          {intl.formatMessage(messages.footerCopyright)}
         </FooterCopyright>
       </FooterUniversal>
     </React.Fragment>

@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Menu, MenuContent, MenuGroup, MenuList } from '@patternfly/react-core/dist/dynamic/components/Menu';
 import { Divider } from '@patternfly/react-core/dist/dynamic/components/Divider';
 import { Alert } from '@patternfly/react-core/dist/dynamic/components/Alert';
@@ -14,6 +16,7 @@ type FavoritedBundleProps = {
 };
 
 const FavoriteServicesGallery = ({ favoritedServices }: { favoritedServices: ServiceTileProps[] }) => {
+  const intl = useIntl();
   const bundles: FavoritedBundleProps[] = [];
   favoritedServices.forEach((service) => {
     const newBundleName = bundleMapping[service.pathname.split('/')[1]];
@@ -50,8 +53,10 @@ const FavoriteServicesGallery = ({ favoritedServices }: { favoritedServices: Ser
               ))}
             </MenuContent>
           </Menu>
-          <Alert variant="info" title="Want to add more favorites?" className="pf-v6-u-m-md" isInline>
-            Get quick access to your favorite services. To add more services to your favorites, <ChromeLink href="/allservices">View all services</ChromeLink>
+          <Alert variant="info" title={intl.formatMessage(messages.addMoreFavoriteServicesTitle)} className="pf-v6-u-m-md" isInline>
+            {intl.formatMessage(messages.addMoreFavoriteServicesHint, {
+              AllServicesLink: (chunks) => <ChromeLink href="/allservices">{chunks}</ChromeLink>,
+            })}
           </Alert>
         </>
       )}

@@ -19,7 +19,7 @@ export type BetaInfoModalProps = {
 const BetaInfoModal = ({ isOpen, onClick, onCancel, menuItemClicked }: BetaInfoModalProps) => {
   const intl = useIntl();
   return (
-    <Modal aria-label="Beta info modal" isOpen={isOpen} onClose={onCancel} variant={ModalVariant.medium}>
+    <Modal aria-label={intl.formatMessage(messages.betaInfoModalLabel)} isOpen={isOpen} onClose={onCancel} variant={ModalVariant.medium}>
       <Bullseye>
         <div className="pf-v6-u-m-md pf-v6-u-text-align-center">
           <Icon size="xl" iconSize="xl" status="info" className="pf-v6-u-m-md">

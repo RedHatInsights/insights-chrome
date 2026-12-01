@@ -6,6 +6,8 @@ import { Pagination } from '@patternfly/react-core/dist/dynamic/components/Pagin
 import { Content, ContentVariants } from '@patternfly/react-core/dist/dynamic/components/Content';
 import { StarIcon } from '@patternfly/react-icons/dist/dynamic/icons/star-icon';
 import React, { useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import useFavoritedServices from '../../hooks/useFavoritedServices';
 import EmptyState from '../FavoriteServices/EmptyState';
 import { bundleMapping } from '../../hooks/useBundle';
@@ -13,6 +15,7 @@ import './LandingNavFavorites.scss';
 import { Link } from 'react-router-dom';
 
 const LandingNavFavorites = () => {
+  const intl = useIntl();
   const favoritedServices = useFavoritedServices();
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = React.useState(4);
@@ -52,10 +55,10 @@ const LandingNavFavorites = () => {
               <Icon className="pf-v6-u-mr-sm" status="warning">
                 <StarIcon />
               </Icon>
-              My favorite services
+              {intl.formatMessage(messages.myFavoriteServicesLanding)}
             </Content>
             <Content ouiaId="FavoritesViewAllServicesButton" component={ContentVariants.p} className="pf-v6-u-display-inline">
-              <Link to="/allservices">View all services</Link>
+              <Link to="/allservices">{intl.formatMessage(messages.viewAllServices)}</Link>
             </Content>
           </Content>
         </FlexItem>
