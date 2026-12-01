@@ -166,20 +166,20 @@ export const LanguageNotifier = () => {
     });
   }
 
+  let debugMessage: string | undefined;
   if (debugEnabled) {
     const detail = notification.type === 'discovery' ? ` (${notification.browserLanguage})` : '';
     const profileDetail = notification.type === 'unsupported' ? ` (${notification.profileLanguage})` : '';
+    debugMessage = `[chrome:language] profile: ${profileLocale ?? 'undefined'} | browser: ${navigator.language} | rendering: ${renderingLocale} | notification: ${notification.type}${detail}${profileDetail}`;
     // console.log, not console.debug: devtools hides Verbose-level messages by
     // default, which makes an opt-in debug flag invisible (see auth/logger.ts).
-    console.log(
-      `[chrome:language] profile: ${profileLocale ?? 'undefined'} | browser: ${navigator.language} | rendering: ${renderingLocale} | notification: ${notification.type}${detail}${profileDetail}`
-    );
+    console.log(debugMessage);
   }
 
   return (
     <>
       <Portal removeNotification={dismissNotification} notifications={notifications} />
-      {debugEnabled && (
+      {debugMessage && (
         <div
           style={{
             textAlign: 'center',
@@ -189,10 +189,7 @@ export const LanguageNotifier = () => {
             fontFamily: 'monospace',
           }}
         >
-          [chrome:language] profile: {profileLocale ?? 'undefined'} | browser: {navigator.language} | rendering: {renderingLocale} | notification:{' '}
-          {notification.type}
-          {notification.type === 'discovery' ? ` (${notification.browserLanguage})` : ''}
-          {notification.type === 'unsupported' ? ` (${notification.profileLanguage})` : ''}
+          {debugMessage}
         </div>
       )}
     </>

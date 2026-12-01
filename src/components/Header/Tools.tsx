@@ -39,37 +39,49 @@ import type { SettingsGroupConfig, ToolbarConfig } from './Header';
 import { useOrgOptIn } from '../../hooks/useOrgOptIn';
 import './Tools.scss';
 
-const InternalButton = () => (
-  <Button
-    icon={<RedhatIcon />}
-    variant="control"
-    aria-label="Go to internal tools"
-    widget-type="InternalButton"
-    className="chr-c-toolbar__button-internal pf-v6-u-align-items-center"
-    href={`${document.baseURI}internal`}
-    component="a"
-  />
-);
+const InternalButton = () => {
+  const intl = useIntl();
+  return (
+    <Button
+      icon={<RedhatIcon />}
+      variant="control"
+      aria-label={intl.formatMessage(messages.goToInternalTools)}
+      widget-type="InternalButton"
+      className="chr-c-toolbar__button-internal pf-v6-u-align-items-center"
+      href={`${document.baseURI}internal`}
+      component="a"
+    />
+  );
+};
 
 type ExpandedSettingsButtonProps = {
   settingsMenuDropdownGroups: SettingsToggleDropdownGroup[];
 };
 
-const ExpandedSettingsButton = ({ settingsMenuDropdownGroups }: ExpandedSettingsButtonProps) => (
-  <Tooltip aria="none" aria-live="polite" content={'Settings'} flipBehavior={['bottom']} className="tooltip-inner-settings-cy">
-    <SettingsToggle
-      key="Settings menu"
-      icon={() => <CogIcon />}
-      id="SettingsMenu"
-      ariaLabel="Settings menu"
-      ouiaId="chrome-settings"
-      hasToggleIndicator={null}
-      widget-type="SettingsMenu"
-      dropdownItems={settingsMenuDropdownGroups}
-      className="tooltip-button-settings-cy"
-    />
-  </Tooltip>
-);
+const ExpandedSettingsButton = ({ settingsMenuDropdownGroups }: ExpandedSettingsButtonProps) => {
+  const intl = useIntl();
+  return (
+    <Tooltip
+      aria="none"
+      aria-live="polite"
+      content={intl.formatMessage(messages.settingsTooltip)}
+      flipBehavior={['bottom']}
+      className="tooltip-inner-settings-cy"
+    >
+      <SettingsToggle
+        key="Settings menu"
+        icon={() => <CogIcon />}
+        id="SettingsMenu"
+        ariaLabel={intl.formatMessage(messages.settingsMenuLabel)}
+        ouiaId="chrome-settings"
+        hasToggleIndicator={null}
+        widget-type="SettingsMenu"
+        dropdownItems={settingsMenuDropdownGroups}
+        className="tooltip-button-settings-cy"
+      />
+    </Tooltip>
+  );
+};
 
 type NotificationBellProps = {
   isNotificationDrawerExpanded: boolean;
@@ -208,7 +220,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
           title: isOrgAdmin ? (workspacesEnabled ? 'Access management' : 'User Access') : 'My User Access',
           description: workspacesEnabled ? (
             <Label status="custom" color="teal" variant="outline" icon={<UsersIcon />} isCompact>
-              Workspaces model available
+              {intl.formatMessage(messages.workspacesModelAvailable)}
             </Label>
           ) : null,
           // Hide while opt-in status is loading for org admins to prevent
@@ -471,7 +483,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
     const AIExperienceIcon = () => (
       <img
         src="/apps/frontend-assets/technology-icons/rh-ui-icon-ai-experience.svg"
-        alt="AI Experience"
+        alt={intl.formatMessage(messages.aiExperienceIconAlt)}
         className="pf-v6-c-icon pf-m-lg chr-c-ai-experience-icon"
       />
     );
@@ -489,12 +501,12 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
           icon={isPreview ? <AIExperienceIcon /> : <QuestionCircleIcon />}
           id="HelpPanelToggle"
           ouiaId="chrome-help-panel"
-          aria-label="Toggle help panel"
+          aria-label={intl.formatMessage(messages.toggleHelpPanel)}
           onClick={handleToggle}
           isExpanded={isHelpPanelOpen}
           className="chr-c-toolbar-toggle tooltip-button-help-cy chr-c-help-panel-toggle"
         >
-          Help
+          {intl.formatMessage(messages.headerHelp)}
         </MenuToggle>
       </Tooltip>
     );
@@ -502,13 +514,13 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
 
   /* QuestionMark icon that should be used for "help/support" things */
   const AboutButton = () => (
-    <Tooltip aria="none" aria-live="polite" content={'Help'} flipBehavior={['bottom']} className="tooltip-inner-help-cy">
+    <Tooltip aria="none" aria-live="polite" content={intl.formatMessage(messages.headerHelp)} flipBehavior={['bottom']} className="tooltip-inner-help-cy">
       <ToolbarToggle
         key="Help menu"
         icon={QuestionCircleIcon}
         id="HelpMenu"
         ouiaId="chrome-help"
-        ariaLabel="Help menu"
+        ariaLabel={intl.formatMessage(messages.helpMenuLabel)}
         hasToggleIndicator={null}
         dropdownItems={aboutMenuDropdownItems}
         className="tooltip-button-help-cy chr-c-help-toggle"
@@ -540,7 +552,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
       {isNotificationsEnabled && !toolbarConfig?.hideNotifications && <ScalprumComponent {...drawerBellProps} />}
       {isInternal && !ITLess() && (
         <ToolbarItem className="pf-v6-u-mr-0">
-          <Tooltip aria="none" aria-live="polite" content={'Internal'} flipBehavior={['bottom']}>
+          <Tooltip aria="none" aria-live="polite" content={intl.formatMessage(messages.internal)} flipBehavior={['bottom']}>
             <InternalButton />
           </Tooltip>
         </ToolbarItem>
@@ -561,7 +573,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
       {/* Collapse tools and user dropdown to kebab on small screens  */}
 
       <ToolbarItem visibility={{ lg: 'hidden' }}>
-        <Tooltip aria="none" aria-live="polite" content={'More options'} flipBehavior={['bottom']}>
+        <Tooltip aria="none" aria-live="polite" content={intl.formatMessage(messages.headerMoreOptions)} flipBehavior={['bottom']}>
           <UserToggle
             userMenu={toolbarConfig?.userMenu}
             extraItems={mobileDropdownItems.map((action, key) => (

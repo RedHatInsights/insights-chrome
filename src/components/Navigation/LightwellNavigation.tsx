@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Nav, NavItem, NavList } from '@patternfly/react-core/dist/dynamic/components/Nav';
 import { useLocation } from 'react-router-dom';
 import ChromeLink, { LinkWrapperProps } from '../ChromeLink/ChromeLink';
@@ -67,6 +69,7 @@ const getActiveLightwellNav = (pathname: string): string => {
  * extract the `accessible` boolean.
  */
 const LightwellNavigation = (): React.JSX.Element | null => {
+  const intl = useIntl();
   const { pathname } = useLocation();
   const [visibleItems, setVisibleItems] = useState<LightwellNavItemConfig[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -115,7 +118,7 @@ const LightwellNavigation = (): React.JSX.Element | null => {
   const activeNav = getActiveLightwellNav(pathname);
 
   return (
-    <Nav variant="horizontal-subnav" aria-label="Lightwell navigation">
+    <Nav variant="horizontal-subnav" aria-label={intl.formatMessage(messages.lightwellNavigationLabel)}>
       <NavList>
         {visibleItems.map(({ label, path }) => (
           <NavItem key={path} isActive={activeNav === path} to={path} component={(props: LinkWrapperProps) => <ChromeLink {...props} href={path} />}>

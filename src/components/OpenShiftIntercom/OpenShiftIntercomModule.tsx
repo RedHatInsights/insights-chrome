@@ -1,4 +1,6 @@
 import React, { Dispatch, SetStateAction, useCallback, useEffect, useRef } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Button } from '@patternfly/react-core/dist/dynamic/components/Button';
 import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip';
 import RocketIconLight from '@patternfly/react-icons/dist/esm/icons/rocket-icon';
@@ -33,6 +35,7 @@ export type OpenShiftIntercomModuleProps = {
 };
 
 const OpenShiftIntercomModule: React.FC<OpenShiftIntercomModuleProps> = ({ className }) => {
+  const intl = useIntl();
   const { isExpanded } = useOpenShiftIntercomStore();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const displayModule = useFlag('platform.chrome.openshift-intercom');
@@ -179,11 +182,11 @@ const OpenShiftIntercomModule: React.FC<OpenShiftIntercomModuleProps> = ({ class
 
   // Only render if feature flag is enabled AND Intercom is available
   return displayModule && isIntercomAvailable ? (
-    <Tooltip content={<div>Customer Success</div>}>
+    <Tooltip content={<div>{intl.formatMessage(messages.openShiftCustomerSuccess)}</div>}>
       <Button
         ref={buttonRef}
         variant="primary"
-        aria-label="Customer Success"
+        aria-label={intl.formatMessage(messages.openShiftCustomerSuccess)}
         onClick={handleToggle}
         className={`${className} chr-button-intercom ${isExpanded ? 'expanded' : ''}`}
         widget-type="OpenShiftIntercom"

@@ -1,11 +1,16 @@
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { MemoryRouter, MemoryRouterProps } from 'react-router-dom';
 
 import notEntitledData from '../../../src/components/NotEntitledModal/notEntitledData';
 import NotEntitledModal from '../../../src/components/NotEntitledModal';
 
 const Wrapper: React.FC<MemoryRouterProps> = ({ children, ...rest }) => {
-  return <MemoryRouter {...rest}>{children}</MemoryRouter>;
+  return (
+    <MemoryRouter {...rest}>
+      <IntlProvider locale="en">{children}</IntlProvider>
+    </MemoryRouter>
+  );
 };
 
 describe('NonEntitledModal', () => {
