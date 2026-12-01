@@ -6,6 +6,7 @@ import { Icon } from '@patternfly/react-core/dist/dynamic/components/Icon';
 
 import classNames from 'classnames';
 import { matchPath } from 'react-router-dom';
+import { useIntl } from 'react-intl';
 
 import ExternalLinkAltIcon from '@patternfly/react-icons/dist/dynamic/icons/external-link-alt-icon';
 import StarIcon from '@patternfly/react-icons/dist/dynamic/icons/star-icon';
@@ -16,6 +17,7 @@ import { moduleRoutesAtom } from '../../state/atoms/chromeModuleAtom';
 import useFavoritePagesWrapper from '../../hooks/useFavoritePagesWrapper';
 import { useFlag } from '@unleash/proxy-client-react';
 import { titleToId } from '../../utils/common';
+import messages from '../../locales/Messages';
 
 interface AllServicesLinkProps {
   href?: string;
@@ -28,6 +30,7 @@ interface AllServicesLinkProps {
 }
 
 const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = false, category, group }: AllServicesLinkProps) => {
+  const intl = useIntl();
   const enableAllServicesRedesign = useFlag('platform.chrome.allservices.redesign');
 
   const moduleRoutes = useAtomValue(moduleRoutesAtom);
@@ -46,6 +49,9 @@ const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = 
   };
 
   const isFavorite = !!favoritePages.find(({ pathname, favorite }) => pathname === href && favorite);
+  const favoriteActionLabel = intl.formatMessage(isFavorite ? messages.unfavoriteServiceAction : messages.favoriteServiceAction, {
+    serviceName: String(title),
+  });
 
   return enableAllServicesRedesign ? (
     <Flex className="pf-v6-u-mb-md" gap={{ default: 'gapXs' }}>
@@ -76,7 +82,7 @@ const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = 
           <Icon
             data-ouia-component-id={`${category}-${group ? `${group}-` : ''}${titleToId(title ?? '')}-FavoriteToggle`}
             onClick={() => handleFavouriteToggle(href ?? '#', isFavorite)}
-            aria-label={`${isFavorite ? 'Unfavorite' : 'Favorite'} ${title}`}
+            aria-label={favoriteActionLabel}
             className="pf-v6-u-ml-xs"
             isInline
           >
@@ -109,7 +115,7 @@ const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = 
         <Icon
           data-ouia-component-id={`${category}-${group ? `${group}-` : ''}${titleToId(title ?? '')}-FavoriteToggle`}
           onClick={() => handleFavouriteToggle(href ?? '#', isFavorite)}
-          aria-label={`${isFavorite ? 'Unfavorite' : 'Favorite'} ${title}`}
+          aria-label={favoriteActionLabel}
           isInline
         >
           <StarIcon />

@@ -1,6 +1,377 @@
 import { defineMessages } from 'react-intl';
 
 export default defineMessages({
+  favoriteServiceAction: {
+    id: 'favoriteServiceAction',
+    description: 'Accessible name for the star button that adds the named service to Favorites. serviceName is the service title.',
+    defaultMessage: 'Favorite {serviceName}',
+  },
+  unfavoriteServiceAction: {
+    id: 'unfavoriteServiceAction',
+    description: 'Accessible name for the star button that removes the named service from Favorites. serviceName is the service title.',
+    defaultMessage: 'Unfavorite {serviceName}',
+  },
+  allServicesMenuToggle: {
+    id: 'allServicesMenuToggle',
+    description: 'Accessible name for the icon button that opens the All Services menu in the header.',
+    defaultMessage: 'All services',
+  },
+  hybridCloudConsoleProductName: {
+    id: 'hybridCloudConsoleProductName',
+    description: 'Product name shown on the header button that opens the All Services menu.',
+    defaultMessage: 'Red Hat Hybrid Cloud Console',
+  },
+  serviceCategories: {
+    id: 'serviceCategories',
+    description: 'Accessible name for the category sidebar in the All Services menu.',
+    defaultMessage: 'Service categories',
+  },
+  favoritesCategory: {
+    id: 'favoritesCategory',
+    description: 'Short label for the Favorites category in the All Services menu on narrow screens.',
+    defaultMessage: 'Favorites',
+  },
+  myFavoriteServicesMenu: {
+    id: 'myFavoriteServicesMenu',
+    description: 'Label and heading for the user’s saved services in the All Services menu.',
+    defaultMessage: 'My Favorite services',
+  },
+  closeServicesMenu: {
+    id: 'closeServicesMenu',
+    description: 'Accessible name for the close button in the All Services menu.',
+    defaultMessage: 'Close menu',
+  },
+  platformsCategory: {
+    id: 'platformsCategory',
+    description: 'Heading above the platform product links in the All Services sidebar.',
+    defaultMessage: 'Platforms',
+  },
+  lightwellProductName: {
+    id: 'lightwellProductName',
+    description: 'Product name used as both a section heading and a link in the All Services sidebar.',
+    defaultMessage: 'Lightwell',
+  },
+  servicesCategoryWithLink: {
+    id: 'servicesCategoryWithLink',
+    description: 'Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the AllServicesLink tag around the link.',
+    defaultMessage: 'Services <AllServicesLink>View all services</AllServicesLink>',
+  },
+  ansibleAutomationPlatformProductName: {
+    id: 'ansibleAutomationPlatformProductName',
+    description: 'Product name used as a platform link in the All Services sidebar.',
+    defaultMessage: 'Red Hat Ansible Automation Platform',
+  },
+  enterpriseLinuxProductName: {
+    id: 'enterpriseLinuxProductName',
+    description: 'Product name used as a platform link in the All Services sidebar.',
+    defaultMessage: 'Red Hat Enterprise Linux',
+  },
+  openShiftProductName: {
+    id: 'openShiftProductName',
+    description: 'Product name used as a platform link in the All Services sidebar.',
+    defaultMessage: 'Red Hat OpenShift',
+  },
+  betaInfoModalLabel: {
+    id: 'betaInfoModalLabel',
+    description: 'Accessible name for the dialog that opens when a menu item requires Preview mode.',
+    defaultMessage: 'Beta info modal',
+  },
+  previewModalTitle: {
+    id: 'previewModalTitle',
+    description: 'Heading for the dialog that asks the user to turn on Preview mode.',
+    defaultMessage: 'Preview',
+  },
+  previewInformation: {
+    id: 'previewInformation',
+    description: 'Accessible name for the dialog that explains Preview mode before turning it on.',
+    defaultMessage: 'Preview information',
+  },
+  turnOnPreview: {
+    id: 'turnOnPreview',
+    description: 'Button in the Preview info modal that turns Preview mode on.',
+    defaultMessage: 'Turn on',
+  },
+  previewModalExplanation: {
+    id: 'previewModalExplanation',
+    description: 'Body of the Preview info modal. Keep the LifecycleLink tag around the link to the console lifecycle policy.',
+    defaultMessage: 'You can enable Preview mode to try out upcoming features that are in technology preview. <LifecycleLink>Learn more</LifecycleLink>.',
+  },
+  previewModeBanner: {
+    id: 'previewModeBanner',
+    description: 'Switch label when Preview mode is on. Keep the WideScreen tag around the instruction shown only on wider screens.',
+    defaultMessage: "You're in Hybrid Cloud Console Preview mode. <WideScreen> To return to production, turn off Preview mode</WideScreen>",
+  },
+  productionModeBanner: {
+    id: 'productionModeBanner',
+    description: 'Switch label when production mode is on. Keep the WideScreen tag around the instruction shown only on wider screens.',
+    defaultMessage: "You're in Hybrid Cloud Console production mode. <WideScreen> To see new pre-production features, turn on Preview mode</WideScreen>",
+  },
+  previewToggle: {
+    id: 'previewToggle',
+    description: 'Accessible name for the banner switch that turns Preview mode on or off.',
+    defaultMessage: 'preview-toggle',
+  },
+  previewSettingsHint: {
+    id: 'previewSettingsHint',
+    description: 'Help text under the option to hide the Preview banner. CogIcon inserts the Settings gear icon.',
+    defaultMessage: 'You can enable "Preview" from the Settings menu <CogIcon></CogIcon> at any time.',
+  },
+  hidePreviewBannerMenuLabel: {
+    id: 'hidePreviewBannerMenuLabel',
+    description: 'Accessible name for the ellipsis button that opens the Preview banner menu.',
+    defaultMessage: 'hide preview banner',
+  },
+  hidePreviewBanner: {
+    id: 'hidePreviewBanner',
+    description: 'Menu item that hides the banner without changing the current mode.',
+    defaultMessage: 'Hide "Preview" banner',
+  },
+  breadcrumbFavoritesToggle: {
+    id: 'breadcrumbFavoritesToggle',
+    description: 'Accessible name for the star button that opens the Favorites actions next to the breadcrumbs.',
+    defaultMessage: 'Toggle',
+  },
+  addToFavorites: {
+    id: 'addToFavorites',
+    description: 'Breadcrumb menu item that saves the current page in Favorites.',
+    defaultMessage: 'Add to Favorites',
+  },
+  removeFromFavorites: {
+    id: 'removeFromFavorites',
+    description: 'Breadcrumb menu item that removes the current page from Favorites.',
+    defaultMessage: 'Remove from Favorites',
+  },
+  viewAllFavorites: {
+    id: 'viewAllFavorites',
+    description: 'Breadcrumb menu link to the page listing all of the user’s favorites.',
+    defaultMessage: 'View all Favorites',
+  },
+  selectedOrganizationLabel: {
+    id: 'selectedOrganizationLabel',
+    description: 'Accessible name for the organization switcher button.',
+    defaultMessage: 'Selected organization:',
+  },
+  selectedOrganizationWithId: {
+    id: 'selectedOrganizationWithId',
+    description: 'Visible label of the organization switcher button. orgId is the currently selected organization identifier.',
+    defaultMessage: 'Organization: {orgId}',
+  },
+  organizationIdUnavailable: {
+    id: 'organizationIdUnavailable',
+    description: 'Placeholder displayed for a request with no organization identifier in the organization switcher.',
+    defaultMessage: 'N/A',
+  },
+  showLess: {
+    id: 'showLess',
+    description: 'Button label that collapses the expanded details of an error.',
+    defaultMessage: 'Show less',
+  },
+  favoritingIllustrationAlt: {
+    id: 'favoritingIllustrationAlt',
+    description: 'Alternative text for the illustration in the empty favorite services panel.',
+    defaultMessage: 'favoriting image',
+  },
+  noFavoritedServices: {
+    id: 'noFavoritedServices',
+    description: 'Heading in the empty favorite services panel when the user has not saved any services.',
+    defaultMessage: 'No favorited services',
+  },
+  addFirstFavoriteService: {
+    id: 'addFirstFavoriteService',
+    description: 'Instruction in the empty favorite services panel explaining how to populate the list.',
+    defaultMessage: 'Add a service to your favorites to get started here.',
+  },
+  viewAllServices: {
+    id: 'viewAllServices',
+    description: 'Link or button from a favorite services panel to the full services directory.',
+    defaultMessage: 'View all services',
+  },
+  myFavoriteServicesLanding: {
+    id: 'myFavoriteServicesLanding',
+    description: 'Heading of the favorite services widget on the landing page.',
+    defaultMessage: 'My favorite services',
+  },
+  addMoreFavoriteServicesTitle: {
+    id: 'addMoreFavoriteServicesTitle',
+    description: 'Heading of the informational alert below the list of saved services.',
+    defaultMessage: 'Want to add more favorites?',
+  },
+  addMoreFavoriteServicesHint: {
+    id: 'addMoreFavoriteServicesHint',
+    description: 'Alert explaining how to add more favorites. Keep the AllServicesLink tag around the link to the full services directory.',
+    defaultMessage: 'Get quick access to your favorite services. To add more services to your favorites, <AllServicesLink>View all services</AllServicesLink>',
+  },
+  feedbackModalLabel: {
+    id: 'feedbackModalLabel',
+    description: 'Accessible name for the dialog where users submit feedback about the console.',
+    defaultMessage: 'Feedback modal',
+  },
+  feedbackIllustrationAlt: {
+    id: 'feedbackIllustrationAlt',
+    description: 'Alternative text for the illustration at the top of the feedback dialog.',
+    defaultMessage: 'feedback illustration',
+  },
+  browserSupportDialogTitle: {
+    id: 'browserSupportDialogTitle',
+    description: 'Heading of the browser support dialog opened from the footer.',
+    defaultMessage: 'Browser Support',
+  },
+  browserSupportPolicy: {
+    id: 'browserSupportPolicy',
+    description: 'Opening paragraph of the footer’s browser support dialog explaining how Red Hat chooses supported browsers.',
+    defaultMessage:
+      'Red Hat captures and regularly reviews statistical data from our actual web visitors and registered users, rather than generic industry data, to identify the browsers we need to support in alignment with our customers’ needs. Additionally, to safeguard customer data, only browsers which receive security updates from the browser manufacturer are considered for support. We have implemented this policy to ensure that we can provide an excellent experience to a wide user base.',
+  },
+  browserCookiesAndJavascriptHeading: {
+    id: 'browserCookiesAndJavascriptHeading',
+    description: 'Subheading of the browser support dialog introducing required browser features.',
+    defaultMessage: 'Cookies and Javascript ',
+  },
+  browserFeatureRequirements: {
+    id: 'browserFeatureRequirements',
+    description: 'Introduction to the list of required browser features in the browser support dialog.',
+    defaultMessage: 'To successfully interact with our websites and services, your browser must meet the following feature requirements:',
+  },
+  browserAcceptCookiesRequirement: {
+    id: 'browserAcceptCookiesRequirement',
+    description: 'List item in the browser support dialog stating the cookies requirement.',
+    defaultMessage: 'The browser must be configured to accept cookies',
+  },
+  browserExecuteJavascriptRequirement: {
+    id: 'browserExecuteJavascriptRequirement',
+    description: 'List item in the browser support dialog stating the JavaScript requirement.',
+    defaultMessage: 'The browser must be configured to execute JavaScript',
+  },
+  specificBrowserSupportHeading: {
+    id: 'specificBrowserSupportHeading',
+    description: 'Subheading of the browser support dialog introducing the supported browsers list.',
+    defaultMessage: 'Specific browser support ',
+  },
+  supportedBrowserReleases: {
+    id: 'supportedBrowserReleases',
+    description: 'Introduction to the list of browsers, specifying which releases Red Hat supports.',
+    defaultMessage: "We validate against and fully support our customers' use of the past two major releases of the following browsers:",
+  },
+  firefoxProductName: {
+    id: 'firefoxProductName',
+    description: 'Product name in the supported browsers list.',
+    defaultMessage: 'Mozilla Firefox',
+  },
+  chromeBrowserProductName: {
+    id: 'chromeBrowserProductName',
+    description: 'Product name in the supported browsers list.',
+    defaultMessage: 'Google Chrome',
+  },
+  safariProductName: {
+    id: 'safariProductName',
+    description: 'Product name in the supported browsers list.',
+    defaultMessage: 'Apple Safari',
+  },
+  edgeProductName: {
+    id: 'edgeProductName',
+    description: 'Product name in the supported browsers list.',
+    defaultMessage: 'Microsoft Edge',
+  },
+  footerAboutHeading: {
+    id: 'footerAboutHeading',
+    description: 'Footer section heading above the links about Red Hat as a company.',
+    defaultMessage: 'About',
+  },
+  footerAboutRedHat: {
+    id: 'footerAboutRedHat',
+    description: 'Footer link to the Red Hat company overview.',
+    defaultMessage: 'About Red Hat',
+  },
+  footerJobs: {
+    id: 'footerJobs',
+    description: 'Footer link to open positions and careers at Red Hat.',
+    defaultMessage: 'Jobs',
+  },
+  footerEvents: {
+    id: 'footerEvents',
+    description: 'Footer link to the Red Hat event listings.',
+    defaultMessage: 'Events',
+  },
+  footerLocations: {
+    id: 'footerLocations',
+    description: 'Footer link to Red Hat office locations.',
+    defaultMessage: 'Locations',
+  },
+  footerContactRedHat: {
+    id: 'footerContactRedHat',
+    description: 'Footer link to Red Hat contact information.',
+    defaultMessage: 'Contact Red Hat',
+  },
+  footerRedHatBlog: {
+    id: 'footerRedHatBlog',
+    description: 'Footer link to the official Red Hat blog.',
+    defaultMessage: 'Red Hat Blog',
+  },
+  footerInclusion: {
+    id: 'footerInclusion',
+    description: 'Footer link to information about inclusion in Red Hat’s workplace culture.',
+    defaultMessage: 'Inclusion at Red Hat',
+  },
+  footerCoolStuffStore: {
+    id: 'footerCoolStuffStore',
+    description: 'Store name used as the footer link to Red Hat merchandise.',
+    defaultMessage: 'Cool Stuff Store',
+  },
+  footerRedHatSummit: {
+    id: 'footerRedHatSummit',
+    description: 'Event name used as the footer link to Red Hat’s annual technology conference.',
+    defaultMessage: 'Red Hat Summit',
+  },
+  footerPrivacyAndLegalHeading: {
+    id: 'footerPrivacyAndLegalHeading',
+    description: 'Footer section heading above privacy notices and legal policies.',
+    defaultMessage: 'Privacy and legal',
+  },
+  footerPrivacyStatement: {
+    id: 'footerPrivacyStatement',
+    description: 'Footer link to Red Hat’s privacy notice.',
+    defaultMessage: 'Privacy statement',
+  },
+  footerTermsOfUse: {
+    id: 'footerTermsOfUse',
+    description: 'Footer link to the legal terms governing use of Red Hat websites.',
+    defaultMessage: 'Terms of use',
+  },
+  footerPoliciesAndGuidelines: {
+    id: 'footerPoliciesAndGuidelines',
+    description: 'Footer link to the directory of Red Hat policies and guidelines.',
+    defaultMessage: 'All policies and guidelines',
+  },
+  footerDigitalAccessibility: {
+    id: 'footerDigitalAccessibility',
+    description: 'Footer link to Red Hat’s digital accessibility information.',
+    defaultMessage: 'Digital accessibility',
+  },
+  footerBrowserSupportLink: {
+    id: 'footerBrowserSupportLink',
+    description: 'Footer link that opens the dialog listing supported browsers.',
+    defaultMessage: 'Browser support',
+  },
+  footerCopyright: {
+    id: 'footerCopyright',
+    description: 'Copyright notice displayed at the bottom of the console footer.',
+    defaultMessage: '© 2026 Red Hat',
+  },
+  tagsHelpPopover: {
+    id: 'tagsHelpPopover',
+    description: 'Accessible name for the help popover explaining tag filters in the global filter.',
+    defaultMessage: 'Tags help Popover',
+  },
+  tagsHelpButton: {
+    id: 'tagsHelpButton',
+    description: 'Accessible name for the question-mark button that opens global tag filter help.',
+    defaultMessage: 'Tags help',
+  },
+  tagsModalTabName: {
+    id: 'tagsModalTabName',
+    description: 'Noun for the tab in the global tag filter modal. The shared TagModal prefixes this with “All ”.',
+    defaultMessage: 'tags',
+  },
   activationTitle: {
     id: 'activationTitle',
     description: 'Thank you for submitting your activation request',
