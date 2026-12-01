@@ -1,6 +1,6 @@
 import axios from 'axios';
 import localforage from 'localforage';
-import { Orama, create, getByID, search } from '@orama/orama';
+import { Orama, count, create, getByID, search } from '@orama/orama';
 import { createStore } from 'jotai';
 import { waitFor } from '@testing-library/react';
 import { feoLocalizationEnabledAtom, feoMessagesAtom } from './feoLocaleAtom';
@@ -172,6 +172,23 @@ describe('localized search index', () => {
     await waitFor(() => expect(store.get(feoMessagesAtom)).toEqual(messages));
     assertRecords(await store.get(asyncLocalOrama));
     unsubscribe();
+  });
+
+  it('rejects remote entries with an empty id', async () => {
+    const store = createStore();
+    const db = await store.get(asyncLocalOrama);
+    const before = count(db);
+    const entry = {
+      id: '',
+      title: 'No id',
+      description: 'Remote description',
+      pathname: '/remote/none',
+      uri: '/remote/none',
+      bundleTitle: 'Remote',
+      type: 'services' as const,
+    };
+    await expect(store.set(insertSearchEntryAtom, entry)).rejects.toThrow('Search entry requires a nonempty id');
+    expect(count(db)).toBe(before);
   });
 
   it('inserts remote entries without rebuilding or suspending and retains them through locale changes', async () => {
