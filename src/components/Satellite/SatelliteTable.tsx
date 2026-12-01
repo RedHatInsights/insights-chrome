@@ -10,28 +10,23 @@ interface Registration {
   uid: string;
   display_name: string;
   created_at: string;
-  singleAction: string;
 }
 
 const SatelliteTable: React.FC = () => {
   const intl = useIntl();
-  const [registrations, setRegistrations] = useState([]);
+  const [registrations, setRegistrations] = useState<Registration[]>([]);
   const [ready, setReady] = useState(false);
   const columnNames = {
-    display_name: 'Name',
-    created_at: 'Created At',
-    singleAction: 'Single action',
+    display_name: intl.formatMessage(messages.satelliteRegistrationNameColumn),
+    created_at: intl.formatMessage(messages.satelliteCreatedAtColumn),
+    singleAction: intl.formatMessage(messages.satelliteRegistrationActionColumn),
   };
 
   const getRegistrations = () => {
     axios
       .get('/api/identity/certificate/registrations')
       .then((res) => {
-        setRegistrations(
-          res.data.registrations.map((ele: Registration) => {
-            return { ...ele, singleAction: 'unregister' };
-          })
-        );
+        setRegistrations(res.data.registrations);
         setReady(true);
       })
       .catch((err) => {
@@ -67,11 +62,11 @@ const SatelliteTable: React.FC = () => {
         </Tr>
       </Thead>
       <Tbody>
-        {registrations?.map((reg: Registration) => {
+        {registrations?.map((reg) => {
           const unregisterButton = (
             <TableText>
               <Button variant="secondary" onClick={() => unregisterSystem(reg.uid)}>
-                {reg.singleAction}
+                {intl.formatMessage(messages.satelliteUnregister)}
               </Button>
             </TableText>
           );

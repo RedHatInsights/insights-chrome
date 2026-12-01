@@ -2,16 +2,16 @@ import { Card, CardBody, CardHeader } from '@patternfly/react-core/dist/dynamic/
 import { Content, ContentVariants } from '@patternfly/react-core/dist/dynamic/components/Content';
 import React, { useMemo } from 'react';
 import { Divider } from '@patternfly/react-core/dist/dynamic/components/Divider';
-import { BundleNavigation } from '../../@types/types';
+import { BundleNavigation, NavItem } from '../../@types/types';
 import AllServicesLink from './AllServicesLink';
 import ChromeLink from '../ChromeLink';
 import ServiceIcon, { FavorableIcons } from '../FavoriteServices/ServiceIcon';
 import { Split, SplitItem } from '@patternfly/react-core/dist/dynamic/layouts/Split';
 
-type AllServicesBundleProps = BundleNavigation;
+type AllServicesBundleProps = Omit<BundleNavigation, 'navItems'> & { navItems: (NavItem & { ouiaId?: string })[] };
 
 const AllServicesBundle = ({ id, title, description, navItems }: AllServicesBundleProps) => {
-  const items = navItems.flatMap(({ href, title, navItems: childNavItems, id, isExternal }) => {
+  const items = navItems.flatMap<React.ComponentProps<typeof AllServicesLink>>(({ href, title, navItems: childNavItems, id, isExternal, ouiaId }) => {
     return childNavItems
       ? childNavItems.flatMap(({ navItems: nestedNavItems, title: childTitle, href: subHref, id: subId, isExternal }) => {
           return nestedNavItems
@@ -25,7 +25,7 @@ const AllServicesBundle = ({ id, title, description, navItems }: AllServicesBund
               }))
             : { href: subHref, title: childTitle, id: subId, bundleTitle: title, isExternal };
         })
-      : { href, title, id, isExternal };
+      : { href, title, id, isExternal, ouiaId };
   });
 
   const itemOverview = items.find((item) => item.title === 'Overview');

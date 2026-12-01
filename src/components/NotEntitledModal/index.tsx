@@ -37,6 +37,8 @@ const NotEntitledModal = () => {
     return null;
   }
 
+  const title = intl.formatMessage(entitlementData.emptyTitle);
+
   return (
     <Modal
       className="chr-c-error-modal"
@@ -44,20 +46,34 @@ const NotEntitledModal = () => {
       app-entitlement={entitlementData.emptyID}
       isOpen={true}
       onClose={handleModalToggle}
-      aria-label={entitlementData.emptyTitle}
+      aria-label={title}
       header={
         <Title headingLevel="h2" size="2xl" className="chr-c-error-modal__header">
-          {entitlementData.emptyTitle}
+          {title}
         </Title>
       }
     >
       <Stack hasGutter className="chr-c-error-modal__content">
         <StackItem className="chr-c-error-modal__content--image">
           {entitlementData.image && (
-            <img className="chr-c-application-info__logo" aria-hidden src={entitlementData.image} alt={`${entitlementData.title} logo`} />
+            <img
+              className="chr-c-application-info__logo"
+              aria-hidden
+              src={entitlementData.image}
+              alt={intl.formatMessage(messages.entitlementLogoAlt, { product: intl.formatMessage(entitlementData.title) })}
+            />
           )}
         </StackItem>
-        <StackItem className="chr-c-error-modal__content--body">{entitlementData.emptyText}</StackItem>
+        <StackItem className="chr-c-error-modal__content--body">
+          {intl.formatMessage(entitlementData.emptyText, {
+            paragraphBreak: () => (
+              <>
+                <br />
+                <br />
+              </>
+            ),
+          })}
+        </StackItem>
         <StackItem className="chr-c-error-modal__content--footer">
           {entitlementData.emptyAction?.primary && (
             <Button
@@ -68,7 +84,7 @@ const NotEntitledModal = () => {
                 }
               }}
             >
-              {entitlementData.emptyAction.primary.title}
+              {intl.formatMessage(entitlementData.emptyAction.primary.title)}
             </Button>
           )}
           <section className="chr-c-error-modal__content--footer-secondary">
@@ -86,7 +102,7 @@ const NotEntitledModal = () => {
               <Button variant="link">{intl.formatMessage(messages.entitlementLearnMore)}</Button>
             )}
             <Button variant="link" onClick={handleModalToggle}>
-              {entitlementData.emptyAction?.close ? `${entitlementData.emptyAction.close.title}` : intl.formatMessage(messages.close)}
+              {intl.formatMessage(entitlementData.emptyAction?.close?.title ?? messages.close)}
             </Button>
           </section>
         </StackItem>

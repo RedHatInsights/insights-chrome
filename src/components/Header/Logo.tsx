@@ -1,4 +1,6 @@
 import React, { memo } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import lightThemeLogo from '../../../static/images/logo.svg';
 import darkThemeLogo from '../../../static/images/logo-dark.svg';
 import { Brand } from '@patternfly/react-core/dist/dynamic/components/Brand';
@@ -12,6 +14,7 @@ const LIGHTWELL_LOGO_LIGHT = '/apps/frontend-assets/partners-icons/lightwell-log
 const LOGO_HEIGHT = '37px';
 
 const Logo = () => {
+  const intl = useIntl();
   const isLightwellHeader = useAtomValue(layoutLightwellHeaderAtom);
   const isDark = useDarkModeIsDark();
 
@@ -19,7 +22,7 @@ const Logo = () => {
   const rhLogo = isDark ? darkThemeLogo : lightThemeLogo;
 
   const src = isLightwellHeader ? lightwellLogo : rhLogo;
-  const alt = isLightwellHeader ? 'Lightwell Logo' : 'Red Hat Logo';
+  const alt = intl.formatMessage(isLightwellHeader ? messages.lightwellLogoAlt : messages.redHatLogoAlt);
 
   return <Brand className="chr-c-brand" src={src} alt={alt} heights={{ default: LOGO_HEIGHT }} />;
 };

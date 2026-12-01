@@ -10,7 +10,7 @@ import { useIntl } from 'react-intl';
 import messages from '../../locales/Messages';
 import useFavoritedServices from '../../hooks/useFavoritedServices';
 import EmptyState from '../FavoriteServices/EmptyState';
-import { bundleMapping } from '../../hooks/useBundle';
+import { getBundleDisplayTitle } from '../../hooks/useBundle';
 import './LandingNavFavorites.scss';
 import { Link } from 'react-router-dom';
 
@@ -29,7 +29,7 @@ const LandingNavFavorites = () => {
     setPage(newPage);
   };
 
-  const getBundle = (href: string) => bundleMapping[href.split('/')[1]];
+  const getBundle = (href: string) => getBundleDisplayTitle(href.split('/')[1], intl.formatMessage);
 
   const buildFavorites = () => {
     return favoritedServices.slice((page - 1) * perPage, page * perPage).map((favorite, index) => (

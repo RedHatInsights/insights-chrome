@@ -1458,4 +1458,445 @@ export default defineMessages({
     description: 'Card heading above the list of registered Satellite server organizations.',
     defaultMessage: 'Registrations',
   },
+  settingsExitPreview: {
+    id: 'settingsExitPreview',
+    description: 'Desktop Settings menu action that switches from Preview mode to production.',
+    defaultMessage: 'Exit "Preview" mode',
+  },
+  settingsEnablePreview: {
+    id: 'settingsEnablePreview',
+    description: 'Desktop Settings menu action that turns on Preview mode.',
+    defaultMessage: 'Enable "Preview" mode',
+  },
+  mobileStopUsingPreview: {
+    id: 'mobileStopUsingPreview',
+    description: 'Action in the narrow-screen masthead menu that switches back to production.',
+    defaultMessage: 'Stop using the preview release',
+  },
+  mobileUsePreview: {
+    id: 'mobileUsePreview',
+    description: 'Action in the narrow-screen masthead menu that switches to the preview release.',
+    defaultMessage: 'Use the preview release',
+  },
+  settingsIntegrations: {
+    id: 'settingsIntegrations',
+    description: 'Settings menu link to the console integrations page.',
+    defaultMessage: 'Integrations',
+  },
+  settingsNotifications: {
+    id: 'settingsNotifications',
+    description: 'Settings menu link to the page for configuring notifications.',
+    defaultMessage: 'Notifications',
+  },
+  settingsScheduler: {
+    id: 'settingsScheduler',
+    description: 'Settings menu item that opens or closes the Scheduler drawer.',
+    defaultMessage: 'Scheduler',
+  },
+  settingsIdentityAndAccessManagement: {
+    id: 'settingsIdentityAndAccessManagement',
+    description: 'Group heading in the Settings menu for identity, authentication, and access links.',
+    defaultMessage: 'Identity and Access Management',
+  },
+  settingsAccessManagement: {
+    id: 'settingsAccessManagement',
+    description: 'Settings menu link to access management for organization administrators using workspaces.',
+    defaultMessage: 'Access management',
+  },
+  settingsUserAccess: {
+    id: 'settingsUserAccess',
+    description: 'Settings menu link to the original User Access administration page.',
+    defaultMessage: 'User Access',
+  },
+  settingsIdentityProviderIntegration: {
+    id: 'settingsIdentityProviderIntegration',
+    description: 'Settings menu link to the page for configuring identity provider integration.',
+    defaultMessage: 'Identity Provider Integration',
+  },
+  settingsAuthenticationFactors: {
+    id: 'settingsAuthenticationFactors',
+    description: 'Settings menu link to the page for configuring authentication factors.',
+    defaultMessage: 'Authentication Factors',
+  },
+  settingsServiceAccounts: {
+    id: 'settingsServiceAccounts',
+    description: 'Settings menu link to the page for managing service accounts.',
+    defaultMessage: 'Service Accounts',
+  },
+  lightwellLogoAlt: {
+    id: 'lightwellLogoAlt',
+    description: 'Alternative text for the Lightwell brand image in the masthead.',
+    defaultMessage: 'Lightwell Logo',
+  },
+  redHatLogoAlt: {
+    id: 'redHatLogoAlt',
+    description: 'Alternative text for the Red Hat brand image in the masthead.',
+    defaultMessage: 'Red Hat Logo',
+  },
+  navigationLoading: {
+    id: 'navigationLoading',
+    description: 'Accessible name of a placeholder link in the side navigation while navigation is loading.',
+    defaultMessage: 'Loading...',
+  },
+  lightwellRepositories: {
+    id: 'lightwellRepositories',
+    description: 'Navigation tab for the Lightwell repository list.',
+    defaultMessage: 'Repositories',
+  },
+  lightwellLens: {
+    id: 'lightwellLens',
+    description: 'Navigation tab named Lens in Lightwell.',
+    defaultMessage: 'Lens',
+  },
+  lightwellBeacon: {
+    id: 'lightwellBeacon',
+    description: 'Navigation tab named Beacon in Lightwell.',
+    defaultMessage: 'Beacon',
+  },
+  lightwellSubmissions: {
+    id: 'lightwellSubmissions',
+    description: 'Navigation tab for the Lightwell submissions list.',
+    defaultMessage: 'Submissions',
+  },
+  searchFeedbackQuestion: {
+    id: 'searchFeedbackQuestion',
+    description: 'Question above the thumbs-up and thumbs-down controls under the search results.',
+    defaultMessage: 'Are these results helpful?',
+  },
+  searchFeedbackThanks: {
+    id: 'searchFeedbackThanks',
+    description: 'Confirmation displayed after the user rates the search results.',
+    defaultMessage: 'Thank you for your feedback!',
+  },
+  searchFeedbackError: {
+    id: 'searchFeedbackError',
+    description: 'Message above the search feedback controls when the rating cannot be submitted.',
+    defaultMessage: 'Something went wrong. Please try again.',
+  },
+  satelliteIpBlockColumn: {
+    id: 'satelliteIpBlockColumn',
+    description: 'Column heading for an IP address or CIDR range in the Satellite IP allowlist.',
+    defaultMessage: 'IP Block',
+  },
+  satelliteOrgIdColumn: {
+    id: 'satelliteOrgIdColumn',
+    description: 'Column heading for the organization identifier in the Satellite IP allowlist.',
+    defaultMessage: 'Org ID',
+  },
+  satelliteCreatedAtColumn: {
+    id: 'satelliteCreatedAtColumn',
+    description: 'Column heading for when a Satellite registration or IP allowlist entry was created.',
+    defaultMessage: 'Created At',
+  },
+  satelliteRegistrationNameColumn: {
+    id: 'satelliteRegistrationNameColumn',
+    description: 'Column heading for the display name of a Satellite registration.',
+    defaultMessage: 'Name',
+  },
+  satelliteRegistrationActionColumn: {
+    id: 'satelliteRegistrationActionColumn',
+    description: 'Responsive column label for the per-row action in the Satellite registrations table.',
+    defaultMessage: 'Single action',
+  },
+  satelliteUnregister: {
+    id: 'satelliteUnregister',
+    description: 'Button on a Satellite registration row that unregisters that Satellite system.',
+    defaultMessage: 'unregister',
+  },
+  hybridCloudConsoleServiceName: {
+    id: 'hybridCloudConsoleServiceName',
+    description: 'Short product name shown as the service the user cannot access on a console authorization error page.',
+    defaultMessage: 'Hybrid Cloud Console',
+  },
+  costManagementName: {
+    id: 'costManagementName',
+    description: 'Short name of the Cost Management service, used in service discovery and the entitlement dialog.',
+    defaultMessage: 'Cost Management',
+  },
+  subscriptionsName: {
+    id: 'subscriptionsName',
+    description: 'Short name of the Subscriptions service, used in service discovery and the entitlement dialog.',
+    defaultMessage: 'Subscriptions',
+  },
+  entitlementAnsibleProduct: {
+    id: 'entitlementAnsibleProduct',
+    description: 'Short name of the Ansible product, used in the missing entitlement dialog’s image alternative text.',
+    defaultMessage: 'Ansible Automation',
+  },
+  entitlementAnsibleTitle: {
+    id: 'entitlementAnsibleTitle',
+    description: 'Heading of the missing entitlement dialog for Red Hat Ansible Automation Platform.',
+    defaultMessage: 'Get started with Red Hat Ansible Automation Platform',
+  },
+  entitlementAnsibleBody: {
+    id: 'entitlementAnsibleBody',
+    description: 'Explanation of what Red Hat Ansible Automation Platform does, shown in its missing entitlement dialog.',
+    defaultMessage:
+      'Red Hat Ansible Automation Platform simplifies the development and operation of automation workloads across diverse hybrid environments using Ansible Automation Controller, certified and supported content collections, and the hosted services on cloud.redhat.com.',
+  },
+  entitlementInsightsProduct: {
+    id: 'entitlementInsightsProduct',
+    description: 'Short name of Red Hat Insights, used in the missing entitlement dialog’s image alternative text.',
+    defaultMessage: 'Insights',
+  },
+  entitlementInsightsTitle: {
+    id: 'entitlementInsightsTitle',
+    description: 'Heading of the missing entitlement dialog for Red Hat Insights.',
+    defaultMessage: 'Red Hat Insights is included with your Red Hat Enterprise Linux subscription.',
+  },
+  entitlementInsightsBody: {
+    id: 'entitlementInsightsBody',
+    description:
+      'Explanation and trial invitation in the Insights entitlement dialog. Each empty <paragraphBreak></paragraphBreak> tag separates two paragraphs.',
+    defaultMessage:
+      'Red Hat Insights for Red Hat Enterprise Linux simplifies how IT teams maintain and optimize a stable, secure, and performant operating environment.<paragraphBreak></paragraphBreak>This is done by visualizing subscription and resource utilization of RHEL, and using powerful rule-based analytical models to proactively identify and prioritize operational and security risks so teams can take action faster and easier.<paragraphBreak></paragraphBreak>Start your trial today.',
+  },
+  entitlementSubscriptionsBody: {
+    id: 'entitlementSubscriptionsBody',
+    description:
+      'Explanation and contact instructions in the Subscriptions entitlement dialog. The empty <paragraphBreak></paragraphBreak> tag separates the paragraphs.',
+    defaultMessage:
+      'Subscriptions enables you to understand your total subscription usage and capacity across your hybrid infrastructure over time.<paragraphBreak></paragraphBreak>If you are interested in trying Subscriptions, your Red Hat account team can help.',
+  },
+  entitlementCostManagementTitle: {
+    id: 'entitlementCostManagementTitle',
+    description: 'Heading of the missing entitlement dialog for the OpenShift Cost Management service.',
+    defaultMessage: 'Cost Management for OpenShift',
+  },
+  entitlementCostManagementBody: {
+    id: 'entitlementCostManagementBody',
+    description: 'Explanation and access requirements in the Cost Management entitlement dialog.',
+    defaultMessage:
+      'Cost Management provides visibility and analysis for your OpenShift and cloud costs. To obtain access to Cost Management, become an OpenShift customer.',
+  },
+  entitlementTryIt: {
+    id: 'entitlementTryIt',
+    description: 'Button in the Ansible entitlement dialog that opens the external product trial page.',
+    defaultMessage: 'Try it',
+  },
+  entitlementRequestTrial: {
+    id: 'entitlementRequestTrial',
+    description: 'Button in the Insights entitlement dialog that opens the Red Hat Enterprise Linux trial page.',
+    defaultMessage: 'Request a trial',
+  },
+  entitlementContactUs: {
+    id: 'entitlementContactUs',
+    description: 'Button in the Subscriptions entitlement dialog that links to the Red Hat account team.',
+    defaultMessage: 'Contact us',
+  },
+  entitlementNotNow: {
+    id: 'entitlementNotNow',
+    description: 'Button that dismisses the missing entitlement dialog without opening an external page.',
+    defaultMessage: 'Not now',
+  },
+  entitlementLogoAlt: {
+    id: 'entitlementLogoAlt',
+    description: 'Alternative text for the product illustration in a missing entitlement dialog. {product} is the product name.',
+    defaultMessage: '{product} logo',
+  },
+  marketplaceOsImageDescription: {
+    id: 'marketplaceOsImageDescription',
+    description: 'Description of the operating system image card on the marketplace setup completion page.',
+    defaultMessage: 'You can create your own OS image to deploy to your cloud instance.',
+  },
+  marketplaceCreateOsImage: {
+    id: 'marketplaceCreateOsImage',
+    description: 'Link on the marketplace setup completion page for creating an operating system image.',
+    defaultMessage: 'Create an OS image',
+  },
+  marketplaceClusterDescription: {
+    id: 'marketplaceClusterDescription',
+    description: 'Description of the cluster card on the marketplace setup completion page.',
+    defaultMessage: 'You can create a cluster to deploy to your cloud instance.',
+  },
+  marketplaceCreateCluster: {
+    id: 'marketplaceCreateCluster',
+    description: 'Link on the marketplace setup completion page for creating an OpenShift cluster.',
+    defaultMessage: 'Create a cluster',
+  },
+  marketplaceAnsibleDescription: {
+    id: 'marketplaceAnsibleDescription',
+    description: 'Description of the Ansible card on the marketplace setup completion page.',
+    defaultMessage: 'Learn how to install and configure your Ansible infrastructure.',
+  },
+  marketplaceApplicationServicesDescription: {
+    id: 'marketplaceApplicationServicesDescription',
+    description: 'Description of the Application Services card on the marketplace setup completion page.',
+    defaultMessage: 'Learn how to access your Application services.',
+  },
+  applicationServicesName: {
+    id: 'applicationServicesName',
+    description: 'Application Services product bundle name, used in navigation, Favorites, and the marketplace setup link.',
+    defaultMessage: 'Application Services',
+  },
+  ansibleAutomationPlatformName: {
+    id: 'ansibleAutomationPlatformName',
+    description: 'Short Ansible product bundle name, used in navigation, Favorites, and the marketplace setup link.',
+    defaultMessage: 'Ansible Automation Platform',
+  },
+  openShiftName: {
+    id: 'openShiftName',
+    description: 'Short product name of the OpenShift bundle for console navigation.',
+    defaultMessage: 'OpenShift',
+  },
+  rhelName: {
+    id: 'rhelName',
+    description: 'Abbreviated name of the Red Hat Enterprise Linux bundle for console navigation.',
+    defaultMessage: 'RHEL',
+  },
+  iamBundleName: {
+    id: 'iamBundleName',
+    description: 'Console navigation name of the bundle for identity and access management.',
+    defaultMessage: 'Identity & Access Management',
+  },
+  quayName: {
+    id: 'quayName',
+    description: 'Product name of the Quay.io bundle for console navigation.',
+    defaultMessage: 'Quay.io',
+  },
+  subscriptionServicesName: {
+    id: 'subscriptionServicesName',
+    description: 'Console navigation name of the Subscription Services bundle.',
+    defaultMessage: 'Subscription Services',
+  },
+  documentationBundleName: {
+    id: 'documentationBundleName',
+    description: 'Console navigation name of the Documentation bundle.',
+    defaultMessage: 'Documentation',
+  },
+  supportBundleName: {
+    id: 'supportBundleName',
+    description: 'Console navigation name of the Support bundle.',
+    defaultMessage: 'Support',
+  },
+  tabTitle: {
+    id: 'tabTitle',
+    description: 'Browser tab title for a page. {page} is the breadcrumb title of the current page and {bundle} is the product area.',
+    defaultMessage: '{page} | {bundle}',
+  },
+  tabTitleWithParent: {
+    id: 'tabTitleWithParent',
+    description: 'Browser tab title for a nested page. {page} is the current breadcrumb, {parent} is its immediate parent, and {bundle} is the product area.',
+    defaultMessage: '{page} - {parent} | {bundle}',
+  },
+  otherServicesTitle: {
+    id: 'otherServicesTitle',
+    description: 'All Services directory section heading for services outside the main console product areas.',
+    defaultMessage: 'Other Services',
+  },
+  redHatAiCatalog: {
+    id: 'redHatAiCatalog',
+    description: 'External link to the Red Hat AI Catalog in the Other Services section.',
+    defaultMessage: 'Red Hat AI Catalog',
+  },
+  redHatProductTrials: {
+    id: 'redHatProductTrials',
+    description: 'External link to Red Hat’s product trial catalog in the Other Services section.',
+    defaultMessage: 'Red Hat Product Trials',
+  },
+  trustedArtifactSigner: {
+    id: 'trustedArtifactSigner',
+    description: 'External product link to Trusted Artifact Signer in the Other Services section.',
+    defaultMessage: 'Trusted Artifact Signer',
+  },
+  trustedProfileAnalyzer: {
+    id: 'trustedProfileAnalyzer',
+    description: 'External product link to Trusted Profile Analyzer in the Other Services section.',
+    defaultMessage: 'Trusted Profile Analyzer',
+  },
+  globalFilterWorkloads: {
+    id: 'globalFilterWorkloads',
+    description: 'Heading above the selected workload chips in the global inventory filter.',
+    defaultMessage: 'Workloads',
+  },
+  inventoryCriticalColumn: {
+    id: 'inventoryCriticalColumn',
+    description: 'Inventory column heading for the count of critical recommendations for a system.',
+    defaultMessage: 'Critical',
+  },
+  inventoryImportantColumn: {
+    id: 'inventoryImportantColumn',
+    description: 'Inventory column heading for the count of important recommendations for a system.',
+    defaultMessage: 'Important',
+  },
+  inventoryModerateColumn: {
+    id: 'inventoryModerateColumn',
+    description: 'Inventory column heading for the count of moderate recommendations for a system.',
+    defaultMessage: 'Moderate',
+  },
+  inventoryLowColumn: {
+    id: 'inventoryLowColumn',
+    description: 'Inventory column heading for the count of low-severity recommendations for a system.',
+    defaultMessage: 'Low',
+  },
+  inventoryRecommendationsColumn: {
+    id: 'inventoryRecommendationsColumn',
+    description: 'Inventory column heading for the total count of recommendations for a system.',
+    defaultMessage: 'Recommendations',
+  },
+  inventoryInstallableAdvisoriesColumn: {
+    id: 'inventoryInstallableAdvisoriesColumn',
+    description: 'Inventory column heading for advisories that can be applied to a system.',
+    defaultMessage: 'Installable advisories',
+  },
+  inventorySystemIdColumn: {
+    id: 'inventorySystemIdColumn',
+    description: 'Inventory column heading for the system identifier.',
+    defaultMessage: 'System ID',
+  },
+  inventorySystemNameColumn: {
+    id: 'inventorySystemNameColumn',
+    description: 'Inventory column heading for the system display name.',
+    defaultMessage: 'System Name',
+  },
+  inventoryTotalCvesColumn: {
+    id: 'inventoryTotalCvesColumn',
+    description: 'Inventory column heading for the total number of known CVEs affecting a system.',
+    defaultMessage: 'Total CVEs',
+  },
+  inventoryHighSeverityCvesColumn: {
+    id: 'inventoryHighSeverityCvesColumn',
+    description: 'Inventory column heading for the counts of critical and high-severity CVEs affecting a system.',
+    defaultMessage: 'High severity CVEs',
+  },
+  inventoryTagsColumn: {
+    id: 'inventoryTagsColumn',
+    description: 'Heading for the system tag count column in the inventory proof-of-concept table.',
+    defaultMessage: 'Tags??',
+  },
+  inventoryOsColumn: {
+    id: 'inventoryOsColumn',
+    description: 'Short heading for the operating system column in the inventory table.',
+    defaultMessage: 'OS',
+  },
+  inventoryLastCheckInColumn: {
+    id: 'inventoryLastCheckInColumn',
+    description: 'Inventory column heading for the date that the system last reported in.',
+    defaultMessage: 'Last check-in',
+  },
+  inventoryUnknownRecommendations: {
+    id: 'inventoryUnknownRecommendations',
+    description: 'Inventory cell value when a recommendation count could not be determined.',
+    defaultMessage: 'Unknown',
+  },
+  inventoryUnknownAdvisories: {
+    id: 'inventoryUnknownAdvisories',
+    description: 'Inventory cell value when the number of installable advisories could not be determined.',
+    defaultMessage: 'unknown',
+  },
+  inventoryOsUnavailable: {
+    id: 'inventoryOsUnavailable',
+    description: 'Inventory cell value when the system did not report an operating system.',
+    defaultMessage: 'Not available',
+  },
+  previewOnlyFeatureTitle: {
+    id: 'previewOnlyFeatureTitle',
+    description: 'Heading of the modal opened by a Preview-only navigation link. {feature} is the name of the link the user clicked.',
+    defaultMessage: '{feature} is only available in our Preview Environment',
+  },
+  searchTopResults: {
+    id: 'searchTopResults',
+    description: 'Group heading above the best matching console pages in global search. {count} is the number of results shown in this group.',
+    defaultMessage: 'Top {count, number} results',
+  },
 });

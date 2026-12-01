@@ -75,6 +75,10 @@
     "defaultMessage": "All Services",
     "description": "Heading at the top of the full console service catalog page."
   },
+  "ansibleAutomationPlatformName": {
+    "defaultMessage": "Ansible Automation Platform",
+    "description": "Short Ansible product bundle name, used in navigation, Favorites, and the marketplace setup link."
+  },
   "ansibleAutomationPlatformProductName": {
     "defaultMessage": "Red Hat Ansible Automation Platform",
     "description": "Product name used as a platform link in the All Services sidebar."
@@ -82,6 +86,10 @@
   "apiDocumentation": {
     "defaultMessage": "API documentation",
     "description": "API documentation"
+  },
+  "applicationServicesName": {
+    "defaultMessage": "Application Services",
+    "description": "Application Services product bundle name, used in navigation, Favorites, and the marketplace setup link."
   },
   "askRedHat": {
     "defaultMessage": "Ask Red Hat",
@@ -199,6 +207,10 @@
     "defaultMessage": "System",
     "description": "System"
   },
+  "costManagementName": {
+    "defaultMessage": "Cost Management",
+    "description": "Short name of the Cost Management service, used in service discovery and the entitlement dialog."
+  },
   "degradedServiceConfigFromCache": {
     "defaultMessage": "Navigation Configuration",
     "description": "Label for navigation configuration service"
@@ -243,6 +255,10 @@
     "defaultMessage": "Describe the bug you encountered. Include where it is located and what action caused it. If this issue is urgent or blocking your workflow, <SupportCaseLink>Open a support case</SupportCaseLink>.",
     "description": "Bug report instructions with an inline link to open a support case. Keep SupportCaseLink around the link."
   },
+  "documentationBundleName": {
+    "defaultMessage": "Documentation",
+    "description": "Console navigation name of the Documentation bundle."
+  },
   "drawerContentLoadErrorBody": {
     "defaultMessage": "This feature could not be loaded. Please try again later.",
     "description": "Explanation below the error heading when a drawer feature fails to load."
@@ -279,9 +295,65 @@
     "defaultMessage": "Red Hat Enterprise Linux",
     "description": "Product name used as a platform link in the All Services sidebar."
   },
+  "entitlementAnsibleBody": {
+    "defaultMessage": "Red Hat Ansible Automation Platform simplifies the development and operation of automation workloads across diverse hybrid environments using Ansible Automation Controller, certified and supported content collections, and the hosted services on cloud.redhat.com.",
+    "description": "Explanation of what Red Hat Ansible Automation Platform does, shown in its missing entitlement dialog."
+  },
+  "entitlementAnsibleProduct": {
+    "defaultMessage": "Ansible Automation",
+    "description": "Short name of the Ansible product, used in the missing entitlement dialog’s image alternative text."
+  },
+  "entitlementAnsibleTitle": {
+    "defaultMessage": "Get started with Red Hat Ansible Automation Platform",
+    "description": "Heading of the missing entitlement dialog for Red Hat Ansible Automation Platform."
+  },
+  "entitlementContactUs": {
+    "defaultMessage": "Contact us",
+    "description": "Button in the Subscriptions entitlement dialog that links to the Red Hat account team."
+  },
+  "entitlementCostManagementBody": {
+    "defaultMessage": "Cost Management provides visibility and analysis for your OpenShift and cloud costs. To obtain access to Cost Management, become an OpenShift customer.",
+    "description": "Explanation and access requirements in the Cost Management entitlement dialog."
+  },
+  "entitlementCostManagementTitle": {
+    "defaultMessage": "Cost Management for OpenShift",
+    "description": "Heading of the missing entitlement dialog for the OpenShift Cost Management service."
+  },
+  "entitlementInsightsBody": {
+    "defaultMessage": "Red Hat Insights for Red Hat Enterprise Linux simplifies how IT teams maintain and optimize a stable, secure, and performant operating environment.<paragraphBreak></paragraphBreak>This is done by visualizing subscription and resource utilization of RHEL, and using powerful rule-based analytical models to proactively identify and prioritize operational and security risks so teams can take action faster and easier.<paragraphBreak></paragraphBreak>Start your trial today.",
+    "description": "Explanation and trial invitation in the Insights entitlement dialog. Each empty <paragraphBreak></paragraphBreak> tag separates two paragraphs."
+  },
+  "entitlementInsightsProduct": {
+    "defaultMessage": "Insights",
+    "description": "Short name of Red Hat Insights, used in the missing entitlement dialog’s image alternative text."
+  },
+  "entitlementInsightsTitle": {
+    "defaultMessage": "Red Hat Insights is included with your Red Hat Enterprise Linux subscription.",
+    "description": "Heading of the missing entitlement dialog for Red Hat Insights."
+  },
   "entitlementLearnMore": {
     "defaultMessage": "Learn more",
     "description": "Secondary action in the missing entitlement modal for learning about the service."
+  },
+  "entitlementLogoAlt": {
+    "defaultMessage": "{product} logo",
+    "description": "Alternative text for the product illustration in a missing entitlement dialog. {product} is the product name."
+  },
+  "entitlementNotNow": {
+    "defaultMessage": "Not now",
+    "description": "Button that dismisses the missing entitlement dialog without opening an external page."
+  },
+  "entitlementRequestTrial": {
+    "defaultMessage": "Request a trial",
+    "description": "Button in the Insights entitlement dialog that opens the Red Hat Enterprise Linux trial page."
+  },
+  "entitlementSubscriptionsBody": {
+    "defaultMessage": "Subscriptions enables you to understand your total subscription usage and capacity across your hybrid infrastructure over time.<paragraphBreak></paragraphBreak>If you are interested in trying Subscriptions, your Red Hat account team can help.",
+    "description": "Explanation and contact instructions in the Subscriptions entitlement dialog. The empty <paragraphBreak></paragraphBreak> tag separates the paragraphs."
+  },
+  "entitlementTryIt": {
+    "defaultMessage": "Try it",
+    "description": "Button in the Ansible entitlement dialog that opens the external product trial page."
   },
   "expandableServiceSearchToggle": {
     "defaultMessage": "Expandable search input toggle",
@@ -435,6 +507,10 @@
     "defaultMessage": "Global filter is not applicable for this page",
     "description": "Global filter is not applicable for this page"
   },
+  "globalFilterWorkloads": {
+    "defaultMessage": "Workloads",
+    "description": "Heading above the selected workload chips in the global inventory filter."
+  },
   "globalLearningResourcesPage": {
     "defaultMessage": "All learning resources",
     "description": "All learning resources"
@@ -495,6 +571,14 @@
     "defaultMessage": "Red Hat Hybrid Cloud Console",
     "description": "Product name shown on the header button that opens the All Services menu."
   },
+  "hybridCloudConsoleServiceName": {
+    "defaultMessage": "Hybrid Cloud Console",
+    "description": "Short product name shown as the service the user cannot access on a console authorization error page."
+  },
+  "iamBundleName": {
+    "defaultMessage": "Identity & Access Management",
+    "description": "Console navigation name of the bundle for identity and access management."
+  },
   "informDirectionDescriptionWithResearchTeamLink": {
     "defaultMessage": "By participating in feedback sessions, usability tests, and interviews with our <ResearchTeamLink>User Research Team</ResearchTeamLink>, your feedback will directly influence the future of Red Hat’s products. Opt in below to hear about future research opportunities via email.",
     "description": "Research opportunity description with an inline link to the User Research Team. Keep ResearchTeamLink around the link."
@@ -518,6 +602,70 @@
   "internalUser": {
     "defaultMessage": "Internal user",
     "description": "Internal user"
+  },
+  "inventoryCriticalColumn": {
+    "defaultMessage": "Critical",
+    "description": "Inventory column heading for the count of critical recommendations for a system."
+  },
+  "inventoryHighSeverityCvesColumn": {
+    "defaultMessage": "High severity CVEs",
+    "description": "Inventory column heading for the counts of critical and high-severity CVEs affecting a system."
+  },
+  "inventoryImportantColumn": {
+    "defaultMessage": "Important",
+    "description": "Inventory column heading for the count of important recommendations for a system."
+  },
+  "inventoryInstallableAdvisoriesColumn": {
+    "defaultMessage": "Installable advisories",
+    "description": "Inventory column heading for advisories that can be applied to a system."
+  },
+  "inventoryLastCheckInColumn": {
+    "defaultMessage": "Last check-in",
+    "description": "Inventory column heading for the date that the system last reported in."
+  },
+  "inventoryLowColumn": {
+    "defaultMessage": "Low",
+    "description": "Inventory column heading for the count of low-severity recommendations for a system."
+  },
+  "inventoryModerateColumn": {
+    "defaultMessage": "Moderate",
+    "description": "Inventory column heading for the count of moderate recommendations for a system."
+  },
+  "inventoryOsColumn": {
+    "defaultMessage": "OS",
+    "description": "Short heading for the operating system column in the inventory table."
+  },
+  "inventoryOsUnavailable": {
+    "defaultMessage": "Not available",
+    "description": "Inventory cell value when the system did not report an operating system."
+  },
+  "inventoryRecommendationsColumn": {
+    "defaultMessage": "Recommendations",
+    "description": "Inventory column heading for the total count of recommendations for a system."
+  },
+  "inventorySystemIdColumn": {
+    "defaultMessage": "System ID",
+    "description": "Inventory column heading for the system identifier."
+  },
+  "inventorySystemNameColumn": {
+    "defaultMessage": "System Name",
+    "description": "Inventory column heading for the system display name."
+  },
+  "inventoryTagsColumn": {
+    "defaultMessage": "Tags??",
+    "description": "Heading for the system tag count column in the inventory proof-of-concept table."
+  },
+  "inventoryTotalCvesColumn": {
+    "defaultMessage": "Total CVEs",
+    "description": "Inventory column heading for the total number of known CVEs affecting a system."
+  },
+  "inventoryUnknownAdvisories": {
+    "defaultMessage": "unknown",
+    "description": "Inventory cell value when the number of installable advisories could not be determined."
+  },
+  "inventoryUnknownRecommendations": {
+    "defaultMessage": "Unknown",
+    "description": "Inventory cell value when a recommendation count could not be determined."
   },
   "joinMailingList": {
     "defaultMessage": "Join mailing list",
@@ -567,6 +715,18 @@
     "defaultMessage": "Learn more about Preview Environment",
     "description": "Learn more about Preview Environment"
   },
+  "lightwellBeacon": {
+    "defaultMessage": "Beacon",
+    "description": "Navigation tab named Beacon in Lightwell."
+  },
+  "lightwellLens": {
+    "defaultMessage": "Lens",
+    "description": "Navigation tab named Lens in Lightwell."
+  },
+  "lightwellLogoAlt": {
+    "defaultMessage": "Lightwell Logo",
+    "description": "Alternative text for the Lightwell brand image in the masthead."
+  },
   "lightwellNavigationLabel": {
     "defaultMessage": "Lightwell navigation",
     "description": "Accessible landmark name for the horizontal navigation within Lightwell, a product name."
@@ -574,6 +734,14 @@
   "lightwellProductName": {
     "defaultMessage": "Lightwell",
     "description": "Product name. Shown as a section heading and link in the All Services sidebar, and as the masthead link to Lightwell home."
+  },
+  "lightwellRepositories": {
+    "defaultMessage": "Repositories",
+    "description": "Navigation tab for the Lightwell repository list."
+  },
+  "lightwellSubmissions": {
+    "defaultMessage": "Submissions",
+    "description": "Navigation tab for the Lightwell submissions list."
   },
   "loadingWorkspaceSelector": {
     "defaultMessage": "Loading workspace selector",
@@ -591,6 +759,14 @@
     "defaultMessage": "Log out",
     "description": "Log out"
   },
+  "marketplaceAnsibleDescription": {
+    "defaultMessage": "Learn how to install and configure your Ansible infrastructure.",
+    "description": "Description of the Ansible card on the marketplace setup completion page."
+  },
+  "marketplaceApplicationServicesDescription": {
+    "defaultMessage": "Learn how to access your Application services.",
+    "description": "Description of the Application Services card on the marketplace setup completion page."
+  },
   "marketplaceAzureSubscriptionSync": {
     "defaultMessage": "It may take up to two days for all subscription information between Red Hat and Microsoft to synchronize. If any subscription services are needed in the meantime, like technical support, simply note this in your request to receive the full benefit of your new subscription.",
     "description": "Body of the Microsoft Azure account-linking success banner, explaining the delay before subscriptions synchronize."
@@ -607,6 +783,18 @@
     "defaultMessage": "Welcome to the Red Hat Hybrid Cloud Console. If you cannot access production tools for a subscription that you have purchased, please wait 5 minutes and and confirm your subscription at subscription inventory.",
     "description": "Body of the non-Azure account-linking success banner, explaining what to do when a purchased subscription is not yet available."
   },
+  "marketplaceClusterDescription": {
+    "defaultMessage": "You can create a cluster to deploy to your cloud instance.",
+    "description": "Description of the cluster card on the marketplace setup completion page."
+  },
+  "marketplaceCreateCluster": {
+    "defaultMessage": "Create a cluster",
+    "description": "Link on the marketplace setup completion page for creating an OpenShift cluster."
+  },
+  "marketplaceCreateOsImage": {
+    "defaultMessage": "Create an OS image",
+    "description": "Link on the marketplace setup completion page for creating an operating system image."
+  },
   "marketplaceFooterCopyright": {
     "defaultMessage": "Copyright c {year} Red Hat, Inc.",
     "description": "Copyright notice in the marketplace product selection footer. {year} is the four-digit current year."
@@ -614,6 +802,10 @@
   "marketplaceManageSubscriptions": {
     "defaultMessage": "To manage or learn more about your Red Hat subscriptions, visit <SubscriptionsLink>subscriptions.</SubscriptionsLink>",
     "description": "Help text below the marketplace product list. Keep SubscriptionsLink around the text that links to the subscriptions service."
+  },
+  "marketplaceOsImageDescription": {
+    "defaultMessage": "You can create your own OS image to deploy to your cloud instance.",
+    "description": "Description of the operating system image card on the marketplace setup completion page."
   },
   "marketplacePoliciesAndGuidelines": {
     "defaultMessage": "All policies and guidelines",
@@ -643,6 +835,14 @@
     "defaultMessage": "View subscription inventory",
     "description": "Link label below the text in the marketplace account-linking success banner."
   },
+  "mobileStopUsingPreview": {
+    "defaultMessage": "Stop using the preview release",
+    "description": "Action in the narrow-screen masthead menu that switches back to production."
+  },
+  "mobileUsePreview": {
+    "defaultMessage": "Use the preview release",
+    "description": "Action in the narrow-screen masthead menu that switches to the preview release."
+  },
   "myAccess": {
     "defaultMessage": "My Access",
     "description": "My Access"
@@ -662,6 +862,10 @@
   "name": {
     "defaultMessage": "Name",
     "description": "Name"
+  },
+  "navigationLoading": {
+    "defaultMessage": "Loading...",
+    "description": "Accessible name of a placeholder link in the side navigation while navigation is loading."
   },
   "newRequestReview": {
     "defaultMessage": "You have a new access request that needs your review",
@@ -695,6 +899,10 @@
     "defaultMessage": "Customer Success",
     "description": "Tooltip and accessible label for the Rocket button that opens OpenShift Customer Success chat."
   },
+  "openShiftName": {
+    "defaultMessage": "OpenShift",
+    "description": "Short product name of the OpenShift bundle for console navigation."
+  },
   "openShiftProductName": {
     "defaultMessage": "Red Hat OpenShift",
     "description": "Product name used as a platform link in the All Services sidebar."
@@ -714,6 +922,10 @@
   "organizationIdUnavailable": {
     "defaultMessage": "N/A",
     "description": "Placeholder displayed for a request with no organization identifier in the organization switcher."
+  },
+  "otherServicesTitle": {
+    "defaultMessage": "Other Services",
+    "description": "All Services directory section heading for services outside the main console product areas."
   },
   "permissionErrorDescription": {
     "defaultMessage": "Contact your organization administrator(s) for more information or visit <MuaLink>My Access</MuaLink> to learn more about your permissions.",
@@ -747,6 +959,10 @@
     "defaultMessage": "You're in Hybrid Cloud Console Preview mode. <WideScreen> To return to production, turn off Preview mode</WideScreen>",
     "description": "Switch label when Preview mode is on. Keep the WideScreen tag around the instruction shown only on wider screens."
   },
+  "previewOnlyFeatureTitle": {
+    "defaultMessage": "{feature} is only available in our Preview Environment",
+    "description": "Heading of the modal opened by a Preview-only navigation link. {feature} is the name of the link the user clicked."
+  },
   "previewServiceTooltip": {
     "defaultMessage": "This service is a Preview.",
     "description": "Tooltip on the flask icon next to a Preview service in the sidebar."
@@ -771,6 +987,10 @@
     "defaultMessage": "You're in Hybrid Cloud Console production mode. <WideScreen> To see new pre-production features, turn on Preview mode</WideScreen>",
     "description": "Switch label when production mode is on. Keep the WideScreen tag around the instruction shown only on wider screens."
   },
+  "quayName": {
+    "defaultMessage": "Quay.io",
+    "description": "Product name of the Quay.io bundle for console navigation."
+  },
   "quickStarts": {
     "defaultMessage": "Quick starts",
     "description": "Quick starts"
@@ -778,6 +998,18 @@
   "quickstartsNavigationTitle": {
     "defaultMessage": "Quickstarts",
     "description": "Sidebar link to the step-by-step Quickstarts catalog for the current console bundle."
+  },
+  "redHatAiCatalog": {
+    "defaultMessage": "Red Hat AI Catalog",
+    "description": "External link to the Red Hat AI Catalog in the Other Services section."
+  },
+  "redHatLogoAlt": {
+    "defaultMessage": "Red Hat Logo",
+    "description": "Alternative text for the Red Hat brand image in the masthead."
+  },
+  "redHatProductTrials": {
+    "defaultMessage": "Red Hat Product Trials",
+    "description": "External link to Red Hat’s product trial catalog in the Other Services section."
   },
   "removeFromFavorites": {
     "defaultMessage": "Remove from Favorites",
@@ -806,6 +1038,10 @@
   "returnToHomepage": {
     "defaultMessage": "Return to home page",
     "description": "Return to home page"
+  },
+  "rhelName": {
+    "defaultMessage": "RHEL",
+    "description": "Abbreviated name of the Red Hat Enterprise Linux bundle for console navigation."
   },
   "safariProductName": {
     "defaultMessage": "Apple Safari",
@@ -859,6 +1095,10 @@
     "defaultMessage": "Copy",
     "description": "Tooltip before copying a Satellite registration token or command to the clipboard."
   },
+  "satelliteCreatedAtColumn": {
+    "defaultMessage": "Created At",
+    "description": "Column heading for when a Satellite registration or IP allowlist entry was created."
+  },
   "satelliteGenerateToken": {
     "defaultMessage": "Generate Token",
     "description": "Button in the Satellite registration card that requests a new registration token."
@@ -867,6 +1107,14 @@
     "defaultMessage": "IP allowlist",
     "description": "Section heading and table label for the list of approved Satellite server IP addresses."
   },
+  "satelliteIpBlockColumn": {
+    "defaultMessage": "IP Block",
+    "description": "Column heading for an IP address or CIDR range in the Satellite IP allowlist."
+  },
+  "satelliteOrgIdColumn": {
+    "defaultMessage": "Org ID",
+    "description": "Column heading for the organization identifier in the Satellite IP allowlist."
+  },
   "satelliteOrganizationRegistrationInstructions": {
     "defaultMessage": "Every Satellite server organization must be registered following the steps below.",
     "description": "Introduction above the numbered steps for registering a Satellite server organization."
@@ -874,6 +1122,10 @@
   "satelliteOrganizationRegistrationTitle": {
     "defaultMessage": "Satellite organization registration.",
     "description": "Heading of the Satellite card containing organization registration steps."
+  },
+  "satelliteRegistrationActionColumn": {
+    "defaultMessage": "Single action",
+    "description": "Responsive column label for the per-row action in the Satellite registrations table."
   },
   "satelliteRegistrationAddNodes": {
     "defaultMessage": "Add nodes to the IP Allow list located below",
@@ -886,6 +1138,10 @@
   "satelliteRegistrationFindOrganizationId": {
     "defaultMessage": "Run the following command from your Satellite server to get the organization id you want to register",
     "description": "Registration step introducing the command to look up an organization ID on the Satellite server."
+  },
+  "satelliteRegistrationNameColumn": {
+    "defaultMessage": "Name",
+    "description": "Column heading for the display name of a Satellite registration."
   },
   "satelliteRegistrationRunTask": {
     "defaultMessage": "Run the Hybrid Cloud registration task to register your Red Hat Satellite organization, replacing \"{organizationIdPlaceholder}\" with the organization id from Step 2. You will prompted to enter the token from Step 1.",
@@ -911,6 +1167,10 @@
     "defaultMessage": "Registrations",
     "description": "Card heading above the list of registered Satellite server organizations."
   },
+  "satelliteUnregister": {
+    "defaultMessage": "unregister",
+    "description": "Button on a Satellite registration row that unregisters that Satellite system."
+  },
   "searchAccount": {
     "defaultMessage": "Search account",
     "description": "Search account"
@@ -919,9 +1179,25 @@
     "defaultMessage": "External resources",
     "description": "Heading for the external links group in the masthead search results."
   },
+  "searchFeedbackError": {
+    "defaultMessage": "Something went wrong. Please try again.",
+    "description": "Message above the search feedback controls when the rating cannot be submitted."
+  },
+  "searchFeedbackQuestion": {
+    "defaultMessage": "Are these results helpful?",
+    "description": "Question above the thumbs-up and thumbs-down controls under the search results."
+  },
+  "searchFeedbackThanks": {
+    "defaultMessage": "Thank you for your feedback!",
+    "description": "Confirmation displayed after the user rates the search results."
+  },
   "searchForServices": {
     "defaultMessage": "Search for services",
     "description": "Placeholder in the console masthead search field."
+  },
+  "searchTopResults": {
+    "defaultMessage": "Top {count, number} results",
+    "description": "Group heading above the best matching console pages in global search. {count} is the number of results shown in this group."
   },
   "segmentError": {
     "defaultMessage": "Context used outside of its Provider!",
@@ -947,13 +1223,57 @@
     "defaultMessage": "Services <AllServicesLink>View all services</AllServicesLink>",
     "description": "Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the AllServicesLink tag around the link."
   },
+  "settingsAccessManagement": {
+    "defaultMessage": "Access management",
+    "description": "Settings menu link to access management for organization administrators using workspaces."
+  },
+  "settingsAuthenticationFactors": {
+    "defaultMessage": "Authentication Factors",
+    "description": "Settings menu link to the page for configuring authentication factors."
+  },
+  "settingsEnablePreview": {
+    "defaultMessage": "Enable \"Preview\" mode",
+    "description": "Desktop Settings menu action that turns on Preview mode."
+  },
+  "settingsExitPreview": {
+    "defaultMessage": "Exit \"Preview\" mode",
+    "description": "Desktop Settings menu action that switches from Preview mode to production."
+  },
+  "settingsIdentityAndAccessManagement": {
+    "defaultMessage": "Identity and Access Management",
+    "description": "Group heading in the Settings menu for identity, authentication, and access links."
+  },
+  "settingsIdentityProviderIntegration": {
+    "defaultMessage": "Identity Provider Integration",
+    "description": "Settings menu link to the page for configuring identity provider integration."
+  },
+  "settingsIntegrations": {
+    "defaultMessage": "Integrations",
+    "description": "Settings menu link to the console integrations page."
+  },
   "settingsMenuLabel": {
     "defaultMessage": "Settings menu",
     "description": "Accessible label for the gear button that opens the console settings menu."
   },
+  "settingsNotifications": {
+    "defaultMessage": "Notifications",
+    "description": "Settings menu link to the page for configuring notifications."
+  },
+  "settingsScheduler": {
+    "defaultMessage": "Scheduler",
+    "description": "Settings menu item that opens or closes the Scheduler drawer."
+  },
+  "settingsServiceAccounts": {
+    "defaultMessage": "Service Accounts",
+    "description": "Settings menu link to the page for managing service accounts."
+  },
   "settingsTooltip": {
     "defaultMessage": "Settings",
     "description": "Tooltip shown over the gear button in the console masthead."
+  },
+  "settingsUserAccess": {
+    "defaultMessage": "User Access",
+    "description": "Settings menu link to the original User Access administration page."
   },
   "shareFeedback": {
     "defaultMessage": "Share feedback",
@@ -995,6 +1315,18 @@
     "defaultMessage": "Submitting feedback only works in prod and stage",
     "description": "Submitting feedback only works in prod and stage"
   },
+  "subscriptionServicesName": {
+    "defaultMessage": "Subscription Services",
+    "description": "Console navigation name of the Subscription Services bundle."
+  },
+  "subscriptionsName": {
+    "defaultMessage": "Subscriptions",
+    "description": "Short name of the Subscriptions service, used in service discovery and the entitlement dialog."
+  },
+  "supportBundleName": {
+    "defaultMessage": "Support",
+    "description": "Console navigation name of the Support bundle."
+  },
   "supportOptions": {
     "defaultMessage": "Support options",
     "description": "Support options"
@@ -1002,6 +1334,14 @@
   "supportedBrowserReleases": {
     "defaultMessage": "We validate against and fully support our customers' use of the past two major releases of the following browsers:",
     "description": "Introduction to the list of browsers, specifying which releases Red Hat supports."
+  },
+  "tabTitle": {
+    "defaultMessage": "{page} | {bundle}",
+    "description": "Browser tab title for a page. {page} is the breadcrumb title of the current page and {bundle} is the product area."
+  },
+  "tabTitleWithParent": {
+    "defaultMessage": "{page} - {parent} | {bundle}",
+    "description": "Browser tab title for a nested page. {page} is the current breadcrumb, {parent} is its immediate parent, and {bundle} is the product area."
   },
   "tagSources": {
     "defaultMessage": "Tag sources",
@@ -1062,6 +1402,14 @@
   "togglePrimaryNavigation": {
     "defaultMessage": "Toggle primary navigation",
     "description": "Accessible label on the logged-out masthead button displayed as Log in."
+  },
+  "trustedArtifactSigner": {
+    "defaultMessage": "Trusted Artifact Signer",
+    "description": "External product link to Trusted Artifact Signer in the Other Services section."
+  },
+  "trustedProfileAnalyzer": {
+    "defaultMessage": "Trusted Profile Analyzer",
+    "description": "External product link to Trusted Profile Analyzer in the Other Services section."
   },
   "tryAgain": {
     "defaultMessage": "Try again",
