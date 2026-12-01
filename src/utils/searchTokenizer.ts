@@ -27,9 +27,10 @@ export function createSearchTokenizer(): Tokenizer {
     normalizationCache,
     tokenize(raw) {
       if (typeof raw !== 'string') return [raw];
-      // French elisions ("d’ensemble", "l'accès") are one segment; index the
-      // parts as well so "ensemble" matches.
-      const tokens = words(raw.toLowerCase()).flatMap((word) => [word, ...word.split(/['’]/).filter((part) => part && part !== word)]);
+      // French elisions ("d’ensemble", "l'accès") and hostnames
+      // ("docs.example.com") are one segment; index the parts as well so
+      // "ensemble" and "example" match, as Orama's English splitter did.
+      const tokens = words(raw.toLowerCase()).flatMap((word) => [word, ...word.split(/[.:'’]/).filter((part) => part && part !== word)]);
       return Array.from(new Set(tokens.map(foldAccents)));
     },
   };

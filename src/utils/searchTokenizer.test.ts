@@ -21,6 +21,10 @@ describe('createSearchTokenizer', () => {
     expect(tokenize('Vue d’ensemble')).toEqual(['vue', 'd’ensemble', 'd', 'ensemble']);
   });
 
+  it('indexes hostnames whole and by their parts', () => {
+    expect(tokenize('https://docs.example.com/')).toEqual(['https', 'docs.example.com', 'docs', 'example', 'com']);
+  });
+
   it('drops punctuation and duplicates', () => {
     expect(tokenize('Roles, roles!')).toEqual(['roles']);
   });
