@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import classNames from 'classnames';
 import debounce from 'lodash/debounce';
 import { Bullseye } from '@patternfly/react-core/dist/dynamic/layouts/Bullseye';
@@ -43,6 +45,7 @@ type SearchInputListener = {
 };
 
 const SearchInput = ({ onStateChange }: SearchInputListener) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [currentFeedbackType, setcurrentFeedbackType] = useState<SearchFeedbackType>();
@@ -208,7 +211,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
 
   const toggle = (
     <PFSearchInput
-      placeholder="Search for services"
+      placeholder={intl.formatMessage(messages.searchForServices)}
       value={searchValue}
       onChange={handleChange}
       onClear={(ev) => {
@@ -222,7 +225,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
         expandableInput: {
           isExpanded: willExpand(),
           onToggleExpand,
-          toggleAriaLabel: 'Expandable search input toggle',
+          toggleAriaLabel: intl.formatMessage(messages.expandableServiceSearchToggle),
         },
       }}
       onClick={onInputClick}
@@ -270,7 +273,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                 </MenuGroup>
               )}
               {externalItems.length > 0 && (
-                <MenuGroup label="External resources">
+                <MenuGroup label={intl.formatMessage(messages.searchExternalResources)}>
                   {externalItems.map((item) => (
                     <MenuItem
                       onKeyDown={onResultKeyDown}

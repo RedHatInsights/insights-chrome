@@ -47,9 +47,33 @@
     "defaultMessage": "After you use a feature in preview, you’ll stay in the Preview Environment until you manually exit the preview release. Leave the Preview Environment any time by clicking on the settings (gear) icon or preview icon in the top toolbar.",
     "description": "After you use a feature in preview, you’ll stay in the Preview Environment until you manually exit the preview release. Leave the Preview Environment any time by clicking on the settings (gear) icon or preview icon in the top toolbar."
   },
+  "aiExperienceIconAlt": {
+    "defaultMessage": "AI Experience",
+    "description": "Alternative text for the AI Experience icon used on the Help button in Preview."
+  },
+  "allServicesClearFilters": {
+    "defaultMessage": "Clear all filters",
+    "description": "Button in the All Services empty state that resets catalog filters."
+  },
+  "allServicesFavoriteInstructions": {
+    "defaultMessage": "Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ( <StarIcon></StarIcon> ) to add it to your favorites.",
+    "description": "Introductory help on the All Services page. Keep the empty StarIcon tag where the icon should appear in the sentence."
+  },
+  "allServicesLoadError": {
+    "defaultMessage": "Error",
+    "description": "Fallback text replacing the All Services page when the service catalog cannot be loaded."
+  },
   "allServicesMenuToggle": {
     "defaultMessage": "All services",
     "description": "Accessible name for the icon button that opens the All Services menu in the header."
+  },
+  "allServicesNoMatch": {
+    "defaultMessage": "No results match the filter criteria. Clear all filters and try again.",
+    "description": "Empty-state instructions when filters hide all items in the All Services catalog."
+  },
+  "allServicesTitle": {
+    "defaultMessage": "All Services",
+    "description": "Heading at the top of the full console service catalog page."
   },
   "ansibleAutomationPlatformProductName": {
     "defaultMessage": "Red Hat Ansible Automation Platform",
@@ -147,6 +171,10 @@
     "defaultMessage": "System",
     "description": "System color scheme"
   },
+  "contactOrgAdminWithAssistant": {
+    "defaultMessage": "Contact your org admin with the Virtual Assistant.",
+    "description": "Link-style button on the page-not-found screen that opens the Virtual Assistant to help contact an organization administrator."
+  },
   "contrast": {
     "defaultMessage": "Contrast",
     "description": "Contrast"
@@ -215,6 +243,14 @@
     "defaultMessage": "Describe the bug you encountered. Include where it is located and what action caused it. If this issue is urgent or blocking your workflow, <SupportCaseLink>Open a support case</SupportCaseLink>.",
     "description": "Bug report instructions with an inline link to open a support case. Keep SupportCaseLink around the link."
   },
+  "drawerContentLoadErrorBody": {
+    "defaultMessage": "This feature could not be loaded. Please try again later.",
+    "description": "Explanation below the error heading when a drawer feature fails to load."
+  },
+  "drawerContentLoadErrorTitle": {
+    "defaultMessage": "Unable to load content",
+    "description": "Heading in the drawer fallback when a feature inside the drawer fails to load."
+  },
   "edgeProductName": {
     "defaultMessage": "Microsoft Edge",
     "description": "Product name in the supported browsers list."
@@ -222,6 +258,18 @@
   "email": {
     "defaultMessage": "Email",
     "description": "Email"
+  },
+  "emptySearchHelp": {
+    "defaultMessage": "Try searching Hybrid Cloud help for more information.",
+    "description": "Suggestion below the empty search result when there is no Virtual Assistant button."
+  },
+  "emptySearchHelpWithAssistant": {
+    "defaultMessage": "Try searching Hybrid Cloud help or start a conversation with our <AssistantButton>Virtual Assistant.</AssistantButton>",
+    "description": "Advice when console search has no results and Virtual Assistant is available. Keep AssistantButton around the text that opens the assistant."
+  },
+  "emptySearchNoMatch": {
+    "defaultMessage": "No results match your criteria.",
+    "description": "Text beneath the console search empty-state heading saying the query matched nothing."
   },
   "enterFeedback": {
     "defaultMessage": "Enter your feedback: Do not include any personal information or other sensitive information.",
@@ -231,9 +279,21 @@
     "defaultMessage": "Red Hat Enterprise Linux",
     "description": "Product name used as a platform link in the All Services sidebar."
   },
+  "entitlementLearnMore": {
+    "defaultMessage": "Learn more",
+    "description": "Secondary action in the missing entitlement modal for learning about the service."
+  },
+  "expandableServiceSearchToggle": {
+    "defaultMessage": "Expandable search input toggle",
+    "description": "Accessible label for the button that expands the masthead search field."
+  },
   "favoriteServiceAction": {
     "defaultMessage": "Favorite {serviceName}",
     "description": "Accessible name for the star button that adds the named service to Favorites. serviceName is the service title."
+  },
+  "favoritedServicesTitle": {
+    "defaultMessage": "Favorited Services",
+    "description": "Heading above the console services the user has marked as favorites."
   },
   "favoritesCategory": {
     "defaultMessage": "Favorites",
@@ -379,9 +439,29 @@
     "defaultMessage": "All learning resources",
     "description": "All learning resources"
   },
+  "globalNavigationToggle": {
+    "defaultMessage": "Global navigation",
+    "description": "Accessible label for the masthead button that opens or closes the global navigation sidebar."
+  },
   "globalRuntimeErrorId": {
     "defaultMessage": "Sentry error ID: {errorId}",
     "description": "Global runtime error Id"
+  },
+  "goToInternalTools": {
+    "defaultMessage": "Go to internal tools",
+    "description": "Accessible label for the icon link to the Red Hat employee tools in the masthead."
+  },
+  "headerHelp": {
+    "defaultMessage": "Help",
+    "description": "Label for the Help tool in the masthead, shown as button text or as a tooltip on the legacy icon."
+  },
+  "headerMoreOptions": {
+    "defaultMessage": "More options",
+    "description": "Tooltip over the masthead overflow menu that appears on small screens."
+  },
+  "helpMenuLabel": {
+    "defaultMessage": "Help menu",
+    "description": "Accessible label for the question mark button that opens the legacy help menu."
   },
   "helpPanel": {
     "defaultMessage": "Help panel",
@@ -422,6 +502,10 @@
   "informRedhatDirection": {
     "defaultMessage": "Inform the direction of Red Hat",
     "description": "Inform the direction of Red Hat"
+  },
+  "insightsGlobalNavigation": {
+    "defaultMessage": "Insights Global Navigation",
+    "description": "Accessible landmark name for the Insights sidebar, including its loading state."
   },
   "insightsRhelDocumentation": {
     "defaultMessage": "Insights for RHEL Documentation",
@@ -483,9 +567,17 @@
     "defaultMessage": "Learn more about Preview Environment",
     "description": "Learn more about Preview Environment"
   },
+  "lightwellNavigationLabel": {
+    "defaultMessage": "Lightwell navigation",
+    "description": "Accessible landmark name for the horizontal navigation within Lightwell, a product name."
+  },
   "lightwellProductName": {
     "defaultMessage": "Lightwell",
-    "description": "Product name used as both a section heading and a link in the All Services sidebar."
+    "description": "Product name. Shown as a section heading and link in the All Services sidebar, and as the masthead link to Lightwell home."
+  },
+  "loadingWorkspaceSelector": {
+    "defaultMessage": "Loading workspace selector",
+    "description": "Screen-reader text for the placeholder shown while the workspace selector loads."
   },
   "loggedOut": {
     "defaultMessage": "You have successfully logged out.",
@@ -498,6 +590,58 @@
   "logout": {
     "defaultMessage": "Log out",
     "description": "Log out"
+  },
+  "marketplaceAzureSubscriptionSync": {
+    "defaultMessage": "It may take up to two days for all subscription information between Red Hat and Microsoft to synchronize. If any subscription services are needed in the meantime, like technical support, simply note this in your request to receive the full benefit of your new subscription.",
+    "description": "Body of the Microsoft Azure account-linking success banner, explaining the delay before subscriptions synchronize."
+  },
+  "marketplaceBannerAccountsLinked": {
+    "defaultMessage": "Congratulations, your Red Hat and {partner} accounts are linked",
+    "description": "Title of the success banner after a marketplace account is linked. {partner} is the marketplace name, such as AWS or Microsoft Azure."
+  },
+  "marketplaceBannerManageProduct": {
+    "defaultMessage": "Here you can configure or manage {product}.",
+    "description": "Optional final sentence in the account-linking success banner. {product} is the name of the product on the current page."
+  },
+  "marketplaceBannerSubscriptionWait": {
+    "defaultMessage": "Welcome to the Red Hat Hybrid Cloud Console. If you cannot access production tools for a subscription that you have purchased, please wait 5 minutes and and confirm your subscription at subscription inventory.",
+    "description": "Body of the non-Azure account-linking success banner, explaining what to do when a purchased subscription is not yet available."
+  },
+  "marketplaceFooterCopyright": {
+    "defaultMessage": "Copyright c {year} Red Hat, Inc.",
+    "description": "Copyright notice in the marketplace product selection footer. {year} is the four-digit current year."
+  },
+  "marketplaceManageSubscriptions": {
+    "defaultMessage": "To manage or learn more about your Red Hat subscriptions, visit <SubscriptionsLink>subscriptions.</SubscriptionsLink>",
+    "description": "Help text below the marketplace product list. Keep SubscriptionsLink around the text that links to the subscriptions service."
+  },
+  "marketplacePoliciesAndGuidelines": {
+    "defaultMessage": "All policies and guidelines",
+    "description": "Footer link to the full directory of Red Hat policies on the marketplace product selection page."
+  },
+  "marketplacePrivacyStatement": {
+    "defaultMessage": "Privacy statement",
+    "description": "Footer link to the Red Hat privacy policy on the marketplace product selection page."
+  },
+  "marketplaceProductSelectionAccountsConnected": {
+    "defaultMessage": "your Red Hat and {partner} accounts are connected and you can now access Red Hat support resources",
+    "description": "Second line of the product selection success heading, after Congratulations. {partner} is the marketplace name, such as AWS."
+  },
+  "marketplaceProductSelectionCongratulations": {
+    "defaultMessage": "Congratulations,",
+    "description": "First, centered line of the account-connection success heading on the marketplace product selection page."
+  },
+  "marketplaceProductSelectionStart": {
+    "defaultMessage": "To get started using your Red Hat products, follow the links below",
+    "description": "Introduction above the list of Red Hat product links on the marketplace product selection page."
+  },
+  "marketplaceTermsOfService": {
+    "defaultMessage": "Terms of service",
+    "description": "Footer link to the Red Hat terms of use on the marketplace product selection page."
+  },
+  "marketplaceViewSubscriptionInventory": {
+    "defaultMessage": "View subscription inventory",
+    "description": "Link label below the text in the marketplace account-linking success banner."
   },
   "myAccess": {
     "defaultMessage": "My Access",
@@ -542,6 +686,14 @@
   "noResults": {
     "defaultMessage": "No results",
     "description": "No results"
+  },
+  "noResultsFound": {
+    "defaultMessage": "No results found",
+    "description": "Empty-state heading when the console search or All Services filter has no matches."
+  },
+  "openShiftCustomerSuccess": {
+    "defaultMessage": "Customer Success",
+    "description": "Tooltip and accessible label for the Rocket button that opens OpenShift Customer Success chat."
   },
   "openShiftProductName": {
     "defaultMessage": "Red Hat OpenShift",
@@ -595,6 +747,10 @@
     "defaultMessage": "You're in Hybrid Cloud Console Preview mode. <WideScreen> To return to production, turn off Preview mode</WideScreen>",
     "description": "Switch label when Preview mode is on. Keep the WideScreen tag around the instruction shown only on wider screens."
   },
+  "previewServiceTooltip": {
+    "defaultMessage": "This service is a Preview.",
+    "description": "Tooltip on the flask icon next to a Preview service in the sidebar."
+  },
   "previewSettingsHint": {
     "defaultMessage": "You can enable \"Preview\" from the Settings menu <CogIcon></CogIcon> at any time.",
     "description": "Help text under the option to hide the Preview banner. CogIcon inserts the Settings gear icon."
@@ -618,6 +774,10 @@
   "quickStarts": {
     "defaultMessage": "Quick starts",
     "description": "Quick starts"
+  },
+  "quickstartsNavigationTitle": {
+    "defaultMessage": "Quickstarts",
+    "description": "Sidebar link to the step-by-step Quickstarts catalog for the current console bundle."
   },
   "removeFromFavorites": {
     "defaultMessage": "Remove from Favorites",
@@ -651,9 +811,117 @@
     "defaultMessage": "Apple Safari",
     "description": "Product name in the supported browsers list."
   },
+  "satelliteAllowlistAddButton": {
+    "defaultMessage": "Add IP Addresses",
+    "description": "Button below the Satellite allowlist table that opens the add IP address dialog."
+  },
+  "satelliteAllowlistAddInstructions": {
+    "defaultMessage": "Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allowlist.",
+    "description": "Instructions above the IP address input in the Satellite allowlist add dialog."
+  },
+  "satelliteAllowlistAddTitle": {
+    "defaultMessage": "Add IP addresses to allowlist",
+    "description": "Title of the Satellite dialog where administrators add allowed IP addresses or ranges."
+  },
+  "satelliteAllowlistEmptyBody": {
+    "defaultMessage": "Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allow-list.",
+    "description": "Explanation under the empty Satellite allowlist table heading."
+  },
+  "satelliteAllowlistEmptyTitle": {
+    "defaultMessage": "No IP addresses allowed",
+    "description": "Empty-state heading in the Satellite allowlist table when no IP addresses have been added."
+  },
+  "satelliteAllowlistInvalidIp": {
+    "defaultMessage": "Enter a valid IP address or CIDR notation IP range",
+    "description": "Validation error below the IP address input in the Satellite allowlist add dialog. CIDR is an IP range notation."
+  },
+  "satelliteAllowlistRemove": {
+    "defaultMessage": "Remove",
+    "description": "Action for removing an IP address from the Satellite allowlist, in the table and confirmation dialog."
+  },
+  "satelliteAllowlistRemoveInstructions": {
+    "defaultMessage": "The following IP addresses will be removed from the allowlist",
+    "description": "Text above the list of IP addresses that will be removed if the administrator confirms."
+  },
+  "satelliteAllowlistRemoveTitle": {
+    "defaultMessage": "Remove IP addresses from allowlist",
+    "description": "Title of the confirmation dialog for removing IP addresses from the Satellite allowlist."
+  },
+  "satelliteAllowlistSubmit": {
+    "defaultMessage": "Submit",
+    "description": "Button that submits the IP addresses entered in the Satellite allowlist add dialog."
+  },
+  "satelliteClipboardCopied": {
+    "defaultMessage": "Copied",
+    "description": "Confirmation tooltip after copying a Satellite registration token or command to the clipboard."
+  },
+  "satelliteClipboardCopy": {
+    "defaultMessage": "Copy",
+    "description": "Tooltip before copying a Satellite registration token or command to the clipboard."
+  },
+  "satelliteGenerateToken": {
+    "defaultMessage": "Generate Token",
+    "description": "Button in the Satellite registration card that requests a new registration token."
+  },
+  "satelliteIpAllowlist": {
+    "defaultMessage": "IP allowlist",
+    "description": "Section heading and table label for the list of approved Satellite server IP addresses."
+  },
+  "satelliteOrganizationRegistrationInstructions": {
+    "defaultMessage": "Every Satellite server organization must be registered following the steps below.",
+    "description": "Introduction above the numbered steps for registering a Satellite server organization."
+  },
+  "satelliteOrganizationRegistrationTitle": {
+    "defaultMessage": "Satellite organization registration.",
+    "description": "Heading of the Satellite card containing organization registration steps."
+  },
+  "satelliteRegistrationAddNodes": {
+    "defaultMessage": "Add nodes to the IP Allow list located below",
+    "description": "Registration step directing the administrator to the IP allowlist farther down the Satellite page."
+  },
+  "satelliteRegistrationCopyToken": {
+    "defaultMessage": "Copy the registration token above",
+    "description": "Registration step directing the administrator to copy the token from the Satellite card above."
+  },
+  "satelliteRegistrationFindOrganizationId": {
+    "defaultMessage": "Run the following command from your Satellite server to get the organization id you want to register",
+    "description": "Registration step introducing the command to look up an organization ID on the Satellite server."
+  },
+  "satelliteRegistrationRunTask": {
+    "defaultMessage": "Run the Hybrid Cloud registration task to register your Red Hat Satellite organization, replacing \"{organizationIdPlaceholder}\" with the organization id from Step 2. You will prompted to enter the token from Step 1.",
+    "description": "Registration step explaining how to run the Satellite registration command. {organizationIdPlaceholder} is the literal command placeholder to replace."
+  },
+  "satelliteRegistrationTokenInstructions": {
+    "defaultMessage": "Use this token to register your Satellite server organization. Note: The token expires in 5 minutes.",
+    "description": "Explanation of the purpose and lifetime of the token in the Satellite registration token card."
+  },
+  "satelliteRegistrationTokenTitle": {
+    "defaultMessage": "Your Registration Token",
+    "description": "Heading of the Satellite card containing the user’s registration token."
+  },
+  "satelliteRegistrationsEmpty": {
+    "defaultMessage": "There are no registrations",
+    "description": "Empty-state text when no Satellite server organizations are registered."
+  },
+  "satelliteRegistrationsTableLabel": {
+    "defaultMessage": "Misc table",
+    "description": "Accessible name of the table of Satellite organization registrations."
+  },
+  "satelliteRegistrationsTitle": {
+    "defaultMessage": "Registrations",
+    "description": "Card heading above the list of registered Satellite server organizations."
+  },
   "searchAccount": {
     "defaultMessage": "Search account",
     "description": "Search account"
+  },
+  "searchExternalResources": {
+    "defaultMessage": "External resources",
+    "description": "Heading for the external links group in the masthead search results."
+  },
+  "searchForServices": {
+    "defaultMessage": "Search for services",
+    "description": "Placeholder in the console masthead search field."
   },
   "segmentError": {
     "defaultMessage": "Context used outside of its Provider!",
@@ -678,6 +946,14 @@
   "servicesCategoryWithLink": {
     "defaultMessage": "Services <AllServicesLink>View all services</AllServicesLink>",
     "description": "Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the AllServicesLink tag around the link."
+  },
+  "settingsMenuLabel": {
+    "defaultMessage": "Settings menu",
+    "description": "Accessible label for the gear button that opens the console settings menu."
+  },
+  "settingsTooltip": {
+    "defaultMessage": "Settings",
+    "description": "Tooltip shown over the gear button in the console masthead."
   },
   "shareFeedback": {
     "defaultMessage": "Share feedback",
@@ -779,6 +1055,14 @@
     "defaultMessage": "There will be a catalog page for {bundle} bundle",
     "description": "There will be a catalog page for {bundle} bundle"
   },
+  "toggleHelpPanel": {
+    "defaultMessage": "Toggle help panel",
+    "description": "Accessible label for the masthead button that opens or closes the help panel."
+  },
+  "togglePrimaryNavigation": {
+    "defaultMessage": "Toggle primary navigation",
+    "description": "Accessible label on the logged-out masthead button displayed as Log in."
+  },
   "tryAgain": {
     "defaultMessage": "Try again",
     "description": "Try again"
@@ -819,6 +1103,14 @@
     "defaultMessage": "Use feature in preview",
     "description": "Use feature in preview"
   },
+  "userAvatarAlt": {
+    "defaultMessage": "User Avatar",
+    "description": "Alternative text for the signed-in user’s avatar in the masthead."
+  },
+  "userMenuOverflowActions": {
+    "defaultMessage": "Overflow actions",
+    "description": "Accessible label for the dropdown that contains account and overflow actions."
+  },
   "userPreferences": {
     "defaultMessage": "User Preferences",
     "description": "User Preferences"
@@ -858,5 +1150,9 @@
   "weNeverSharePersonalInformation": {
     "defaultMessage": "We never share your personal information, and you can opt out at any time.",
     "description": "We never share your personal information, and you can opt out at any time."
+  },
+  "workspacesModelAvailable": {
+    "defaultMessage": "Workspaces model available",
+    "description": "Badge next to the masthead link to access management when the organization can use the Workspaces access model."
   }
 }

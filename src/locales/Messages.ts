@@ -48,7 +48,7 @@ export default defineMessages({
   },
   lightwellProductName: {
     id: 'lightwellProductName',
-    description: 'Product name used as both a section heading and a link in the All Services sidebar.',
+    description: 'Product name. Shown as a section heading and link in the All Services sidebar, and as the masthead link to Lightwell home.',
     defaultMessage: 'Lightwell',
   },
   servicesCategoryWithLink: {
@@ -1082,5 +1082,380 @@ export default defineMessages({
     id: 'degradedServiceNavigation',
     description: 'Combined label for degraded bundle navigation and service catalog visibility or loading',
     defaultMessage: 'Navigation',
+  },
+  togglePrimaryNavigation: {
+    id: 'togglePrimaryNavigation',
+    description: 'Accessible label on the logged-out masthead button displayed as Log in.',
+    defaultMessage: 'Toggle primary navigation',
+  },
+  globalNavigationToggle: {
+    id: 'globalNavigationToggle',
+    description: 'Accessible label for the masthead button that opens or closes the global navigation sidebar.',
+    defaultMessage: 'Global navigation',
+  },
+  goToInternalTools: {
+    id: 'goToInternalTools',
+    description: 'Accessible label for the icon link to the Red Hat employee tools in the masthead.',
+    defaultMessage: 'Go to internal tools',
+  },
+  settingsTooltip: {
+    id: 'settingsTooltip',
+    description: 'Tooltip shown over the gear button in the console masthead.',
+    defaultMessage: 'Settings',
+  },
+  settingsMenuLabel: {
+    id: 'settingsMenuLabel',
+    description: 'Accessible label for the gear button that opens the console settings menu.',
+    defaultMessage: 'Settings menu',
+  },
+  workspacesModelAvailable: {
+    id: 'workspacesModelAvailable',
+    description: 'Badge next to the masthead link to access management when the organization can use the Workspaces access model.',
+    defaultMessage: 'Workspaces model available',
+  },
+  aiExperienceIconAlt: {
+    id: 'aiExperienceIconAlt',
+    description: 'Alternative text for the AI Experience icon used on the Help button in Preview.',
+    defaultMessage: 'AI Experience',
+  },
+  toggleHelpPanel: {
+    id: 'toggleHelpPanel',
+    description: 'Accessible label for the masthead button that opens or closes the help panel.',
+    defaultMessage: 'Toggle help panel',
+  },
+  headerHelp: {
+    id: 'headerHelp',
+    description: 'Label for the Help tool in the masthead, shown as button text or as a tooltip on the legacy icon.',
+    defaultMessage: 'Help',
+  },
+  helpMenuLabel: {
+    id: 'helpMenuLabel',
+    description: 'Accessible label for the question mark button that opens the legacy help menu.',
+    defaultMessage: 'Help menu',
+  },
+  headerMoreOptions: {
+    id: 'headerMoreOptions',
+    description: 'Tooltip over the masthead overflow menu that appears on small screens.',
+    defaultMessage: 'More options',
+  },
+  userAvatarAlt: {
+    id: 'userAvatarAlt',
+    description: 'Alternative text for the signed-in user’s avatar in the masthead.',
+    defaultMessage: 'User Avatar',
+  },
+  userMenuOverflowActions: {
+    id: 'userMenuOverflowActions',
+    description: 'Accessible label for the dropdown that contains account and overflow actions.',
+    defaultMessage: 'Overflow actions',
+  },
+  previewServiceTooltip: {
+    id: 'previewServiceTooltip',
+    description: 'Tooltip on the flask icon next to a Preview service in the sidebar.',
+    defaultMessage: 'This service is a Preview.',
+  },
+  lightwellNavigationLabel: {
+    id: 'lightwellNavigationLabel',
+    description: 'Accessible landmark name for the horizontal navigation within Lightwell, a product name.',
+    defaultMessage: 'Lightwell navigation',
+  },
+  insightsGlobalNavigation: {
+    id: 'insightsGlobalNavigation',
+    description: 'Accessible landmark name for the Insights sidebar, including its loading state.',
+    defaultMessage: 'Insights Global Navigation',
+  },
+  quickstartsNavigationTitle: {
+    id: 'quickstartsNavigationTitle',
+    description: 'Sidebar link to the step-by-step Quickstarts catalog for the current console bundle.',
+    defaultMessage: 'Quickstarts',
+  },
+  entitlementLearnMore: {
+    id: 'entitlementLearnMore',
+    description: 'Secondary action in the missing entitlement modal for learning about the service.',
+    defaultMessage: 'Learn more',
+  },
+  contactOrgAdminWithAssistant: {
+    id: 'contactOrgAdminWithAssistant',
+    description: 'Link-style button on the page-not-found screen that opens the Virtual Assistant to help contact an organization administrator.',
+    defaultMessage: 'Contact your org admin with the Virtual Assistant.',
+  },
+  drawerContentLoadErrorTitle: {
+    id: 'drawerContentLoadErrorTitle',
+    description: 'Heading in the drawer fallback when a feature inside the drawer fails to load.',
+    defaultMessage: 'Unable to load content',
+  },
+  drawerContentLoadErrorBody: {
+    id: 'drawerContentLoadErrorBody',
+    description: 'Explanation below the error heading when a drawer feature fails to load.',
+    defaultMessage: 'This feature could not be loaded. Please try again later.',
+  },
+  openShiftCustomerSuccess: {
+    id: 'openShiftCustomerSuccess',
+    description: 'Tooltip and accessible label for the Rocket button that opens OpenShift Customer Success chat.',
+    defaultMessage: 'Customer Success',
+  },
+  satelliteAllowlistAddTitle: {
+    id: 'satelliteAllowlistAddTitle',
+    description: 'Title of the Satellite dialog where administrators add allowed IP addresses or ranges.',
+    defaultMessage: 'Add IP addresses to allowlist',
+  },
+  satelliteAllowlistAddInstructions: {
+    id: 'satelliteAllowlistAddInstructions',
+    description: 'Instructions above the IP address input in the Satellite allowlist add dialog.',
+    defaultMessage: 'Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allowlist.',
+  },
+  satelliteAllowlistInvalidIp: {
+    id: 'satelliteAllowlistInvalidIp',
+    description: 'Validation error below the IP address input in the Satellite allowlist add dialog. CIDR is an IP range notation.',
+    defaultMessage: 'Enter a valid IP address or CIDR notation IP range',
+  },
+  satelliteAllowlistSubmit: {
+    id: 'satelliteAllowlistSubmit',
+    description: 'Button that submits the IP addresses entered in the Satellite allowlist add dialog.',
+    defaultMessage: 'Submit',
+  },
+  satelliteAllowlistRemoveTitle: {
+    id: 'satelliteAllowlistRemoveTitle',
+    description: 'Title of the confirmation dialog for removing IP addresses from the Satellite allowlist.',
+    defaultMessage: 'Remove IP addresses from allowlist',
+  },
+  satelliteAllowlistRemoveInstructions: {
+    id: 'satelliteAllowlistRemoveInstructions',
+    description: 'Text above the list of IP addresses that will be removed if the administrator confirms.',
+    defaultMessage: 'The following IP addresses will be removed from the allowlist',
+  },
+  satelliteAllowlistRemove: {
+    id: 'satelliteAllowlistRemove',
+    description: 'Action for removing an IP address from the Satellite allowlist, in the table and confirmation dialog.',
+    defaultMessage: 'Remove',
+  },
+  satelliteAllowlistEmptyTitle: {
+    id: 'satelliteAllowlistEmptyTitle',
+    description: 'Empty-state heading in the Satellite allowlist table when no IP addresses have been added.',
+    defaultMessage: 'No IP addresses allowed',
+  },
+  satelliteAllowlistEmptyBody: {
+    id: 'satelliteAllowlistEmptyBody',
+    description: 'Explanation under the empty Satellite allowlist table heading.',
+    defaultMessage: 'Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allow-list.',
+  },
+  satelliteIpAllowlist: {
+    id: 'satelliteIpAllowlist',
+    description: 'Section heading and table label for the list of approved Satellite server IP addresses.',
+    defaultMessage: 'IP allowlist',
+  },
+  satelliteAllowlistAddButton: {
+    id: 'satelliteAllowlistAddButton',
+    description: 'Button below the Satellite allowlist table that opens the add IP address dialog.',
+    defaultMessage: 'Add IP Addresses',
+  },
+  satelliteRegistrationsEmpty: {
+    id: 'satelliteRegistrationsEmpty',
+    description: 'Empty-state text when no Satellite server organizations are registered.',
+    defaultMessage: 'There are no registrations',
+  },
+  satelliteRegistrationsTableLabel: {
+    id: 'satelliteRegistrationsTableLabel',
+    description: 'Accessible name of the table of Satellite organization registrations.',
+    defaultMessage: 'Misc table',
+  },
+  emptySearchHelpWithAssistant: {
+    id: 'emptySearchHelpWithAssistant',
+    description: 'Advice when console search has no results and Virtual Assistant is available. Keep AssistantButton around the text that opens the assistant.',
+    defaultMessage: 'Try searching Hybrid Cloud help or start a conversation with our <AssistantButton>Virtual Assistant.</AssistantButton>',
+  },
+  noResultsFound: {
+    id: 'noResultsFound',
+    description: 'Empty-state heading when the console search or All Services filter has no matches.',
+    defaultMessage: 'No results found',
+  },
+  emptySearchNoMatch: {
+    id: 'emptySearchNoMatch',
+    description: 'Text beneath the console search empty-state heading saying the query matched nothing.',
+    defaultMessage: 'No results match your criteria.',
+  },
+  emptySearchHelp: {
+    id: 'emptySearchHelp',
+    description: 'Suggestion below the empty search result when there is no Virtual Assistant button.',
+    defaultMessage: 'Try searching Hybrid Cloud help for more information.',
+  },
+  searchForServices: {
+    id: 'searchForServices',
+    description: 'Placeholder in the console masthead search field.',
+    defaultMessage: 'Search for services',
+  },
+  expandableServiceSearchToggle: {
+    id: 'expandableServiceSearchToggle',
+    description: 'Accessible label for the button that expands the masthead search field.',
+    defaultMessage: 'Expandable search input toggle',
+  },
+  searchExternalResources: {
+    id: 'searchExternalResources',
+    description: 'Heading for the external links group in the masthead search results.',
+    defaultMessage: 'External resources',
+  },
+  marketplaceFooterCopyright: {
+    id: 'marketplaceFooterCopyright',
+    description: 'Copyright notice in the marketplace product selection footer. {year} is the four-digit current year.',
+    defaultMessage: 'Copyright c {year} Red Hat, Inc.',
+  },
+  marketplacePrivacyStatement: {
+    id: 'marketplacePrivacyStatement',
+    description: 'Footer link to the Red Hat privacy policy on the marketplace product selection page.',
+    defaultMessage: 'Privacy statement',
+  },
+  marketplaceTermsOfService: {
+    id: 'marketplaceTermsOfService',
+    description: 'Footer link to the Red Hat terms of use on the marketplace product selection page.',
+    defaultMessage: 'Terms of service',
+  },
+  marketplacePoliciesAndGuidelines: {
+    id: 'marketplacePoliciesAndGuidelines',
+    description: 'Footer link to the full directory of Red Hat policies on the marketplace product selection page.',
+    defaultMessage: 'All policies and guidelines',
+  },
+  marketplaceProductSelectionCongratulations: {
+    id: 'marketplaceProductSelectionCongratulations',
+    description: 'First, centered line of the account-connection success heading on the marketplace product selection page.',
+    defaultMessage: 'Congratulations,',
+  },
+  marketplaceProductSelectionAccountsConnected: {
+    id: 'marketplaceProductSelectionAccountsConnected',
+    description: 'Second line of the product selection success heading, after Congratulations. {partner} is the marketplace name, such as AWS.',
+    defaultMessage: 'your Red Hat and {partner} accounts are connected and you can now access Red Hat support resources',
+  },
+  marketplaceProductSelectionStart: {
+    id: 'marketplaceProductSelectionStart',
+    description: 'Introduction above the list of Red Hat product links on the marketplace product selection page.',
+    defaultMessage: 'To get started using your Red Hat products, follow the links below',
+  },
+  marketplaceManageSubscriptions: {
+    id: 'marketplaceManageSubscriptions',
+    description: 'Help text below the marketplace product list. Keep SubscriptionsLink around the text that links to the subscriptions service.',
+    defaultMessage: 'To manage or learn more about your Red Hat subscriptions, visit <SubscriptionsLink>subscriptions.</SubscriptionsLink>',
+  },
+  marketplaceBannerAccountsLinked: {
+    id: 'marketplaceBannerAccountsLinked',
+    description: 'Title of the success banner after a marketplace account is linked. {partner} is the marketplace name, such as AWS or Microsoft Azure.',
+    defaultMessage: 'Congratulations, your Red Hat and {partner} accounts are linked',
+  },
+  marketplaceAzureSubscriptionSync: {
+    id: 'marketplaceAzureSubscriptionSync',
+    description: 'Body of the Microsoft Azure account-linking success banner, explaining the delay before subscriptions synchronize.',
+    defaultMessage:
+      'It may take up to two days for all subscription information between Red Hat and Microsoft to synchronize. If any subscription services are needed in the meantime, like technical support, simply note this in your request to receive the full benefit of your new subscription.',
+  },
+  marketplaceBannerSubscriptionWait: {
+    id: 'marketplaceBannerSubscriptionWait',
+    description: 'Body of the non-Azure account-linking success banner, explaining what to do when a purchased subscription is not yet available.',
+    defaultMessage:
+      'Welcome to the Red Hat Hybrid Cloud Console. If you cannot access production tools for a subscription that you have purchased, please wait 5 minutes and and confirm your subscription at subscription inventory.',
+  },
+  marketplaceBannerManageProduct: {
+    id: 'marketplaceBannerManageProduct',
+    description: 'Optional final sentence in the account-linking success banner. {product} is the name of the product on the current page.',
+    defaultMessage: 'Here you can configure or manage {product}.',
+  },
+  marketplaceViewSubscriptionInventory: {
+    id: 'marketplaceViewSubscriptionInventory',
+    description: 'Link label below the text in the marketplace account-linking success banner.',
+    defaultMessage: 'View subscription inventory',
+  },
+  loadingWorkspaceSelector: {
+    id: 'loadingWorkspaceSelector',
+    description: 'Screen-reader text for the placeholder shown while the workspace selector loads.',
+    defaultMessage: 'Loading workspace selector',
+  },
+  allServicesLoadError: {
+    id: 'allServicesLoadError',
+    description: 'Fallback text replacing the All Services page when the service catalog cannot be loaded.',
+    defaultMessage: 'Error',
+  },
+  allServicesTitle: {
+    id: 'allServicesTitle',
+    description: 'Heading at the top of the full console service catalog page.',
+    defaultMessage: 'All Services',
+  },
+  allServicesFavoriteInstructions: {
+    id: 'allServicesFavoriteInstructions',
+    description: 'Introductory help on the All Services page. Keep the empty StarIcon tag where the icon should appear in the sentence.',
+    defaultMessage:
+      'Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ( <StarIcon></StarIcon> ) to add it to your favorites.',
+  },
+  allServicesNoMatch: {
+    id: 'allServicesNoMatch',
+    description: 'Empty-state instructions when filters hide all items in the All Services catalog.',
+    defaultMessage: 'No results match the filter criteria. Clear all filters and try again.',
+  },
+  allServicesClearFilters: {
+    id: 'allServicesClearFilters',
+    description: 'Button in the All Services empty state that resets catalog filters.',
+    defaultMessage: 'Clear all filters',
+  },
+  favoritedServicesTitle: {
+    id: 'favoritedServicesTitle',
+    description: 'Heading above the console services the user has marked as favorites.',
+    defaultMessage: 'Favorited Services',
+  },
+  satelliteRegistrationTokenTitle: {
+    id: 'satelliteRegistrationTokenTitle',
+    description: 'Heading of the Satellite card containing the user’s registration token.',
+    defaultMessage: 'Your Registration Token',
+  },
+  satelliteRegistrationTokenInstructions: {
+    id: 'satelliteRegistrationTokenInstructions',
+    description: 'Explanation of the purpose and lifetime of the token in the Satellite registration token card.',
+    defaultMessage: 'Use this token to register your Satellite server organization. Note: The token expires in 5 minutes.',
+  },
+  satelliteGenerateToken: {
+    id: 'satelliteGenerateToken',
+    description: 'Button in the Satellite registration card that requests a new registration token.',
+    defaultMessage: 'Generate Token',
+  },
+  satelliteClipboardCopy: {
+    id: 'satelliteClipboardCopy',
+    description: 'Tooltip before copying a Satellite registration token or command to the clipboard.',
+    defaultMessage: 'Copy',
+  },
+  satelliteClipboardCopied: {
+    id: 'satelliteClipboardCopied',
+    description: 'Confirmation tooltip after copying a Satellite registration token or command to the clipboard.',
+    defaultMessage: 'Copied',
+  },
+  satelliteOrganizationRegistrationTitle: {
+    id: 'satelliteOrganizationRegistrationTitle',
+    description: 'Heading of the Satellite card containing organization registration steps.',
+    defaultMessage: 'Satellite organization registration.',
+  },
+  satelliteOrganizationRegistrationInstructions: {
+    id: 'satelliteOrganizationRegistrationInstructions',
+    description: 'Introduction above the numbered steps for registering a Satellite server organization.',
+    defaultMessage: 'Every Satellite server organization must be registered following the steps below.',
+  },
+  satelliteRegistrationAddNodes: {
+    id: 'satelliteRegistrationAddNodes',
+    description: 'Registration step directing the administrator to the IP allowlist farther down the Satellite page.',
+    defaultMessage: 'Add nodes to the IP Allow list located below',
+  },
+  satelliteRegistrationCopyToken: {
+    id: 'satelliteRegistrationCopyToken',
+    description: 'Registration step directing the administrator to copy the token from the Satellite card above.',
+    defaultMessage: 'Copy the registration token above',
+  },
+  satelliteRegistrationFindOrganizationId: {
+    id: 'satelliteRegistrationFindOrganizationId',
+    description: 'Registration step introducing the command to look up an organization ID on the Satellite server.',
+    defaultMessage: 'Run the following command from your Satellite server to get the organization id you want to register',
+  },
+  satelliteRegistrationRunTask: {
+    id: 'satelliteRegistrationRunTask',
+    description:
+      'Registration step explaining how to run the Satellite registration command. {organizationIdPlaceholder} is the literal command placeholder to replace.',
+    defaultMessage:
+      'Run the Hybrid Cloud registration task to register your Red Hat Satellite organization, replacing "{organizationIdPlaceholder}" with the organization id from Step 2. You will prompted to enter the token from Step 1.',
+  },
+  satelliteRegistrationsTitle: {
+    id: 'satelliteRegistrationsTitle',
+    description: 'Card heading above the list of registered Satellite server organizations.',
+    defaultMessage: 'Registrations',
   },
 });

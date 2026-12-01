@@ -3,6 +3,8 @@ import { Modal, ModalVariant } from '@patternfly/react-core/dist/dynamic/depreca
 import { Title } from '@patternfly/react-core/dist/dynamic/components/Title';
 import { Stack, StackItem } from '@patternfly/react-core/dist/dynamic/layouts/Stack';
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { useLocation, useNavigate } from 'react-router-dom';
 import notEntitledData from './notEntitledData';
 
@@ -11,6 +13,7 @@ import './styles.scss';
 const NOT_ENTITLED_PARAM = 'not_entitled';
 
 const NotEntitledModal = () => {
+  const intl = useIntl();
   const navigate = useNavigate();
   const { search, pathname } = useLocation();
   const params = new URLSearchParams(search);
@@ -76,12 +79,14 @@ const NotEntitledModal = () => {
                   window.location.href = entitlementData.emptyAction?.secondary?.navigate || '#';
                 }}
               >
-                Learn more
+                {intl.formatMessage(messages.entitlementLearnMore)}
               </Button>
             )}
-            {entitlementData.emptyAction?.secondary && !entitlementData.emptyAction.secondary.navigate && <Button variant="link">Learn more</Button>}
+            {entitlementData.emptyAction?.secondary && !entitlementData.emptyAction.secondary.navigate && (
+              <Button variant="link">{intl.formatMessage(messages.entitlementLearnMore)}</Button>
+            )}
             <Button variant="link" onClick={handleModalToggle}>
-              {entitlementData.emptyAction?.close ? `${entitlementData.emptyAction.close.title}` : 'Close'}
+              {entitlementData.emptyAction?.close ? `${entitlementData.emptyAction.close.title}` : intl.formatMessage(messages.close)}
             </Button>
           </section>
         </StackItem>

@@ -76,7 +76,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
   }, [isNotificationsDrawerExpanded]);
 
   if (error) {
-    return <div>Error</div>;
+    return <div>{intl.formatMessage(Messages.allServicesLoadError)}</div>;
   }
 
   const otherServicesBundle: BundleNavigation = {
@@ -145,14 +145,16 @@ const AllServices = ({ Footer }: AllServicesProps) => {
           <Fragment>
             <PageGroup stickyOnBreakpoint={{ default: 'top' }}>
               <PageSection hasBodyWrapper={false} className="pf-v6-u-px-xl-on-md">
-                <Title headingLevel="h2">All Services</Title>
+                <Title headingLevel="h2">{intl.formatMessage(Messages.allServicesTitle)}</Title>
                 <Content>
                   <Content component="p">
-                    Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ({' '}
-                    <Icon status="warning" size="md" isInline>
-                      <StarIcon />
-                    </Icon>{' '}
-                    ) to add it to your favorites.
+                    {intl.formatMessage(Messages.allServicesFavoriteInstructions, {
+                      StarIcon: () => (
+                        <Icon status="warning" size="md" isInline>
+                          <StarIcon />
+                        </Icon>
+                      ),
+                    })}
                   </Content>
                 </Content>
                 <span className="pf-v6-u-display-inline-flex pf-v6-u-pl-sm pf-v6-u-ml-xs">
@@ -181,8 +183,8 @@ const AllServices = ({ Footer }: AllServicesProps) => {
               </Gallery>
               {(sections.length === 0 || (enableAllServicesRedesign && bundles.length === 0)) && filterValue.length !== 0 && (
                 <Bullseye>
-                  <EmptyState titleText="No results found" headingLevel="h4" icon={SearchIcon}>
-                    <EmptyStateBody>No results match the filter criteria. Clear all filters and try again.</EmptyStateBody>
+                  <EmptyState titleText={intl.formatMessage(Messages.noResultsFound)} headingLevel="h4" icon={SearchIcon}>
+                    <EmptyStateBody>{intl.formatMessage(Messages.allServicesNoMatch)}</EmptyStateBody>
                     <EmptyStateFooter>
                       <EmptyStateActions>
                         <Button
@@ -192,7 +194,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
                             setFilterValue('');
                           }}
                         >
-                          Clear all filters
+                          {intl.formatMessage(Messages.allServicesClearFilters)}
                         </Button>
                       </EmptyStateActions>
                     </EmptyStateFooter>

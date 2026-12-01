@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import axios from 'axios';
 import { Table, TableText, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { Button } from '@patternfly/react-core/dist/dynamic/components/Button';
@@ -12,6 +14,7 @@ interface Registration {
 }
 
 const SatelliteTable: React.FC = () => {
+  const intl = useIntl();
   const [registrations, setRegistrations] = useState([]);
   const [ready, setReady] = useState(false);
   const columnNames = {
@@ -53,10 +56,10 @@ const SatelliteTable: React.FC = () => {
     }
   }, [ready]);
   if (registrations?.length < 1) {
-    return <EmptyState>There are no registrations</EmptyState>;
+    return <EmptyState>{intl.formatMessage(messages.satelliteRegistrationsEmpty)}</EmptyState>;
   }
   return (
-    <Table aria-label="Misc table">
+    <Table aria-label={intl.formatMessage(messages.satelliteRegistrationsTableLabel)}>
       <Thead noWrap>
         <Tr>
           <Th>{columnNames.display_name}</Th>
