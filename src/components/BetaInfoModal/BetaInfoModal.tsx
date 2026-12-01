@@ -26,7 +26,7 @@ const BetaInfoModal = ({ isOpen, onClick, onCancel, menuItemClicked }: BetaInfoM
             <InfoCircleIcon />
           </Icon>
           <Content>
-            <Content component="h2">{`${menuItemClicked} is only available in our Preview Environment`}</Content>
+            <Content component="h2">{intl.formatMessage(messages.previewOnlyFeatureTitle, { feature: String(menuItemClicked) })}</Content>
             <Content component="p">{intl.formatMessage(messages.tryThisFeatureInBeta)}</Content>
             <Content component="p">{intl.formatMessage(messages.afterBetaUse)}</Content>
           </Content>

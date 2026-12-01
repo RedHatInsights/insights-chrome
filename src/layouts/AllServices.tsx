@@ -35,6 +35,18 @@ import DrawerPanel from '../components/NotificationsDrawer/DrawerPanelContent';
 
 const availableBundles = ['openshift', 'insights', 'ansible', 'settings', 'iam', 'subscriptions'];
 
+const otherServicesLinks = [
+  { id: 'redHatAiCatalog', title: Messages.redHatAiCatalog, href: 'https://catalog.redhat.com/en/ai', isExternal: true },
+  { id: 'redhatProductTrials', title: Messages.redHatProductTrials, href: 'https://www.redhat.com/en/products/trials', isExternal: true },
+  {
+    id: 'trustedArtifactSigner',
+    title: Messages.trustedArtifactSigner,
+    href: 'https://developers.redhat.com/learn/install-sign-verify-using-red-hat-trusted-artifact-signer',
+    isExternal: true,
+  },
+  { id: 'trustedAnalyzer', title: Messages.trustedProfileAnalyzer, href: 'https://trust.rhcloud.com', isExternal: true },
+];
+
 export type AllServicesProps = {
   Footer?: React.ReactNode;
 };
@@ -44,9 +56,10 @@ const AllServices = ({ Footer }: AllServicesProps) => {
   const [bundles, setBundles] = useState<BundleNavigation[]>([]);
   const [originalBundles, setOriginalBundles] = useState<BundleNavigation[]>([]);
   const enableAllServicesRedesign = useFlag('platform.chrome.allservices.redesign');
-  updateDocumentTitle('All Services', true);
   const { linkSections, error, ready, filterValue, setFilterValue } = useAllServices();
   const intl = useIntl();
+  const title = intl.formatMessage(Messages.allServicesTitle);
+  updateDocumentTitle(title, true);
 
   const [isNotificationsDrawerExpanded, setIsNotificationsDrawerExpanded] = useAtom(notificationDrawerExpandedAtom);
 
@@ -75,34 +88,19 @@ const AllServices = ({ Footer }: AllServicesProps) => {
     }
   }, [isNotificationsDrawerExpanded]);
 
-  if (error) {
-    return <div>{intl.formatMessage(Messages.allServicesLoadError)}</div>;
-  }
-
-  const otherServicesBundle: BundleNavigation = {
-    id: 'otherServices',
-    title: 'Other Services',
-    navItems: [
-      { id: 'redHatAiCatalog', title: 'Red Hat AI Catalog', href: 'https://catalog.redhat.com/en/ai', isExternal: true },
-      { id: 'redhatProductTrials', title: 'Red Hat Product Trials', href: 'https://www.redhat.com/en/products/trials', isExternal: true },
-      {
-        id: 'trustedArtifactSigner',
-        title: 'Trusted Artifact Signer',
-        href: 'https://developers.redhat.com/learn/install-sign-verify-using-red-hat-trusted-artifact-signer',
-        isExternal: true,
-      },
-      { id: 'trustedAnalyzer', title: 'Trusted Profile Analyzer', href: 'https://trust.rhcloud.com', isExternal: true },
-    ],
-  };
-
   useEffect(() => {
     if (enableAllServicesRedesign && visibleBundles.length > 0) {
+      const otherServicesBundle: BundleNavigation = {
+        id: 'otherServices',
+        title: intl.formatMessage(Messages.otherServicesTitle),
+        navItems: otherServicesLinks.map((link) => ({ ...link, title: intl.formatMessage(link.title), ouiaId: link.title.defaultMessage })),
+      };
       const filteredBundles = visibleBundles.filter(({ id }) => availableBundles.includes(id));
       const withOthers = filteredBundles.concat(otherServicesBundle);
       setOriginalBundles(withOthers);
       setBundles(withOthers);
     }
-  }, [enableAllServicesRedesign, visibleBundles]);
+  }, [enableAllServicesRedesign, visibleBundles, intl]);
 
   useEffect(() => {
     if (!filterValue) {
@@ -117,6 +115,10 @@ const AllServices = ({ Footer }: AllServicesProps) => {
       setBundles(filtered);
     }
   }, [filterValue, originalBundles]);
+
+  if (error) {
+    return <div>{intl.formatMessage(Messages.allServicesLoadError)}</div>;
+  }
 
   const sections = linkSections;
 
@@ -145,7 +147,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
           <Fragment>
             <PageGroup stickyOnBreakpoint={{ default: 'top' }}>
               <PageSection hasBodyWrapper={false} className="pf-v6-u-px-xl-on-md">
-                <Title headingLevel="h2">{intl.formatMessage(Messages.allServicesTitle)}</Title>
+                <Title headingLevel="h2">{title}</Title>
                 <Content>
                   <Content component="p">
                     {intl.formatMessage(Messages.allServicesFavoriteInstructions, {

@@ -8,10 +8,11 @@ import { Alert } from '@patternfly/react-core/dist/dynamic/components/Alert';
 import ServiceTile, { ServiceTileProps } from './ServiceTile';
 import ChromeLink from '../ChromeLink';
 import EmptyState from './EmptyState';
-import { bundleMapping } from '../../hooks/useBundle';
+import { bundleMapping, getBundleDisplayTitle } from '../../hooks/useBundle';
 
 type FavoritedBundleProps = {
-  bundleName: string;
+  bundleName: string | undefined;
+  bundleId: string;
   services: ServiceTileProps[];
 };
 
@@ -19,13 +20,15 @@ const FavoriteServicesGallery = ({ favoritedServices }: { favoritedServices: Ser
   const intl = useIntl();
   const bundles: FavoritedBundleProps[] = [];
   favoritedServices.forEach((service) => {
-    const newBundleName = bundleMapping[service.pathname.split('/')[1]];
+    const bundleId = service.pathname.split('/')[1];
+    const newBundleName = bundleMapping[bundleId];
     if (bundles.some((bundle) => bundle.bundleName === newBundleName)) {
       const index = bundles.findIndex((bundle) => bundle.bundleName === newBundleName);
       bundles[index].services = [...bundles[index].services, service];
     } else {
       bundles.push({
         bundleName: newBundleName,
+        bundleId,
         services: [service],
       });
     }
@@ -42,7 +45,7 @@ const FavoriteServicesGallery = ({ favoritedServices }: { favoritedServices: Ser
               {bundles.map((bundle, index) => (
                 <React.Fragment key={`${bundle.bundleName}-${index}`}>
                   {index > 0 && <Divider />}
-                  <MenuGroup label={bundle.bundleName}>
+                  <MenuGroup label={getBundleDisplayTitle(bundle.bundleId, intl.formatMessage)}>
                     <MenuList>
                       {bundle.services.map((service) => (
                         <ServiceTile key={service.pathname} {...service} />

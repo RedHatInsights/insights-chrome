@@ -115,9 +115,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
   const isOrgAdmin = user?.identity?.user?.is_org_admin;
   const settingsPath = isITLessEnv ? `/settings/my-user-access` : enableIntegrations ? `/settings/integrations` : '/settings/sources';
   const identityAndAccessManagmentPath = isOrgAdmin ? (workspacesEnabled ? '/iam/overview' : '/iam/user-access/overview') : '/iam/my-user-access';
-  const betaSwitcherTitle = `${isPreview ? intl.formatMessage(messages.stopUsing) : intl.formatMessage(messages.use)} ${intl.formatMessage(
-    messages.betaRelease
-  )}`;
+  const betaSwitcherTitle = intl.formatMessage(isPreview ? messages.mobileStopUsingPreview : messages.mobileUsePreview);
   const { themeMode, setLightMode, setDarkMode, setSystemMode } = useTheme();
   const { contrastMode, setDefaultContrast, setHighContrast, setSystemContrast } = useHighContrast();
   const schedulerDrawerEnabled = useFlag('console.chrome-scheduler_drawer');
@@ -175,7 +173,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
       items: [
         {
           ouiaId: 'PreviewSwitcher',
-          title: `${isPreview ? 'Exit' : 'Enable'} "Preview" mode`,
+          title: intl.formatMessage(isPreview ? messages.settingsExitPreview : messages.settingsEnablePreview),
           isDisabled: userConfigDegraded,
           onClick: () => togglePreviewWithCheck(),
         },
@@ -183,22 +181,22 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
     },
     {
       groupKey: 'showSettingsGroup' satisfies keyof SettingsGroupConfig,
-      title: 'Settings',
+      title: intl.formatMessage(messages.settingsTooltip),
       items: [
         {
           ouiaId: 'settings-menu-integrations',
           url: '/settings/integrations',
-          title: 'Integrations',
+          title: intl.formatMessage(messages.settingsIntegrations),
           isHidden: isITLessEnv,
         },
         {
           ouiaId: 'settings-menu-notifications',
           url: '/settings/notifications',
-          title: 'Notifications',
+          title: intl.formatMessage(messages.settingsNotifications),
         },
         {
           ouiaId: 'settings-menu-scheduler',
-          title: 'Scheduler',
+          title: intl.formatMessage(messages.settingsScheduler),
           isHidden: !schedulerDrawerEnabled,
           isSelected: schedulerDrawerActive,
           isLink: true,
@@ -212,12 +210,12 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
     },
     {
       groupKey: 'showIAM' satisfies keyof SettingsGroupConfig,
-      title: 'Identity and Access Management',
+      title: intl.formatMessage(messages.settingsIdentityAndAccessManagement),
       items: [
         {
           ouiaId: 'UserAccess',
           url: identityAndAccessManagmentPath,
-          title: isOrgAdmin ? (workspacesEnabled ? 'Access management' : 'User Access') : 'My User Access',
+          title: intl.formatMessage(isOrgAdmin ? (workspacesEnabled ? messages.settingsAccessManagement : messages.settingsUserAccess) : messages.myUserAccess),
           description: workspacesEnabled ? (
             <Label status="custom" color="teal" variant="outline" icon={<UsersIcon />} isCompact>
               {intl.formatMessage(messages.workspacesModelAvailable)}
@@ -231,19 +229,19 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
         {
           ouiaId: 'settings-menu-identity-provider',
           url: '/iam/authentication-policy/identity-provider-integration',
-          title: 'Identity Provider Integration',
+          title: intl.formatMessage(messages.settingsIdentityProviderIntegration),
           isHidden: isITLessEnv,
         },
         {
           ouiaId: 'settings-menu-auth-factors',
           url: '/iam/authentication-policy/authentication-factors',
-          title: 'Authentication Factors',
+          title: intl.formatMessage(messages.settingsAuthenticationFactors),
           isHidden: isITLessEnv,
         },
         {
           ouiaId: 'settings-menu-service-accounts',
           url: '/iam/service-accounts',
-          title: 'Service Accounts',
+          title: intl.formatMessage(messages.settingsServiceAccounts),
           isHidden: isITLessEnv,
         },
       ],
@@ -447,7 +445,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
           ? [
               {
                 url: settingsPath,
-                title: 'Settings',
+                title: intl.formatMessage(messages.settingsTooltip),
                 target: '_self',
               },
             ]

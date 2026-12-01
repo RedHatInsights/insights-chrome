@@ -22,7 +22,8 @@ export type FavoritedServicesProps = {
 
 const FavoritedServices = ({ Footer }: FavoritedServicesProps) => {
   const intl = useIntl();
-  updateDocumentTitle('Favorited Services', true);
+  const title = intl.formatMessage(messages.favoritedServicesTitle);
+  updateDocumentTitle(title, true);
   const favoritedServices = useFavoritedServices();
   return (
     <div id="chrome-app-render-root">
@@ -39,7 +40,7 @@ const FavoritedServices = ({ Footer }: FavoritedServicesProps) => {
         <PageSection hasBodyWrapper={false} className="pf-v6-u-px-2xl-on-md pf-v6-m-fill">
           <Stack className="pf-v6-u-background-color-100">
             <StackItem className="pf-v6-u-pb-md">
-              <Title headingLevel="h2">{intl.formatMessage(messages.favoritedServicesTitle)}</Title>
+              <Title headingLevel="h2">{title}</Title>
             </StackItem>
             {favoritedServices.length === 0 ? (
               <EmptyState />

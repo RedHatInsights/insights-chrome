@@ -126,7 +126,7 @@ export const GlobalFilterDropdown: React.FunctionComponent<GlobalFilterDropdownP
                 {chips.map(({ category, chips }, key) => (
                   <ChipGroup
                     key={key}
-                    categoryName={category}
+                    categoryName={category === 'Workloads' ? intl.formatMessage(messages.globalFilterWorkloads) : category}
                     className={classNames({
                       'chr-c-chip': category === 'Workloads',
                     })}

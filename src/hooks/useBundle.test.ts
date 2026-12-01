@@ -1,5 +1,8 @@
 import { renderHook } from '@testing-library/react';
-import useBundle, { bundleMapping, getUrl, isAnsible } from './useBundle';
+import { createIntl } from 'react-intl';
+import useBundle, { bundleMapping, getBundleDisplayTitle, getUrl, isAnsible } from './useBundle';
+
+jest.unmock('react-intl');
 
 describe('useBundle', () => {
   describe('isAnsible', () => {
@@ -98,6 +101,21 @@ describe('useBundle', () => {
       expect(bundleMapping.landing).toBe('Home');
       expect(bundleMapping.lightwell).toBe('Lightwell');
     });
+  });
+
+  it('localizes a display label without changing the Chrome API bundle data', () => {
+    const intl = createIntl({ locale: 'fr', messages: { supportBundleName: 'Assistance' } });
+    expect(getBundleDisplayTitle('support', intl.formatMessage)).toBe('Assistance');
+    expect(getBundleDisplayTitle('unknown-bundle', intl.formatMessage)).toBeUndefined();
+    expect(bundleMapping.support).toBe('Support');
+
+    jsdomReconfigure({ url: 'https://localhost/support/cases' });
+    try {
+      const { result } = renderHook(() => useBundle());
+      expect(result.current).toEqual({ bundleId: 'support', bundleTitle: 'Support' });
+    } finally {
+      jsdomReset();
+    }
   });
 
   describe('useBundle hook', () => {

@@ -27,9 +27,10 @@ interface AllServicesLinkProps {
   isExternal?: boolean;
   category?: string;
   group?: string;
+  ouiaId?: string;
 }
 
-const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = false, category, group }: AllServicesLinkProps) => {
+const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = false, category, group, ouiaId }: AllServicesLinkProps) => {
   const intl = useIntl();
   const enableAllServicesRedesign = useFlag('platform.chrome.allservices.redesign');
 
@@ -56,7 +57,13 @@ const AllServicesLink = ({ href, title, sectionTitle, bundleTitle, isExternal = 
   return enableAllServicesRedesign ? (
     <Flex className="pf-v6-u-mb-md" gap={{ default: 'gapXs' }}>
       <FlexItem>
-        <ChromeLink className="chr-c-favorite-service__tile" appId={appId} isExternal={isExternal} href={href ?? '#'} data-ouia-component-id={`${title}`}>
+        <ChromeLink
+          className="chr-c-favorite-service__tile"
+          appId={appId}
+          isExternal={isExternal}
+          href={href ?? '#'}
+          data-ouia-component-id={ouiaId ?? `${title}`}
+        >
           {title}
           {isExternal && (
             <Icon className="pf-v6-u-ml-sm chr-c-icon-external-link" isInline>

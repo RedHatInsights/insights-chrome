@@ -258,7 +258,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
           ) : (
             <>
               {internalItems.length > 0 && (
-                <MenuGroup label={`Top ${internalItems.length} results`}>
+                <MenuGroup label={intl.formatMessage(messages.searchTopResults, { count: internalItems.length })}>
                   {internalItems.map((item) => (
                     <MenuItem
                       onKeyDown={onResultKeyDown}

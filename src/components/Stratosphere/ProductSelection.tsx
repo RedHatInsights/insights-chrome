@@ -70,7 +70,13 @@ const ProductSelection = () => {
                   <Flex>
                     <div className="chr-c-product-selection__layout">
                       {productsList.map((item, i) => (
-                        <ProductCard key={i} {...item} order={i} />
+                        <ProductCard
+                          key={i}
+                          img={item.img}
+                          description={intl.formatMessage(item.description)}
+                          link={{ ...item.link, label: intl.formatMessage(item.link.label) }}
+                          order={i}
+                        />
                       ))}
                     </div>
                   </Flex>

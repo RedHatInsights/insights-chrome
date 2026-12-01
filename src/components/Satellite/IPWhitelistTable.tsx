@@ -177,9 +177,9 @@ const IPWhitelistTable: React.FC = () => {
   );
 
   const columnNames = {
-    ip_block: 'IP Block',
-    org_id: 'Org ID',
-    created_at: 'Created At',
+    ip_block: intl.formatMessage(messages.satelliteIpBlockColumn),
+    org_id: intl.formatMessage(messages.satelliteOrgIdColumn),
+    created_at: intl.formatMessage(messages.satelliteCreatedAtColumn),
     remove: '',
   };
 
