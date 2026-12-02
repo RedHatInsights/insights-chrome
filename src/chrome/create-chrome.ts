@@ -264,7 +264,7 @@ export const createChromeContext = ({
       forceAuthRefresh: chromeAuth.forceRefresh,
     },
     enablePackagesDebug: () => warnDuplicatePkg(),
-    requestPdf: (options) => requestPdf(options, chromeAuth.getRefreshToken),
+    requestPdf: (options) => requestPdf(options, chromeAuth.getRefreshToken, locale),
     drawerActions,
     search: searchAPI,
   };
