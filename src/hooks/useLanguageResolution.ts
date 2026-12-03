@@ -7,7 +7,7 @@ import { resolveLocale } from '../utils/languageResolution';
 
 /**
  * Unleash gate for the whole language flow. When off, the atom stays 'en',
- * and chrome.language stays 'en'.
+ * and chrome.locale stays 'en'.
  *
  * The account-console return trip (silent re-auth on ?fromAccount=1 before
  * the app boots) is handled in the auth layer (OIDCProvider), deliberately

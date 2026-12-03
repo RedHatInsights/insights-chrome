@@ -125,6 +125,7 @@ describe('create chrome', () => {
     registerModule: jest.fn(),
     addNavListener: jest.fn(),
     deleteNavListener: jest.fn(),
+    locale: 'en',
   };
   beforeAll(() => {
     const mockAuthMethods = {
@@ -139,6 +140,12 @@ describe('create chrome', () => {
   it('should create chrome instance', () => {
     const chrome = createChromeContext(chromeContextOptionsMock);
     expect(chrome).toEqual(expect.any(Object));
+  });
+
+  it.each(['en', 'fr', 'zh-CN'])('exposes the resolved locale %s without a language alias', (locale) => {
+    const chrome = createChromeContext({ ...chromeContextOptionsMock, locale });
+    expect(chrome).toHaveProperty('locale', locale);
+    expect(chrome).not.toHaveProperty('language');
   });
 
   it('should postpone getUserPermissions resolve, after chrome cache is initialized', async () => {
