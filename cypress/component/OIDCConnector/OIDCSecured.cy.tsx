@@ -586,16 +586,20 @@ describe('OIDCSecured entitlements outage', () => {
   });
 
   it('takes the bounded path for a saved-preview user when the rollout targets preview', () => {
+    const userId = Cypress.currentTest.title;
     const order: string[] = [];
-    const flagUrls: string[] = [];
+    const identityFlagUrls: string[] = [];
     mockUserConfig(true);
     cy.intercept('GET', USER_CONFIG_PATH, (req) => {
       order.push('userConfig');
       req.reply({ statusCode: 200, body: { data: { uiPreview: true, uiPreviewSeen: true } } });
     });
     cy.intercept('GET', '**/api/featureflags/v0*', (req) => {
-      order.push('featureFlags');
-      flagUrls.push(req.url);
+      // Clients left by earlier tests may refresh. Only track requests for the user under test.
+      if (new URL(req.url).searchParams.get('userId') === userId) {
+        order.push('featureFlags');
+        identityFlagUrls.push(req.url);
+      }
       const toggle = (name: string, enabled: boolean) => ({ name, enabled, variant: { name: 'disabled', enabled: false }, impressionData: false });
       // Simulates an Unleash constraint `platform.chrome.ui.preview=true` on the fallback rollout.
       req.reply({
@@ -619,10 +623,8 @@ describe('OIDCSecured entitlements outage', () => {
         'one shared user config request'
       ).to.have.length(1);
       // The React provider reuses the bootstrap client instead of starting a second one for preview.
-      // Scoped to this identity: clients left by earlier tests in this spec may also refresh.
-      const identityUrls = flagUrls.filter((url) => new URL(url).searchParams.get('userId') === Cypress.currentTest.title);
-      expect(identityUrls, 'feature flag requests for this identity').to.have.length(1);
-      expect(requestsPreview(identityUrls[0])).to.equal(true);
+      expect(identityFlagUrls, 'feature flag requests for this identity').to.have.length(1);
+      expect(requestsPreview(identityFlagUrls[0])).to.equal(true);
     });
   });
 
