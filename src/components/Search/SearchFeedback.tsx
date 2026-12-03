@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import classNames from 'classnames';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import './SearchFeedback.scss';
 
 import { Icon } from '@patternfly/react-core/dist/dynamic/components/Icon';
@@ -22,6 +24,7 @@ export type SearchFeedbackProps = {
 };
 
 const SearchFeedback = ({ query, results, feedbackType, onFeedbackSubmitted }: SearchFeedbackProps) => {
+  const intl = useIntl();
   const { ready, analytics } = useSegment();
   const [error, setError] = useState<boolean>(false);
   const [inFlight, setInFlight] = useState<boolean>(false);
@@ -53,13 +56,9 @@ const SearchFeedback = ({ query, results, feedbackType, onFeedbackSubmitted }: S
       });
   };
 
-  // TODO move these for translation
-  let label = 'Are these results helpful?';
-  if (currentFeedbackType) {
-    label = 'Thank you for your feedback!';
-  } else if (error) {
-    label = 'Something went wrong. Please try again.';
-  }
+  const label = intl.formatMessage(
+    currentFeedbackType ? messages.searchFeedbackThanks : error ? messages.searchFeedbackError : messages.searchFeedbackQuestion
+  );
 
   return (
     <MenuGroup className="chr-c-search-feedback pf-v6-u-px-md" label={label}>

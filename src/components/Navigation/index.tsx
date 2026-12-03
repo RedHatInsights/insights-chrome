@@ -1,4 +1,6 @@
 import React, { Fragment, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Nav, NavList } from '@patternfly/react-core/dist/dynamic/components/Nav';
 import { PageContextConsumer } from '@patternfly/react-core/dist/dynamic/components/Page';
 import { useAtomValue } from 'jotai';
@@ -19,6 +21,7 @@ import { isExperimentalQuickstartsEnabled } from '../../utils/isExperimentalQuic
 export type NavigationProps = { loaded: boolean; schema: NavigationSchema };
 
 const Navigation: React.FC<NavigationProps> = ({ loaded, schema }) => {
+  const intl = useIntl();
   const isPreview = useAtomValue(isPreviewAtom);
   const [showBetaModal, setShowBetaModal] = useState(false);
   const deferedOnClickArgs = useRef<[React.MouseEvent<HTMLAnchorElement, MouseEvent> | undefined, string | undefined, string | undefined]>([
@@ -47,7 +50,7 @@ const Navigation: React.FC<NavigationProps> = ({ loaded, schema }) => {
   return (
     <Fragment>
       {breadcrumbsDisabled && <div className="chr-c-app-title">{schema?.title}</div>}
-      <Nav aria-label="Insights Global Navigation" data-ouia-safe="true" ouiaId="SideNavigation">
+      <Nav aria-label={intl.formatMessage(messages.insightsGlobalNavigation)} data-ouia-safe="true" ouiaId="SideNavigation">
         <NavList>
           <PageContextConsumer>
             {({ isSidebarOpen }) => (
@@ -62,7 +65,16 @@ const Navigation: React.FC<NavigationProps> = ({ loaded, schema }) => {
                 {schema.navItems.map((item, index) => (
                   <ChromeNavItemFactory key={index} {...item} />
                 ))}
-                {showBundleCatalog ? <ChromeNavItem title="Quickstarts" href={`/${getUrl('bundle')}/quickstarts`} appId="dynamic" /> : <Fragment />}
+                {showBundleCatalog ? (
+                  <ChromeNavItem
+                    title={intl.formatMessage(messages.quickstartsNavigationTitle)}
+                    ignoreCase
+                    href={`/${getUrl('bundle')}/quickstarts`}
+                    appId="dynamic"
+                  />
+                ) : (
+                  <Fragment />
+                )}
               </NavContext.Provider>
             )}
           </PageContextConsumer>

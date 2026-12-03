@@ -73,7 +73,7 @@ const GroupFilterInputGroup: React.FunctionComponent<GroupFilterInputGroupProps>
       </InputGroupItem>
       <InputGroupItem>
         <Popover
-          aria-label="Tags help Popover"
+          aria-label={intl.formatMessage(messages.tagsHelpPopover)}
           position={PopoverPosition.top}
           headerContent={<div>{intl.formatMessage(messages.filterByTagsPopoverHeader)}</div>}
           bodyContent={
@@ -102,7 +102,7 @@ const GroupFilterInputGroup: React.FunctionComponent<GroupFilterInputGroupProps>
           }
           appendTo={() => document.body}
         >
-          <Button icon={<OutlinedQuestionCircleIcon />} variant="control" aria-label="Tags help" />
+          <Button icon={<OutlinedQuestionCircleIcon />} variant="control" aria-label={intl.formatMessage(messages.tagsHelpButton)} />
         </Popover>
       </InputGroupItem>
     </InputGroup>

@@ -102,7 +102,7 @@ const TagsModal = ({ isOpen = false, filterTagsBy, onApplyTags = () => undefined
 
   return (
     <TagModal
-      tabNames={['tags']}
+      tabNames={[intl.formatMessage(messages.tagsModalTabName)]}
       tableProps={{
         canSelectAll: false,
       }}

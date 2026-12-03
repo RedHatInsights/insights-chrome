@@ -1,5 +1,6 @@
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { IntlProvider } from 'react-intl';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import ChromeAuthContext from '../../../src/auth/ChromeAuthContext';
 import { FeatureFlagsProvider } from '../../../src/components/FeatureFlags';
@@ -33,17 +34,19 @@ const mountTabs = (previewMode: boolean) => {
       <MemoryRouter>
         <JotaiProvider store={store}>
           <FeatureFlagsProvider>
-            <AllServicesTabs
-              activeTabKey={FAVORITE_TAB_ID}
-              handleTabClick={handleTabClick}
-              isExpanded={false}
-              onToggle={() => {}}
-              linkSections={mockLinkSections}
-              tabContentRef={React.createRef()}
-              onTabClick={() => {}}
-              activeTabTitle="Favorites"
-              setIsExpanded={() => {}}
-            />
+            <IntlProvider locale="en">
+              <AllServicesTabs
+                activeTabKey={FAVORITE_TAB_ID}
+                handleTabClick={handleTabClick}
+                isExpanded={false}
+                onToggle={() => {}}
+                linkSections={mockLinkSections}
+                tabContentRef={React.createRef()}
+                onTabClick={() => {}}
+                activeTabTitle="Favorites"
+                setIsExpanded={() => {}}
+              />
+            </IntlProvider>
           </FeatureFlagsProvider>
         </JotaiProvider>
       </MemoryRouter>
