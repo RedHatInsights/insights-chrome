@@ -176,6 +176,31 @@ describe('SegmentProvider', () => {
     localStorage.clear();
   });
 
+  afterEach(() => {
+    localStorage.clear();
+    jsdomReset();
+  });
+
+  it.each([
+    { hostname: 'stage.foo.redhat.com', optIn: false, disable: true },
+    { hostname: 'console.redhat.com', optIn: false, disable: false },
+    { hostname: 'stage.foo.redhat.com', optIn: true, disable: false },
+  ])('sets disable=$disable for both Segment loads on $hostname (opt-in=$optIn)', async ({ hostname, optIn, disable }) => {
+    jsdomReconfigure({ url: `https://${hostname}` });
+    if (optIn) {
+      localStorage.setItem('chrome:analytics:local-dev', 'true');
+    }
+    const { default: SegmentProvider } = await import('./SegmentProvider');
+    const view = render(<SegmentProvider />);
+    await waitFor(() => expect(mockIdentify).toHaveBeenCalled());
+    expect(mockInitialLoad).toHaveBeenCalledWith(expect.any(Object), expect.objectContaining({ disable }));
+
+    mockActiveModule = 'acs';
+    view.rerender(<SegmentProvider />);
+    await waitFor(() => expect(mockReplacementIdentify).toHaveBeenCalled());
+    expect(mockLoad).toHaveBeenCalledWith(expect.any(Object), expect.objectContaining({ disable }));
+  });
+
   it('disables the Pendo destination for initial and replacement Segment loads', async () => {
     const { default: SegmentProvider } = await import('./SegmentProvider');
 
