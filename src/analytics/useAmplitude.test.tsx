@@ -153,6 +153,11 @@ describe('useAmplitude', () => {
     Object.keys(onHandlers).forEach((key) => delete onHandlers[key]);
   });
 
+  afterEach(() => {
+    localStorage.removeItem('chrome:analytics:local-dev');
+    jsdomReset();
+  });
+
   it('injects script with module-specific dev key when available', async () => {
     render(<TestComponent />);
 
@@ -376,6 +381,23 @@ describe('useAmplitude', () => {
     await waitFor(() => expect(warnSpy).toHaveBeenCalled());
     expect(document.getElementById('amplitude-script')).toBeFalsy();
     warnSpy.mockRestore();
+  });
+
+  it('skips autocapture on local-dev hosts until explicitly opted in', () => {
+    jsdomReconfigure({ url: 'https://prod.foo.redhat.com' });
+    jest.mocked(useFlag).withImplementation(
+      (flag) => flag === 'platform.chrome.analytics.amplitude.autocapture',
+      () => {
+        const { rerender } = render(<TestComponent />);
+        expect(amplitude.init).not.toHaveBeenCalled();
+        expect(amplitude.add).not.toHaveBeenCalled();
+
+        localStorage.setItem('chrome:analytics:local-dev', 'true');
+        mockActiveModule = 'another-app';
+        rerender(<TestComponent />);
+        expect(amplitude.init).toHaveBeenCalledTimes(1);
+      }
+    );
   });
 
   it('initializes autocapture with FEO config key and enriched user properties', async () => {
