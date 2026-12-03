@@ -16,7 +16,7 @@ jest.mock('../../hooks/useFavoritedServices', () => ({
 
 const SCALPRUM_CONFIG = {};
 
-const favorites = (chrome: { locale?: string; language?: string }) => (
+const favorites = (chrome: { locale?: string }) => (
   <ScalprumProvider config={SCALPRUM_CONFIG} api={{ chrome }}>
     <IntlProvider locale="en" messages={{ someTenantId: 'Tenant text', userPreferences: 'Tenant preferences' }}>
       <FormattedMessage id="someTenantId" />
@@ -28,7 +28,7 @@ const favorites = (chrome: { locale?: string; language?: string }) => (
 );
 
 describe('federated LandingNavFavorites', () => {
-  it('uses Chrome catalogs and follows the live Chrome language without changing the document', async () => {
+  it('uses Chrome catalogs and follows the live Chrome locale without changing the document', async () => {
     const html = document.documentElement;
     const originalLang = html.lang;
     const originalConsoleLanguage = html.dataset.consoleLanguage;
@@ -36,7 +36,7 @@ describe('federated LandingNavFavorites', () => {
     try {
       html.lang = 'de';
       html.dataset.consoleLanguage = 'de';
-      const { rerender } = render(favorites({ language: 'fr' }));
+      const { rerender } = render(favorites({ locale: 'fr' }));
       expect(screen.getByText(englishCatalog.userPreferences)).toBeInTheDocument();
       expect(html.lang).toBe('de');
       expect(html.dataset.consoleLanguage).toBe('de');
@@ -48,7 +48,7 @@ describe('federated LandingNavFavorites', () => {
       expect(html.lang).toBe('de');
       expect(html.dataset.consoleLanguage).toBe('de');
 
-      rerender(favorites({ language: 'en' }));
+      rerender(favorites({ locale: 'en' }));
       expect(screen.getByText(englishCatalog.userPreferences)).toBeInTheDocument();
       expect(consoleError).not.toHaveBeenCalled();
     } finally {
@@ -59,25 +59,11 @@ describe('federated LandingNavFavorites', () => {
     }
   });
 
-  it('uses the French catalog when Chrome reports a French locale', async () => {
-    render(favorites({ locale: 'fr' }));
-    expect(await screen.findByText(frenchCatalog.userPreferences)).toBeInTheDocument();
-  });
-
-  it('prefers Chrome locale over language when both are present', async () => {
-    const { rerender } = render(favorites({ locale: 'fr' }));
-    expect(await screen.findByText(frenchCatalog.userPreferences)).toBeInTheDocument();
-
-    rerender(favorites({ locale: 'en', language: 'fr' }));
-    expect(screen.getByText(englishCatalog.userPreferences)).toBeInTheDocument();
-    expect(screen.queryByText(frenchCatalog.userPreferences)).not.toBeInTheDocument();
-  });
-
   it.each([
-    ['an unsupported language', { language: 'es' }],
-    ['no language', {}],
+    ['an unsupported locale', { locale: 'es' }],
+    ['no locale', {}],
   ])('falls back to English when Chrome reports %s', async (_description, chrome) => {
-    const { rerender } = render(favorites({ language: 'fr' }));
+    const { rerender } = render(favorites({ locale: 'fr' }));
     expect(await screen.findByText(frenchCatalog.userPreferences)).toBeInTheDocument();
 
     rerender(favorites(chrome));
