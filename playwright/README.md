@@ -7,6 +7,16 @@ This directory contains Playwright-based tests for insights-chrome, organized in
 
 > **Guideline:** Do not place tests that use mocks or stubs into the `e2e/` directory. If a test intercepts network requests, injects fixture data, or manipulates feature flags via `page.route()`, it belongs in `integration/`.
 
+### Navigation in E2E tests
+
+For user-flow tests, start at `/` and follow the same visible controls a user would use to reach the feature. Direct navigation to a nested URL with `page.goto('/path')` is a last resort; reserve it for tests specifically covering deep links, reloads, or route loading, and explain why it is needed. This ensures ordinary E2E flows exercise the application's client-side navigation path.
+
+```typescript
+await page.goto('/');
+await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
+await page.getByRole('link', { name: 'View all services' }).click();
+```
+
 ## Structure
 
 ```
