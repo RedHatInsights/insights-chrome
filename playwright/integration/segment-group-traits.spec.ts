@@ -1,5 +1,6 @@
 import { expect, test } from '../setup/test-setup';
 import { clearCachedFeatureFlags } from '../helpers/feature-flags';
+import { getUserAccountNumber } from '../helpers/auth';
 
 /**
  * Segment Group Traits Integration Tests
@@ -120,6 +121,8 @@ test.describe('Segment Group Traits - organization_name', () => {
     // At least one group call must have been made
     expect(allGroupTraits.length).toBeGreaterThan(0);
 
+    const expectedAccountNumber = await getUserAccountNumber(page);
+
     // Verify organization_name on EVERY group call, not just the first
     for (const [index, groupTraits] of allGroupTraits.entries()) {
       // organization_name MUST be present and be a string
@@ -129,7 +132,10 @@ test.describe('Segment Group Traits - organization_name', () => {
 
       // Verify other expected group traits are present alongside organization_name
       expect(groupTraits).toHaveProperty('name');
-      expect(groupTraits).toHaveProperty('account_number');
+      expect(groupTraits.account_number).toBe(expectedAccountNumber);
+      if ('cloud_ebs_id' in groupTraits) {
+        expect(groupTraits.cloud_ebs_id).toBe(expectedAccountNumber);
+      }
       expect(groupTraits).toHaveProperty('cloud_org_id');
       expect(groupTraits).toHaveProperty('email_domain');
 

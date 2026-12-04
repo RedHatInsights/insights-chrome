@@ -5,9 +5,10 @@
  * package and provides insights-chrome specific utilities.
  *
  * NOTE: Most tests should rely on global setup (playwright/setup/global-setup.ts) for
- * authentication. These functions are for special cases that need manual login.
+ * authentication. These helpers support manual login and reading the authenticated identity.
  */
 import type { Page } from '@playwright/test';
+import type {} from '@redhat-cloud-services/types';
 import { disableCookiePrompt, login as sharedLogin } from '@redhat-cloud-services/playwright-test-auth';
 import { AUTH_TIMEOUT } from '../setup/constants';
 
@@ -51,6 +52,19 @@ export async function login(page: Page) {
   await page.getByRole('button', { name: /User Avatar/ }).waitFor({
     state: 'visible',
     timeout: 60000,
+  });
+}
+
+/** Reads the authenticated user's EBS account number after Chrome has loaded. */
+export function getUserAccountNumber(page: Page): Promise<string | undefined> {
+  return page.evaluate(async () => {
+    // eslint-disable-next-line rulesdir/no-chrome-api-call-from-window -- Browser tests use the page's Chrome API.
+    const user = await window.insights.chrome.auth.getUser();
+    if (!user) {
+      throw new Error('Chrome auth did not return an authenticated user');
+    }
+    const accountNumber = user.identity.account_number;
+    return typeof accountNumber === 'string' && accountNumber !== '' ? accountNumber : undefined;
   });
 }
 

@@ -1,6 +1,7 @@
 import { expect, test } from '../setup/test-setup';
 import { clearCachedFeatureFlags } from '../helpers/feature-flags';
 import { type AmplitudeEvent, requireAppIdentifyEvent } from '../helpers/amplitude-identify';
+import { getUserAccountNumber } from '../helpers/auth';
 import { gunzipSync } from 'zlib';
 import type { Page } from '@playwright/test';
 
@@ -129,6 +130,7 @@ test.describe('Amplitude Autocapture - Enriched User Properties', () => {
     }).toPass({ timeout: IDENTIFY_TIMEOUT });
     expect(chromeAnalyticsConfigWasIntercepted(), 'Chrome FEO analytics config should be intercepted and given test keys').toBe(true);
 
+    const expectedAccountNumber = await getUserAccountNumber(page);
     const setProperties = appIdentify.user_properties?.$set;
 
     expect(setProperties).toEqual(
@@ -137,14 +139,13 @@ test.describe('Amplitude Autocapture - Enriched User Properties', () => {
         isBeta: expect.any(Boolean),
         org_id: expect.any(String),
         account_id: expect.any(String),
-        account_number: expect.any(String),
         current_bundle: 'insights',
         current_app: 'dashboard',
       })
     );
     expect(setProperties?.org_id).not.toBe('');
     expect(setProperties?.account_id).not.toBe('');
-    expect(setProperties?.account_number).not.toBe('');
+    expect(setProperties?.account_number).toBe(expectedAccountNumber);
     expect(appIdentify.user_id).toBe(setProperties?.account_id);
 
     const entitlementNames = Object.keys(setProperties || {})
