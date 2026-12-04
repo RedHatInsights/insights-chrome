@@ -29,10 +29,11 @@ type FeatureFlagToggle = { name?: string; enabled?: boolean; impressionData?: bo
 async function stubAmplitudeEnvironment(page: Page) {
   await clearCachedFeatureFlags(page);
 
-  // Global setup disables analytics; re-enable it for this test.
+  // Clear global setup's analytics disables and opt in on the local-dev host.
   await page.addInitScript(() => {
     localStorage.removeItem('chrome:analytics:disable');
     localStorage.removeItem('chrome:segment:disable');
+    localStorage.setItem('chrome:analytics:local-dev', 'true');
   });
 
   let chromeAnalyticsConfigIntercepted = false;

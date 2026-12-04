@@ -12,6 +12,7 @@ import { autocapturePlugin } from '@amplitude/plugin-autocapture-browser';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import { getUrl } from '../hooks/useBundle';
 import { getAnalyticsUserId } from './getAnalyticsUserId';
+import { shouldBlockLocalDevAnalytics } from './localDevAnalytics';
 import type { ChromeUser } from '@redhat-cloud-services/types';
 
 type OidcUserIdentity = {
@@ -183,7 +184,7 @@ function useAmplitude() {
   // Initialize the Amplitude SDK once
   // useCallback with sendIdentifyEvent dep ensures we call the latest version
   const initializeAmplitudeAutocapture = useCallback(() => {
-    if (!enableAmplitudeAutocapture || amplitudeSdkInitialized.current || !ready || !user || ITLess()) {
+    if (!enableAmplitudeAutocapture || amplitudeSdkInitialized.current || !ready || !user || ITLess() || shouldBlockLocalDevAnalytics()) {
       return;
     }
 

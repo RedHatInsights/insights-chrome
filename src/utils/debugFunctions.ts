@@ -26,6 +26,7 @@ const debugFunctions = {
   quickstartsDebug: () => functionBuilder('chrome:experimental:quickstarts', true),
   darkMode: () => functionBuilder('chrome:darkmode', true),
   segmentDev: () => functionBuilder('chrome:analytics:dev', true),
+  analyticsLocalDev: () => functionBuilder('chrome:analytics:local-dev', true),
   intlDebug: () => functionBuilder('chrome:intl:debug', true),
   sentryDebug: () => functionBuilder('chrome:sentry:debug', true),
   learningResourcesQuickstarts: () => functionBuilder('chrome:experimental:lr-quickstarts', true),
