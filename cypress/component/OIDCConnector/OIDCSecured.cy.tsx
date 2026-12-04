@@ -6,12 +6,17 @@ import { User } from 'oidc-client-ts';
 import localforage from 'localforage';
 import { IntlProvider } from 'react-intl';
 import { BroadcastChannel } from 'broadcast-channel';
-import { useFlag } from '@unleash/proxy-client-react';
+import { UnleashClient, useFlag } from '@unleash/proxy-client-react';
 import ChromeAuthContext, { ChromeAuthContextValue } from '../../../src/auth/ChromeAuthContext';
 import chromeStore from '../../../src/state/chromeStore';
 import { degradedStateAtom } from '../../../src/state/atoms/degradedStateAtom';
 import { DEGRADED_HEADERS, healthyPaid, healthyUnsubscribed } from '../../../src/auth/entitlementsContract.fixture';
-import { ENTITLEMENTS_FALLBACK_FLAG, ENTITLEMENTS_TIMEOUT_MS, getEntitlementsCacheKey } from '../../../src/auth/entitlementsConstants';
+import {
+  ENTITLEMENTS_FALLBACK_FLAG,
+  ENTITLEMENTS_SERVICES_PATH,
+  ENTITLEMENTS_TIMEOUT_MS,
+  getEntitlementsCacheKey,
+} from '../../../src/auth/entitlementsConstants';
 import FeatureFlagsProvider from '../../../src/components/FeatureFlags/FeatureFlagsProvider';
 import DegradedStateBanner from '../../../src/components/DegradedStateBanner/DegradedStateBanner';
 import { getFeatureFlagsClient } from '../../../src/components/FeatureFlags/featureFlagsClient';
@@ -734,23 +739,39 @@ describe('OIDCSecured entitlements outage', () => {
       variant: { name: 'disabled', enabled: false },
       impressionData: false,
     }));
-    cy.then(() => localStorage.setItem(`unleash:repository:${entitledUser.profile.org_id}:${Cypress.currentTest.title}:repo`, JSON.stringify(toggles)));
+    const userId = Cypress.currentTest.title;
+    cy.then(() => localStorage.setItem(`unleash:repository:${entitledUser.profile.org_id}:${userId}:repo`, JSON.stringify(toggles)));
     let flagStarted = 0;
     let entitlementsStarted = 0;
+    let flagRequested = false;
+    cy.then(() => {
+      // Bootstrap arms its deadline after start(), before Unleash finishes initialization and dispatches the GET.
+      const start = UnleashClient.prototype.start;
+      cy.stub(UnleashClient.prototype, 'start').callsFake(function (this: UnleashClient) {
+        if (this.getContext().userId === userId) flagStarted ||= performance.now();
+        return start.call(this);
+      });
+
+      // Mark the phase change in the browser, not when the Cypress proxy reports the request.
+      const open = XMLHttpRequest.prototype.open;
+      cy.stub(XMLHttpRequest.prototype, 'open').callsFake(function (this: XMLHttpRequest, method: string, url: string | URL, ...args: unknown[]) {
+        if (method === 'GET' && new URL(url, location.href).pathname === ENTITLEMENTS_SERVICES_PATH) entitlementsStarted ||= performance.now();
+        return Reflect.apply(open, this, [method, url, ...args]);
+      });
+    });
     cy.intercept('GET', '**/api/featureflags/v0*', (req) => {
-      flagStarted = Date.now();
+      flagRequested ||= new URL(req.url).searchParams.get('userId') === userId;
       req.reply({ delay: ENTITLEMENTS_TIMEOUT_MS + 2000, statusCode: 200, body: { toggles } });
     });
-    cy.intercept('GET', '**/api/entitlements/v1/services**', (req) => {
-      entitlementsStarted = Date.now();
-      req.reply({ delay: ENTITLEMENTS_TIMEOUT_MS + 2000, statusCode: 200, body: healthyPaid });
-    });
+    cy.intercept('GET', '**/api/entitlements/v1/services**', { delay: ENTITLEMENTS_TIMEOUT_MS + 2000, statusCode: 200, body: healthyPaid });
     mountShell(true, false);
     cy.contains(CHILD_TEXT, { timeout: 2 * ENTITLEMENTS_TIMEOUT_MS + 3000 }).should('exist');
     assertMap(healthyUnsubscribed);
     cy.then(() => {
+      expect(flagRequested, 'feature flag request for the current user').to.equal(true);
+      expect(flagStarted, 'Unleash start time').to.be.greaterThan(0);
       expect(entitlementsStarted - flagStarted, 'flag lookup phase (ms)').to.be.within(4500, 6500);
-      expect(Date.now() - entitlementsStarted, 'entitlement deadline phase (ms)').to.be.within(4500, 6500);
+      expect(performance.now() - entitlementsStarted, 'entitlement deadline phase (ms)').to.be.within(4500, 6500);
     });
     cy.get(banner).should('contain.text', 'Entitlements');
     cy.then(() => cache.getItem(key)).should('be.null');
