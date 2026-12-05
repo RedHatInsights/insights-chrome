@@ -15,48 +15,53 @@ test.describe('Favorite Services (E2E User Flow)', () => {
   test('should favorite on the page and unfavorite from the header dropdown', async ({ page }) => {
     test.slow();
     const serviceToTest = 'Groups';
-    const quickstartIdSelector = '[data-quickstart-id="iam_user-access_groups"]';
+    const viewports = [
+      { name: 'narrow tablet', width: 768, height: 1024 },
+      { name: '1080p', width: 1920, height: 1080 },
+    ];
 
-    await page.goto('/');
-    await expect(page.getByRole('button', { name: /User Avatar/ })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
-    const servicesToggle = page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' });
-    await expect(servicesToggle).toBeVisible();
-    await servicesToggle.click();
-    await page.getByRole('region', { name: 'Service categories' }).getByRole('link', { name: 'View all services' }).click();
+    for (const viewport of viewports) {
+      await test.step(`favorite appears in the dropdown at ${viewport.name}`, async () => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.goto('/');
+        await expect(page.getByRole('button', { name: /User Avatar/ })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
+        const servicesToggle = page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' });
+        await expect(servicesToggle).toBeVisible();
+        await servicesToggle.click();
+        await page.getByRole('region', { name: 'Service categories' }).getByRole('link', { name: 'View all services' }).click();
 
-    // Wait for all services to render
-    await expect(page.getByRole('heading', { name: 'All Services', level: 2 })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
-    await page.getByText(serviceToTest).scrollIntoViewIfNeeded();
+        // Wait for all services to render
+        await expect(page.getByRole('heading', { name: 'All Services', level: 2 })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
+        await page.getByText(serviceToTest).scrollIntoViewIfNeeded();
 
-    // 3. Favorite a specific service on the page (if not already favorited)
-    const favoriteButton = page.getByLabel(new RegExp(`^(Favorite|Unfavorite) ${serviceToTest}$`));
-    await expect(favoriteButton).toBeVisible();
-    const isFavorited = (await favoriteButton.getAttribute('aria-label')) === `Unfavorite ${serviceToTest}`;
+        // Favorite a specific service on the page (if it is not already favorited)
+        const favoriteButton = page.getByLabel(new RegExp(`^(Favorite|Unfavorite) ${serviceToTest}$`));
+        await expect(favoriteButton).toBeVisible();
+        const isFavorited = (await favoriteButton.getAttribute('aria-label')) === `Unfavorite ${serviceToTest}`;
 
-    if (!isFavorited) {
-      await favoriteButton.click();
-      await expect(page.getByLabel(`Unfavorite ${serviceToTest}`)).toBeVisible();
+        if (!isFavorited) {
+          await favoriteButton.click();
+          await expect(page.getByLabel(`Unfavorite ${serviceToTest}`)).toBeVisible();
+        }
+
+        // Open the All Services drop-down menu and verify the link is visible in this viewport.
+        await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
+        const favoritesMenu = page.getByRole('menu');
+        const favoriteItem = favoritesMenu.getByRole('menuitem', { name: new RegExp(`^(?!Unfavorite).*${serviceToTest}$`) });
+        await expect(favoriteItem).toBeVisible({ timeout: BUTTON_STABILITY_TIMEOUT });
+        await expect(favoriteItem).toBeInViewport();
+
+        const unfavoriteAction = favoritesMenu.getByRole('menuitem', { name: new RegExp(`^Unfavorite .*${serviceToTest}$`) });
+        await expect(unfavoriteAction).toBeVisible({ timeout: BUTTON_STABILITY_TIMEOUT });
+        await unfavoriteAction.click({ timeout: BUTTON_CLICK_TIMEOUT });
+
+        // Assert that the service is no longer in the favorites dropdown
+        await expect(favoriteItem).toHaveCount(0);
+
+        // Close the drop-down menu and confirm the page now offers to favorite the service.
+        await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
+        await expect(page.getByLabel(`Favorite ${serviceToTest}`)).toBeVisible();
+      });
     }
-
-    // 4. Open the All Services drop-down menu
-    await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
-
-    // 5. Confirm that the favorite service appears in the dropdown
-    const sidebar = page.locator('.pf-v6-c-sidebar__content');
-    await expect(sidebar).toBeVisible();
-    await expect(sidebar.locator(quickstartIdSelector).first()).toBeVisible();
-
-    const unfavoriteAction = sidebar.getByRole('menuitem', { name: new RegExp(`^Unfavorite .*${serviceToTest}$`) });
-    await expect(unfavoriteAction).toBeVisible({ timeout: BUTTON_STABILITY_TIMEOUT });
-    await unfavoriteAction.click({ timeout: BUTTON_CLICK_TIMEOUT });
-
-    // Assert that the service is no longer in the favorites dropdown
-    await expect(sidebar.locator(quickstartIdSelector)).toHaveCount(0);
-
-    // 7. Close the drop-down menu
-    await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
-
-    // 8. On the all-services page, confirm the service is no longer favorite
-    await expect(page.getByLabel(`Favorite ${serviceToTest}`)).toBeVisible();
   });
 });
