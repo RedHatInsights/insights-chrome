@@ -35,8 +35,16 @@ test.describe('Favorite Services (E2E User Flow)', () => {
         );
         await page.goto('/');
         const identityResponse = await identityResponsePromise;
+        const identityBody = (await identityResponse.json().catch(() => ({}))) as {
+          data?: { favoritePages?: Array<{ pathname?: string; favorite?: boolean }> };
+        };
+        const initialGroupsFavorites =
+          identityBody.data?.favoritePages
+            ?.filter(({ pathname }) => pathname?.includes('/groups'))
+            .map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
         console.info(
-          `Favorite Services diagnostic: GET /user returned ${identityResponse.status()} in ${Date.now() - identityWaitStartedAt}ms`
+          `Favorite Services diagnostic: GET /user returned ${identityResponse.status()} in ${Date.now() - identityWaitStartedAt}ms`,
+          { groupsFavorites: initialGroupsFavorites }
         );
         expect(identityResponse.ok(), 'ChromeProvider identity request should succeed').toBeTruthy();
 
@@ -56,8 +64,40 @@ test.describe('Favorite Services (E2E User Flow)', () => {
         const isFavorited = (await favoriteButton.getAttribute('aria-label')) === `Unfavorite ${serviceToTest}`;
 
         if (!isFavorited) {
+          const favoriteRequestPromise = page.waitForRequest(
+            (request) => {
+              const url = new URL(request.url());
+              return url.pathname === '/api/chrome-service/v1/favorite-pages' && request.method() === 'POST';
+            },
+            { timeout: SERVICES_LOAD_TIMEOUT }
+          );
+          const favoriteResponsePromise = page.waitForResponse(
+            (response) => {
+              const url = new URL(response.url());
+              return url.pathname === '/api/chrome-service/v1/favorite-pages' && response.request().method() === 'POST';
+            },
+            { timeout: SERVICES_LOAD_TIMEOUT }
+          );
           await favoriteButton.click();
+          const [favoriteRequest, favoriteResponse] = await Promise.all([favoriteRequestPromise, favoriteResponsePromise]);
+          const requestedFavorite = favoriteRequest.postDataJSON() as { pathname?: string; favorite?: boolean };
+          const favoriteBody = (await favoriteResponse.json().catch(() => ({}))) as {
+            data?: Array<{ pathname?: string; favorite?: boolean }>;
+          };
+          const returnedGroupsFavorites =
+            favoriteBody.data
+              ?.filter(({ pathname }) => pathname?.includes('/groups'))
+              .map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
+          console.info('Favorite Services diagnostic: favorite-pages POST', {
+            status: favoriteResponse.status(),
+            ok: favoriteResponse.ok(),
+            requested: requestedFavorite,
+            returnedGroupsFavorites,
+          });
+          expect(favoriteResponse.ok(), 'favorite-pages request should succeed').toBeTruthy();
           await expect(page.getByLabel(`Unfavorite ${serviceToTest}`)).toBeVisible();
+        } else {
+          console.info('Favorite Services diagnostic: Groups was already favorited before the test click');
         }
 
         // Open the All Services drop-down menu and verify the link is visible in this viewport.
