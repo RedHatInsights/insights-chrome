@@ -39,13 +39,11 @@ test.describe('Favorite Services (E2E User Flow)', () => {
           data?: { favoritePages?: Array<{ pathname?: string; favorite?: boolean }> };
         };
         const initialGroupsFavorites =
-          identityBody.data?.favoritePages
-            ?.filter(({ pathname }) => pathname?.includes('/groups'))
-            .map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
-        console.info(
-          `Favorite Services diagnostic: GET /user returned ${identityResponse.status()} in ${Date.now() - identityWaitStartedAt}ms`,
-          { groupsFavorites: initialGroupsFavorites }
-        );
+          identityBody.data?.favoritePages?.filter(({ pathname }) => pathname?.includes('/groups')).map(({ pathname, favorite }) => ({ pathname, favorite })) ??
+          [];
+        console.info(`Favorite Services diagnostic: GET /user returned ${identityResponse.status()} in ${Date.now() - identityWaitStartedAt}ms`, {
+          groupsFavorites: initialGroupsFavorites,
+        });
         expect(identityResponse.ok(), 'ChromeProvider identity request should succeed').toBeTruthy();
 
         await expect(page.getByRole('button', { name: /User Avatar/ })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
@@ -62,6 +60,8 @@ test.describe('Favorite Services (E2E User Flow)', () => {
         const favoriteButton = page.getByLabel(new RegExp(`^(Favorite|Unfavorite) ${serviceToTest}$`));
         await expect(favoriteButton).toBeVisible();
         const isFavorited = (await favoriteButton.getAttribute('aria-label')) === `Unfavorite ${serviceToTest}`;
+        const groupsPath = await page.getByRole('link', { name: serviceToTest, exact: true }).getAttribute('href');
+        console.info('Favorite Services diagnostic: All Services Groups entry', { groupsPath, isFavorited });
 
         if (!isFavorited) {
           const favoriteRequestPromise = page.waitForRequest(
@@ -85,9 +85,7 @@ test.describe('Favorite Services (E2E User Flow)', () => {
             data?: Array<{ pathname?: string; favorite?: boolean }>;
           };
           const returnedGroupsFavorites =
-            favoriteBody.data
-              ?.filter(({ pathname }) => pathname?.includes('/groups'))
-              .map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
+            favoriteBody.data?.filter(({ pathname }) => pathname?.includes('/groups')).map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
           console.info('Favorite Services diagnostic: favorite-pages POST', {
             status: favoriteResponse.status(),
             ok: favoriteResponse.ok(),
@@ -103,6 +101,11 @@ test.describe('Favorite Services (E2E User Flow)', () => {
         // Open the All Services drop-down menu and verify the link is visible in this viewport.
         await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
         const favoritesMenu = page.getByRole('menu');
+        const renderedGroupsMenuItems = favoritesMenu.getByRole('menuitem').filter({ hasText: serviceToTest });
+        console.info('Favorite Services diagnostic: rendered Groups menu items', {
+          count: await renderedGroupsMenuItems.count(),
+          snapshot: await renderedGroupsMenuItems.ariaSnapshot(),
+        });
         const favoriteItem = favoritesMenu.getByRole('menuitem', { name: new RegExp(`^(?!Unfavorite).*${serviceToTest}$`) });
         await expect(favoriteItem).toBeVisible({ timeout: BUTTON_STABILITY_TIMEOUT });
         await expect(favoriteItem).toBeInViewport();
