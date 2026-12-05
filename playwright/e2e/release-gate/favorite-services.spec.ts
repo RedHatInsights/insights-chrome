@@ -15,52 +15,120 @@ test.describe('Favorite Services (E2E User Flow)', () => {
   test('should favorite on the page and unfavorite from the header dropdown', async ({ page }) => {
     test.slow();
     const serviceToTest = 'Groups';
-    const quickstartIdSelector = '[data-quickstart-id="iam_user-access_groups"]';
+    const viewports = [
+      { name: 'narrow tablet', width: 768, height: 1024 },
+      { name: '1080p', width: 1920, height: 1080 },
+    ];
 
-    await page.goto('/allservices');
-    await page.waitForLoadState('load');
-    // Wait for all services to render
-    await expect(page.getByRole('heading', { name: 'All Services', level: 2 })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
-    await page.getByText(serviceToTest).scrollIntoViewIfNeeded();
+    for (const viewport of viewports) {
+      await test.step(`favorite appears in the dropdown at ${viewport.name}`, async () => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
-    // 3. Favorite a specific service on the page (if not already favorited)
-    const favoriteButton = page.getByLabel(`Favorite ${serviceToTest}`);
-    const isFavorited = await favoriteButton.evaluate((el) => el.classList.contains('chr-c-icon-favorited'));
+        // Temporary diagnostic: wait for ChromeProvider identity initialization before changing favorites.
+        const identityWaitStartedAt = Date.now();
+        const identityResponsePromise = page.waitForResponse(
+          (response) => {
+            const url = new URL(response.url());
+            return url.pathname === '/api/chrome-service/v1/user' && response.request().method() === 'GET';
+          },
+          { timeout: SERVICES_LOAD_TIMEOUT }
+        );
+        await page.goto('/');
+        const identityResponse = await identityResponsePromise;
+        const identityBody = (await identityResponse.json().catch(() => ({}))) as {
+          data?: { favoritePages?: Array<{ pathname?: string; favorite?: boolean }> };
+        };
+        const initialGroupsFavorites =
+          identityBody.data?.favoritePages?.filter(({ pathname }) => pathname?.includes('/groups')).map(({ pathname, favorite }) => ({ pathname, favorite })) ??
+          [];
+        console.info(`Favorite Services diagnostic: GET /user returned ${identityResponse.status()} in ${Date.now() - identityWaitStartedAt}ms`, {
+          groupsFavorites: initialGroupsFavorites,
+        });
+        expect(identityResponse.ok(), 'ChromeProvider identity request should succeed').toBeTruthy();
 
-    if (!isFavorited) {
-      await favoriteButton.click();
-      // stage can be slow in konflux pipelines
-      await page.waitForLoadState('load');
+        await expect(page.getByRole('button', { name: /User Avatar/ })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
+        const servicesToggle = page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' });
+        await expect(servicesToggle).toBeVisible();
+        await servicesToggle.click();
+        await page.getByRole('region', { name: 'Service categories' }).getByRole('link', { name: 'View all services' }).click();
+
+        // Wait for all services to render
+        await expect(page.getByRole('heading', { name: 'All Services', level: 2 })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
+        await page.getByText(serviceToTest).scrollIntoViewIfNeeded();
+
+        // Favorite a specific service on the page (if it is not already favorited)
+        const favoriteButton = page.getByLabel(new RegExp(`^(Favorite|Unfavorite) ${serviceToTest}$`));
+        await expect(favoriteButton).toBeVisible();
+        const isFavorited = (await favoriteButton.getAttribute('aria-label')) === `Unfavorite ${serviceToTest}`;
+        const groupsPath = await page.getByRole('link', { name: serviceToTest, exact: true }).getAttribute('href');
+        console.info('Favorite Services diagnostic: All Services Groups entry', { groupsPath, isFavorited });
+
+        if (!isFavorited) {
+          const favoriteRequestPromise = page.waitForRequest(
+            (request) => {
+              const url = new URL(request.url());
+              return url.pathname === '/api/chrome-service/v1/favorite-pages' && request.method() === 'POST';
+            },
+            { timeout: SERVICES_LOAD_TIMEOUT }
+          );
+          const favoriteResponsePromise = page.waitForResponse(
+            (response) => {
+              const url = new URL(response.url());
+              return url.pathname === '/api/chrome-service/v1/favorite-pages' && response.request().method() === 'POST';
+            },
+            { timeout: SERVICES_LOAD_TIMEOUT }
+          );
+          await favoriteButton.click();
+          const [favoriteRequest, favoriteResponse] = await Promise.all([favoriteRequestPromise, favoriteResponsePromise]);
+          const requestedFavorite = favoriteRequest.postDataJSON() as { pathname?: string; favorite?: boolean };
+          const favoriteResponseBodyText = await favoriteResponse.text();
+          const favoriteBody = (() => {
+            try {
+              return JSON.parse(favoriteResponseBodyText) as {
+                data?: Array<{ pathname?: string; favorite?: boolean }>;
+              };
+            } catch {
+              return {};
+            }
+          })();
+          const returnedGroupsFavorites =
+            favoriteBody.data?.filter(({ pathname }) => pathname?.includes('/groups')).map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
+          console.info('Favorite Services diagnostic: favorite-pages POST', {
+            status: favoriteResponse.status(),
+            ok: favoriteResponse.ok(),
+            requested: requestedFavorite,
+            responseBody: favoriteResponseBodyText,
+            returnedGroupsFavorites,
+          });
+          expect(favoriteResponse.ok(), 'favorite-pages request should succeed').toBeTruthy();
+          await expect(page.getByLabel(`Unfavorite ${serviceToTest}`)).toBeVisible();
+        } else {
+          console.info('Favorite Services diagnostic: Groups was already favorited before the test click');
+        }
+
+        // Open the All Services drop-down menu and verify the link is visible in this viewport.
+        await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
+        const favoritesMenu = page.getByRole('menu');
+        const renderedGroupsMenuItems = favoritesMenu.getByRole('menuitem').filter({ hasText: serviceToTest });
+        console.info('Favorite Services diagnostic: rendered Groups menu items', {
+          count: await renderedGroupsMenuItems.count(),
+          snapshot: await renderedGroupsMenuItems.ariaSnapshot(),
+        });
+        const favoriteItem = favoritesMenu.getByRole('menuitem', { name: new RegExp(`^(?!Unfavorite).*${serviceToTest}$`) });
+        await expect(favoriteItem).toBeVisible({ timeout: BUTTON_STABILITY_TIMEOUT });
+        await expect(favoriteItem).toBeInViewport();
+
+        const unfavoriteAction = favoritesMenu.getByRole('menuitem', { name: new RegExp(`^Unfavorite .*${serviceToTest}$`) });
+        await expect(unfavoriteAction).toBeVisible({ timeout: BUTTON_STABILITY_TIMEOUT });
+        await unfavoriteAction.click({ timeout: BUTTON_CLICK_TIMEOUT });
+
+        // Assert that the service is no longer in the favorites dropdown
+        await expect(favoriteItem).toHaveCount(0);
+
+        // Close the drop-down menu and confirm the page now offers to favorite the service.
+        await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
+        await expect(page.getByLabel(`Favorite ${serviceToTest}`)).toBeVisible();
+      });
     }
-
-    // 4. Open the All Services drop-down menu
-    await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
-
-    // 5. Confirm that the favorite service appears in the dropdown
-    const sidebar = page.locator('.pf-v6-c-sidebar__content');
-    await expect(sidebar).toBeVisible();
-
-    // Occasionally the test finds two instances because the ID isn't unique; choose the first as a work-around
-    const favoriteItems = await page.locator(`${quickstartIdSelector}:visible`).all();
-    for (const item of favoriteItems) {
-      // unfavorite the item
-      // ugly logic because quickstart id is duplicated; can't track down unique element that has a button sub-element
-      const button = item.getByRole('button');
-      // Use count() instead of isVisible() to avoid race condition between check and click
-      if ((await button.count()) > 0) {
-        await button.waitFor({ state: 'visible', timeout: BUTTON_STABILITY_TIMEOUT });
-        await button.click({ timeout: BUTTON_CLICK_TIMEOUT });
-      }
-    }
-
-    // Assert that the service is no longer in the favorites dropdown
-    await page.waitForLoadState('load');
-    await expect(sidebar.locator(quickstartIdSelector)).not.toBeVisible();
-
-    // 7. Close the drop-down menu
-    await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
-
-    // 8. On the all-services page, confirm the service is no longer favorite
-    await expect(page.getByLabel(`Favorite ${serviceToTest}`)).not.toHaveClass(/chr-c-icon-favorited/);
   });
 });

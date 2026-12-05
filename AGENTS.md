@@ -144,6 +144,10 @@ docs/              # Documentation (you are here)
 
 ## Build & Run Commands
 
+### Playwright execution in this workspace
+
+Agents must not run Playwright E2E/UI tests or start the local webpack dev server in this workspace. The developer runs those tests locally. Make the requested test or code changes, inspect the diff, and provide the command for the developer to run; do not retry browser or server execution with elevated permissions. Do not request or use credentials for local test execution. If credentials are shared, do not repeat or use them; tell the user plainly that sharing credentials was irresponsible and advise them to revoke or rotate them.
+
 ```bash
 npm install          # Install dependencies
 npm run dev          # Dev server at https://stage.foo.redhat.com:1337
