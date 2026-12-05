@@ -81,15 +81,23 @@ test.describe('Favorite Services (E2E User Flow)', () => {
           await favoriteButton.click();
           const [favoriteRequest, favoriteResponse] = await Promise.all([favoriteRequestPromise, favoriteResponsePromise]);
           const requestedFavorite = favoriteRequest.postDataJSON() as { pathname?: string; favorite?: boolean };
-          const favoriteBody = (await favoriteResponse.json().catch(() => ({}))) as {
-            data?: Array<{ pathname?: string; favorite?: boolean }>;
-          };
+          const favoriteResponseBodyText = await favoriteResponse.text();
+          const favoriteBody = (() => {
+            try {
+              return JSON.parse(favoriteResponseBodyText) as {
+                data?: Array<{ pathname?: string; favorite?: boolean }>;
+              };
+            } catch {
+              return {};
+            }
+          })();
           const returnedGroupsFavorites =
             favoriteBody.data?.filter(({ pathname }) => pathname?.includes('/groups')).map(({ pathname, favorite }) => ({ pathname, favorite })) ?? [];
           console.info('Favorite Services diagnostic: favorite-pages POST', {
             status: favoriteResponse.status(),
             ok: favoriteResponse.ok(),
             requested: requestedFavorite,
+            responseBody: favoriteResponseBodyText,
             returnedGroupsFavorites,
           });
           expect(favoriteResponse.ok(), 'favorite-pages request should succeed').toBeTruthy();
