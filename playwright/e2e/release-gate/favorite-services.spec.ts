@@ -23,7 +23,23 @@ test.describe('Favorite Services (E2E User Flow)', () => {
     for (const viewport of viewports) {
       await test.step(`favorite appears in the dropdown at ${viewport.name}`, async () => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
+
+        // Temporary diagnostic: wait for ChromeProvider identity initialization before changing favorites.
+        const identityWaitStartedAt = Date.now();
+        const identityResponsePromise = page.waitForResponse(
+          (response) => {
+            const url = new URL(response.url());
+            return url.pathname === '/api/chrome-service/v1/user' && response.request().method() === 'GET';
+          },
+          { timeout: SERVICES_LOAD_TIMEOUT }
+        );
         await page.goto('/');
+        const identityResponse = await identityResponsePromise;
+        console.info(
+          `Favorite Services diagnostic: GET /user returned ${identityResponse.status()} in ${Date.now() - identityWaitStartedAt}ms`
+        );
+        expect(identityResponse.ok(), 'ChromeProvider identity request should succeed').toBeTruthy();
+
         await expect(page.getByRole('button', { name: /User Avatar/ })).toBeVisible({ timeout: SERVICES_LOAD_TIMEOUT });
         const servicesToggle = page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' });
         await expect(servicesToggle).toBeVisible();
