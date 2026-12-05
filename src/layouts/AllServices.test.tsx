@@ -17,27 +17,12 @@ jest.mock('../components/Stratosphere/RedirectBanner', () => ({
 
 jest.mock('../components/AllServices/AllServicesSection', () => ({
   __esModule: true,
-  default: () => <div data-testid="mock-all-services-section">AllServicesSection</div>,
+  default: ({ title }: { title: string }) => <div data-testid="mock-all-services-section">{title}</div>,
 }));
 
 jest.mock('../components/AllServices/AllServicesBundle', () => ({
   __esModule: true,
   default: () => <div data-testid="mock-all-services-bundle">AllServicesBundle</div>,
-}));
-
-jest.mock('../hooks/useAllServices', () => ({
-  __esModule: true,
-  default: () => ({
-    linkSections: [],
-    error: null,
-    ready: true,
-    filterValue: '',
-    setFilterValue: jest.fn(),
-  }),
-}));
-
-jest.mock('../state/atoms/visibleBundlesAtom', () => ({
-  useVisibleBundles: jest.fn().mockReturnValue([]),
 }));
 
 jest.mock('../utils/common', () => ({
@@ -60,13 +45,14 @@ jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: (flagName: string) => mockUseFlag(flagName),
 }));
 
-import { render } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider, createStore } from 'jotai';
 import AllServices from './AllServices';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { drawerPanelContentAtom } from '../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
+import { visibleServiceTilesAtom, visibleServiceTilesErrorAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import InternalChromeContext from '../utils/internalChromeContext';
 
@@ -113,28 +99,44 @@ const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
   mockUseFlag.mockImplementation((name: string) => flags[name] ?? false);
 
   const store = createStore();
+  store.set(visibleServiceTilesAtom, [{ title: 'Available services', links: [{ title: 'Available service', href: '/available-service' }] }]);
+  store.set(visibleServiceTilesReadyAtom, true);
+  const tree = () => (
+    <MemoryRouter>
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      <ChromeAuthContext.Provider value={mockAuthContextValue as any}>
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        <InternalChromeContext.Provider value={mockInternalChromeContextValue as any}>
+          <Provider store={store}>
+            <AllServices />
+          </Provider>
+        </InternalChromeContext.Provider>
+      </ChromeAuthContext.Provider>
+    </MemoryRouter>
+  );
+  const rendered = render(tree());
 
   return {
     store,
-    ...render(
-      <MemoryRouter>
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-        <ChromeAuthContext.Provider value={mockAuthContextValue as any}>
-          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          <InternalChromeContext.Provider value={mockInternalChromeContextValue as any}>
-            <Provider store={store}>
-              <AllServices />
-            </Provider>
-          </InternalChromeContext.Provider>
-        </ChromeAuthContext.Provider>
-      </MemoryRouter>
-    ),
+    ...rendered,
   };
 };
 
 describe('AllServices - Drawer Wiring', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  it('keeps the page and available catalog content when a service tile error arrives after mount', () => {
+    const { store } = renderAllServices();
+
+    expect(screen.getByRole('heading', { name: 'All Services' })).toBeTruthy();
+    expect(screen.getByText('Available services')).toBeTruthy();
+
+    expect(() => act(() => store.set(visibleServiceTilesErrorAtom, true))).not.toThrow();
+    expect(screen.getByRole('heading', { name: 'All Services' })).toBeTruthy();
+    expect(screen.getByText('Available services')).toBeTruthy();
+    expect(screen.getByText('Some services could not be loaded. Try refreshing the page.')).toBeTruthy();
   });
 
   describe('Component renders without crashing', () => {
