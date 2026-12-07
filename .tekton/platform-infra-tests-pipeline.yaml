@@ -34,6 +34,8 @@ spec:
             env:
               - name: PLATFORM_INFRA_ENV
                 value: stage
+              - name: PLAYWRIGHT_SKIP_AUTH_SETUP
+                value: "true"
               - name: CI
                 value: "true"
               - name: E2E_USER

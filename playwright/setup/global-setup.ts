@@ -1,7 +1,10 @@
+import { mkdir } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { chromium } from 'playwright';
 import type { FullConfig } from '@playwright/test';
 import { disableCookiePrompt, login } from '@redhat-cloud-services/playwright-test-auth';
 import { AUTH_TIMEOUT, NAVIGATION_TIMEOUT } from './constants';
+import { AUTH_STORAGE_STATE_PATH, clearAuthStorageState, requireE2ECredentials } from '../helpers/auth-config';
 
 const BOOTSTRAP_CONFIG_PATHS = [
   '/api/chrome-service/v1/static/sso-config-generated.json',
@@ -10,16 +13,20 @@ const BOOTSTRAP_CONFIG_PATHS = [
 ];
 
 async function globalSetup(config: FullConfig) {
-  // Infrastructure browser checks log in independently against their target environment.
-  if (process.env.PLATFORM_INFRA_ENV) {
-    return;
-  }
-
   const { storageState, baseURL } = config.projects[0].use;
+  await clearAuthStorageState(typeof storageState === 'string' ? storageState : AUTH_STORAGE_STATE_PATH);
 
-  if (!storageState || !process.env.E2E_USER) {
+  // Infrastructure checks explicitly opt out and manage auth independently.
+  if (process.env.PLAYWRIGHT_SKIP_AUTH_SETUP === 'true') {
     return;
   }
+
+  if (typeof storageState !== 'string') {
+    throw new Error('Playwright authenticated runs require storageState to be configured as a file path');
+  }
+
+  await mkdir(dirname(storageState), { recursive: true });
+  const { user, password } = requireE2ECredentials(process.env);
 
   const browser = await chromium.launch();
   const context = await browser.newContext({
@@ -51,13 +58,6 @@ async function globalSetup(config: FullConfig) {
 
     // Navigate to the application
     await page.goto(baseURL || '/', { waitUntil: 'load', timeout: NAVIGATION_TIMEOUT });
-
-    const user = process.env.E2E_USER;
-    const password = process.env.E2E_PASSWORD;
-
-    if (!user || !password) {
-      throw new Error('E2E_USER and E2E_PASSWORD environment variables must be set');
-    }
 
     // Perform login using shared package
     await login(page, user, password);

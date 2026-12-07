@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { getStorageState } from './playwright/helpers/auth-config';
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -39,7 +40,7 @@ export default defineConfig({
     ignoreHTTPSErrors: true,
 
     /* Reuse authentication state from global setup */
-    storageState: 'playwright/.auth/user.json',
+    storageState: getStorageState(process.env.PLAYWRIGHT_SKIP_AUTH_SETUP === 'true'),
 
     /* Collect trace on failure for debugging */
     trace: 'retain-on-failure',

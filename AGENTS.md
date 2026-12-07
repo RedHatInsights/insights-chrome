@@ -135,6 +135,7 @@ docs/              # Documentation (you are here)
 7. **Environment-specific URLs** — Never hardcode URLs. Use `getEnv()`, `isProd()`, `getEnvDetails()` from `src/utils/common.ts`.
 8. **Global filter side effects** — `globalFilterAtom` changes propagate to ALL consuming applications. Test thoroughly.
 9. **Feature-flag and visibility changes** — Before editing Unleash, visibility helpers, or `GlobalFilter`, follow the [Unleash outage policy](docs/navigation.md#unleash-outage-policy). Preserve its cache, timeout, degraded-state, and Sentry-severity behavior; keep `GlobalFilter` permission lookup independent of flag health, and add outage/recovery regression tests.
+10. **Landing-page Playwright assertion** — In `playwright/e2e/release-gate/landing-page.spec.ts`, keep the `visit landing page` check on the `Hi, …` greeting heading. It is unique to the landing page. Do not replace it with shared shell buttons such as Help or Settings; they appear on other pages and can pass when the landing page has not rendered.
 
 ## Pull requests
 

@@ -1,4 +1,4 @@
-import { test, expect } from '../../setup/test-setup';
+import { expect, test } from '../../setup/test-setup';
 import { UI_VISIBILITY_TIMEOUT } from '../../setup/constants';
 
 test.describe('Landing page', () => {
@@ -10,7 +10,8 @@ test.describe('Landing page', () => {
 
   test('visit landing page', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText('Help')).toBeVisible({ timeout: 45000 });
+    // Do not replace this with a shared shell control; the greeting is unique to the landing page.
+    await expect(page.getByRole('heading', { name: /^Hi,/ })).toBeVisible({ timeout: UI_VISIBILITY_TIMEOUT });
   });
 
   test('tooltip is shown when hovering over the gear/question icon', async ({ page }) => {

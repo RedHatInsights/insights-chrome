@@ -258,13 +258,13 @@ See `playwright.config.ts` in the root directory for configuration options inclu
 Run with stage test-account credentials in `E2E_USER` and `E2E_PASSWORD`:
 
 ```bash
-PLATFORM_INFRA_ENV=stage npm run playwright:platform-infra
+PLATFORM_INFRA_ENV=stage PLAYWRIGHT_SKIP_AUTH_SETUP=true npm run playwright:platform-infra
 ```
 
 To run only the WebSocket check:
 
 ```bash
-PLATFORM_INFRA_ENV=stage npx playwright test playwright/e2e/platform-infra/websocket.spec.ts
+PLATFORM_INFRA_ENV=stage PLAYWRIGHT_SKIP_AUTH_SETUP=true npx playwright test playwright/e2e/platform-infra/websocket.spec.ts
 ```
 
 The check logs in with a fresh browser, loads `/insights/dashboard`, and verifies
@@ -280,14 +280,15 @@ missing credentials or an unavailable socket fail the check. Production skips it
 Chromium NetLog is used because DevTools frame events omit control frames.
 Raw logs are temporary and deleted after the test; the report includes only a
 sanitized handshake/heartbeat summary. Local runs use the infrastructure suite's
-corporate proxy; CI connects directly. The Tekton job uses
+corporate proxy; CI connects directly. Set `PLAYWRIGHT_SKIP_AUTH_SETUP=true` only
+for infrastructure runs whose tests manage auth independently. The Tekton job uses
 `chrome-credentials-secret` (`username` and `password`), which must be available
-in the job's namespace. Infrastructure tests bypass shared login setup.
+in the job's namespace. Infrastructure tests bypass shared login setup explicitly.
 
 To compare with a browser using a direct connection (for example, on VPN), run:
 
 ```bash
-PLATFORM_INFRA_ENV=stage PLATFORM_INFRA_BROWSER_PROXY=direct npx playwright test playwright/e2e/platform-infra/websocket.spec.ts
+PLATFORM_INFRA_ENV=stage PLAYWRIGHT_SKIP_AUTH_SETUP=true PLATFORM_INFRA_BROWSER_PROXY=direct npx playwright test playwright/e2e/platform-infra/websocket.spec.ts
 ```
 
 `PLATFORM_INFRA_BROWSER_PROXY` also accepts a proxy URL. It affects only the
