@@ -179,6 +179,17 @@ E2E tests need:
 
 ### Best Practices for Playwright/Cypress Tests
 
+**Navigate through the application UI in E2E user flows.** Start from the app entry point and use the same visible links, buttons, or menus a user would use to reach the feature. Treat direct navigation to a nested URL (for example, `page.goto('/allservices')`) as a last resort: use it only when the test is specifically covering deep-link, reload, or route-loading behavior, and explain that purpose in the test.
+
+```typescript
+await page.goto('/');
+await page.getByRole('button', { name: 'Red Hat Hybrid Cloud Console' }).click();
+await page.getByRole('link', { name: 'View all services' }).click();
+await expect(page.getByRole('heading', { name: 'All Services' })).toBeVisible();
+```
+
+This keeps the test on the same client-side navigation path as a user and separates route-entry coverage from ordinary feature flows.
+
 **Use symbolic timeout constants** instead of magic numbers for CI stability:
 
 ```typescript
