@@ -105,4 +105,40 @@ describe('SearchInput analytics data attributes', () => {
     expect(externalLink).toHaveAttribute('data-analytics-category', 'search result: pack');
     expect(externalLink).toHaveAttribute('data-analytics-text', 'Package docs');
   });
+
+  it('should tag results with the query that produced them when requests resolve out of order', async () => {
+    type QueryResult = Awaited<ReturnType<typeof localQuery>>;
+    const resolvers: Record<string, (value: QueryResult) => void> = {};
+    mockLocalQuery.mockImplementation(
+      (_db, term) =>
+        new Promise<QueryResult>((resolve) => {
+          resolvers[term] = resolve;
+        })
+    );
+
+    renderSearchInput();
+    fireEvent.click(await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    const input = await screen.findByPlaceholderText('Search for services');
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'pa' } });
+    });
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'pac' } });
+    });
+
+    // newer request resolves first, older one resolves last
+    await act(async () => {
+      resolvers['pac']([{ id: 'pac-item', title: 'Pac item', bundleTitle: '', description: '', pathname: '/pac' }]);
+    });
+    await act(async () => {
+      resolvers['pa']([{ id: 'pa-item', title: 'Pa item', bundleTitle: '', description: '', pathname: '/pa' }]);
+    });
+    await act(async () => {
+      fireEvent.keyDown(input, { key: 'ArrowDown' });
+    });
+
+    const link = await screen.findByRole('menuitem', { name: /Pa item/ });
+    expect(input).toHaveValue('pac');
+    expect(link).toHaveAttribute('data-analytics-category', 'search result: pa');
+  });
 });

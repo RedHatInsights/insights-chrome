@@ -49,6 +49,8 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
   const [currentFeedbackType, setcurrentFeedbackType] = useState<SearchFeedbackType>();
   const [isFetching, setIsFetching] = useState(false);
   const [searchItems, setSearchItems] = useState<SearchItem[]>([]);
+  // query that produced the current searchItems; may lag behind searchValue while requests are in flight or resolve out of order
+  const [searchItemsQuery, setSearchItemsQuery] = useState('');
   const isPreview = useAtomValue(isPreviewAtom);
   const { ready, analytics } = useSegment();
   const blockCloseEvent = useRef(false);
@@ -184,6 +186,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
     setIsFetching(true);
     const results = await localQuery(asyncLocalOramaData, value, isPreview ? ReleaseEnv.PREVIEW : ReleaseEnv.STABLE, 'services');
     setSearchItems(results ?? []);
+    setSearchItemsQuery(value);
     if (isMounted.current) {
       setIsFetching(false);
     }
@@ -223,6 +226,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
       onClear={(ev) => {
         setSearchValue('');
         setSearchItems([]);
+        setSearchItemsQuery('');
         ev.stopPropagation();
         setIsOpen(false);
         onStateChange(false);
@@ -270,7 +274,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                       onKeyDown={onResultKeyDown}
                       key={item.id}
                       className="pf-v6-u-mb-xs"
-                      component={(props) => <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchValue, item)} href={item.pathname} />}
+                      component={(props) => <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchItemsQuery, item)} href={item.pathname} />}
                     >
                       <SearchTitle title={item.title} bundleTitle={item.bundleTitle.replace(/(\[|\])/gm, '')} className="pf-v6-u-mb-xs" />
                       <SearchDescription description={item.description} />
@@ -286,7 +290,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                       key={item.id}
                       className="pf-v6-u-mb-xs"
                       component={(props) => (
-                        <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchValue, item)} href={item.pathname} isExternal />
+                        <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchItemsQuery, item)} href={item.pathname} isExternal />
                       )}
                     >
                       <SearchTitle title={item.title} bundleTitle={item.bundleTitle.replace(/(\[|\])/gm, '')} className="pf-v6-u-mb-xs" isExternal />
