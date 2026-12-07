@@ -75,10 +75,6 @@ const AllServices = ({ Footer }: AllServicesProps) => {
     }
   }, [isNotificationsDrawerExpanded]);
 
-  if (error) {
-    return <div>Error</div>;
-  }
-
   const otherServicesBundle: BundleNavigation = {
     id: 'otherServices',
     title: 'Other Services',
@@ -96,15 +92,18 @@ const AllServices = ({ Footer }: AllServicesProps) => {
   };
 
   useEffect(() => {
-    if (enableAllServicesRedesign && visibleBundles.length > 0) {
+    if (!error && enableAllServicesRedesign && visibleBundles.length > 0) {
       const filteredBundles = visibleBundles.filter(({ id }) => availableBundles.includes(id));
       const withOthers = filteredBundles.concat(otherServicesBundle);
       setOriginalBundles(withOthers);
       setBundles(withOthers);
     }
-  }, [enableAllServicesRedesign, visibleBundles]);
+  }, [enableAllServicesRedesign, error, visibleBundles]);
 
   useEffect(() => {
+    if (error) {
+      return;
+    }
     if (!filterValue) {
       setBundles(originalBundles);
     } else {
@@ -116,7 +115,11 @@ const AllServices = ({ Footer }: AllServicesProps) => {
         .filter((bundle): bundle is BundleNavigation => bundle !== null);
       setBundles(filtered);
     }
-  }, [filterValue, originalBundles]);
+  }, [error, filterValue, originalBundles]);
+
+  if (error) {
+    return <div>Error</div>;
+  }
 
   const sections = linkSections;
 

@@ -234,6 +234,19 @@ describe('evaluateServiceTilesVisibility', () => {
     expect(group.links).toEqual([]);
   });
 
+  it('normalizes empty service groups whose links are null', async () => {
+    const sections = [
+      {
+        title: 'Section',
+        links: [{ isGroup: true, title: 'Empty group', links: null }],
+      },
+    ] as unknown as AllServicesSection[];
+
+    await expect(evaluateServiceTilesVisibility(sections)).resolves.toEqual([
+      { title: 'Section', links: [{ isGroup: true, title: 'Empty group', links: [] }] },
+    ]);
+  });
+
   it('should preserve sections with no hidden items', async () => {
     const sections: AllServicesSection[] = [
       {
