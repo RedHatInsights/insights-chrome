@@ -61,6 +61,9 @@ const konfluxDevServerSettings = {
     {
       secure: false,
       changeOrigin: true,
+      // RHCLOUD-54060: Match the shared FEC proxy; Akamai stage CORS rejects
+      // the https://stage.foo.redhat.com:1337 Origin.
+      headers: { Origin: target },
       autoRewrite: true,
       context: shouldProxy,
       target,

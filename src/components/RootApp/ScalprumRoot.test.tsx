@@ -172,6 +172,8 @@ import { degradedStateAtom } from '../../state/atoms/degradedStateAtom';
 import { useFlag } from '@unleash/proxy-client-react';
 import { selectedTagsAtom } from '../../state/atoms/globalFilterAtom';
 import { navigationAtom } from '../../state/atoms/navigationAtom';
+import { languageAtom } from '../../state/atoms/languageAtom';
+import { LANGUAGE_DETECTION_FLAG } from '../../hooks/useLanguageResolution';
 
 interface HydrateAtomsProps {
   // a mix of unrelated atom/value pairs; useHydrateAtoms' own generics are too strict to express that plainly
@@ -285,6 +287,35 @@ describe('ScalprumRoot', () => {
       },
     ],
   ];
+
+  it('passes the resolved locale to Scalprum without a language alias', async () => {
+    const { user } = chromeContextMockValue;
+    const chromeAuth = {
+      ...chromeContextMockValue,
+      user: { ...user, identity: { ...user.identity, user: { ...user.identity.user, locale: 'fr' } } },
+    };
+
+    await jest.mocked(useFlag).withImplementation(
+      (flag: string) => flag === LANGUAGE_DETECTION_FLAG,
+      async () => {
+        await act(async () => {
+          render(
+            <JotaiTestProvider initialValues={[...defaultAtomValues, [languageAtom, 'fr']]}>
+              <ChromeAuthContext.Provider value={chromeAuth}>
+                <MemoryRouter initialEntries={['/insights']}>
+                  <ScalprumRoot globalFilterHidden config={config} {...initialProps} />
+                </MemoryRouter>
+              </ChromeAuthContext.Provider>
+            </JotaiTestProvider>
+          );
+        });
+      }
+    );
+
+    const chrome = mockScalprumProviderProps?.api?.chrome;
+    expect(chrome).toHaveProperty('locale', 'fr');
+    expect(chrome).not.toHaveProperty('language');
+  });
 
   describe('responsive sidebar toggle', () => {
     let bodyWidth: jest.SpiedGetter<number>;

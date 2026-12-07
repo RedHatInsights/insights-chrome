@@ -138,11 +138,11 @@ Can be used for changing app title in different app pages with a ` | console.red
 chrome.updateDocumentTitle('New title without suffix', true);
 ```
 
-## Console language
+## Console locale
 
-### `chrome.locale` — resolved console language
+### `chrome.locale` — resolved console locale
 
-A string with the console's resolved language: one of the supported locale ids — `en`, `fr`, `ko`, `ja`, or `zh-CN`. The value drives the console's own `IntlProvider` and is exposed for applications to consume in theirs:
+A string with the resolved console locale: one of the supported locale ids — `en`, `fr`, `ko`, `ja`, or `zh-CN`. The value drives the console's own `IntlProvider` and is exposed for applications to consume in theirs:
 
 ```js
 const locale = chrome.locale; // e.g. 'fr'
