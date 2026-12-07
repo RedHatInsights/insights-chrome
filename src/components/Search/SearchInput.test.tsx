@@ -1,0 +1,108 @@
+import React from 'react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import SearchInput from './SearchInput';
+import { localQuery } from '../../utils/localSearch';
+import { useSegment } from '../../analytics/useSegment';
+import { SEARCH_TOGGLE_ARIA_LABEL } from './searchAnalytics';
+
+jest.mock('../../analytics/useSegment');
+
+jest.mock('../../state/atoms/localSearchAtom', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { atom } = require('jotai');
+  return { asyncLocalOrama: atom({}) };
+});
+
+jest.mock('../../utils/localSearch', () => ({
+  localQuery: jest.fn(),
+}));
+
+const mockLocalQuery = localQuery as jest.MockedFunction<typeof localQuery>;
+
+const renderSearchInput = () =>
+  render(
+    <MemoryRouter>
+      <SearchInput onStateChange={jest.fn()} />
+    </MemoryRouter>
+  );
+
+describe('SearchInput analytics data attributes', () => {
+  beforeEach(() => {
+    (useSegment as jest.Mock).mockReturnValue({ ready: false, analytics: undefined });
+    mockLocalQuery.mockResolvedValue([
+      {
+        id: 'patch-packages',
+        title: '<mark>Pack</mark>ages',
+        bundleTitle: '[RHEL]',
+        description: 'Packages description',
+        pathname: '/insights/patch/packages',
+      },
+      {
+        id: 'external-docs',
+        title: 'Package docs',
+        bundleTitle: '',
+        description: 'Docs description',
+        pathname: 'https://docs.redhat.com/packages',
+        isExternal: true,
+      },
+    ]);
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('should tag the collapsed search icon', async () => {
+    renderSearchInput();
+    const toggle = await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL });
+    await waitFor(() => expect(toggle).toHaveAttribute('data-analytics-linktype', 'uiElement'));
+    expect(toggle).toHaveAttribute('data-analytics-category', 'search');
+    expect(toggle).toHaveAttribute('data-analytics-text', 'search icon');
+  });
+
+  it('should not tag the toggle while it acts as a close button', async () => {
+    renderSearchInput();
+    fireEvent.click(await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    await waitFor(() => expect(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL })).toHaveAttribute('aria-expanded', 'true'));
+    const closeToggle = screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL });
+    expect(closeToggle).not.toHaveAttribute('data-analytics-linktype');
+    expect(closeToggle).not.toHaveAttribute('data-analytics-category');
+    expect(closeToggle).not.toHaveAttribute('data-analytics-text');
+  });
+
+  it('should re-tag the search icon after collapsing again', async () => {
+    renderSearchInput();
+    fireEvent.click(await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    await waitFor(() => expect(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL })).toHaveAttribute('aria-expanded', 'true'));
+    fireEvent.click(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    await waitFor(() => expect(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL })).toHaveAttribute('data-analytics-text', 'search icon'));
+  });
+
+  it('should tag internal and external search result links with the search term', async () => {
+    renderSearchInput();
+    fireEvent.click(await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    const input = await screen.findByPlaceholderText('Search for services');
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'pack' } });
+    });
+    expect(mockLocalQuery).toHaveBeenCalled();
+    // open the results menu
+    await act(async () => {
+      fireEvent.keyDown(input, { key: 'ArrowDown' });
+    });
+
+    const internalLink = await screen.findByRole('menuitem', { name: /Packages/ });
+    expect(internalLink.tagName).toBe('A');
+    expect(internalLink).toHaveAttribute('href', '/insights/patch/packages');
+    expect(internalLink).toHaveAttribute('data-analytics-linktype', 'uiElement');
+    expect(internalLink).toHaveAttribute('data-analytics-category', 'search result: pack');
+    expect(internalLink).toHaveAttribute('data-analytics-text', 'Packages | RHEL');
+
+    const externalLink = screen.getByRole('menuitem', { name: /Package docs/ });
+    expect(externalLink.tagName).toBe('A');
+    expect(externalLink).toHaveAttribute('data-analytics-linktype', 'uiElement');
+    expect(externalLink).toHaveAttribute('data-analytics-category', 'search result: pack');
+    expect(externalLink).toHaveAttribute('data-analytics-text', 'Package docs');
+  });
+});

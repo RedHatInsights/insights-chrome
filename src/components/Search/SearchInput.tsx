@@ -22,6 +22,7 @@ import { isPreviewAtom } from '../../state/atoms/releaseAtom';
 import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
 import type { SearchItem } from './SearchTypes';
 import SearchFeedback, { SearchFeedbackType } from './SearchFeedback';
+import { SEARCH_TOGGLE_ARIA_LABEL, applySearchIconAnalytics, getSearchResultAnalyticsAttributes } from './searchAnalytics';
 
 export type SearchInputprops = {
   isExpanded?: boolean;
@@ -206,6 +207,14 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
     return expanded;
   };
 
+  const isInputExpanded = isExpanded || searchValue !== '';
+
+  // Tag the search icon for the Red Hat-wide Site Search dashboard (RHCLOUD-52405).
+  // PF re-mounts the toggle when switching between collapsed and expanded layouts.
+  useEffect(() => {
+    applySearchIconAnalytics(containerRef.current, isInputExpanded);
+  }, [isInputExpanded]);
+
   const toggle = (
     <PFSearchInput
       placeholder="Search for services"
@@ -222,7 +231,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
         expandableInput: {
           isExpanded: willExpand(),
           onToggleExpand,
-          toggleAriaLabel: 'Expandable search input toggle',
+          toggleAriaLabel: SEARCH_TOGGLE_ARIA_LABEL,
         },
       }}
       onClick={onInputClick}
@@ -261,7 +270,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                       onKeyDown={onResultKeyDown}
                       key={item.id}
                       className="pf-v6-u-mb-xs"
-                      component={(props) => <ChromeLink {...props} href={item.pathname} />}
+                      component={(props) => <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchValue, item)} href={item.pathname} />}
                     >
                       <SearchTitle title={item.title} bundleTitle={item.bundleTitle.replace(/(\[|\])/gm, '')} className="pf-v6-u-mb-xs" />
                       <SearchDescription description={item.description} />
@@ -276,7 +285,9 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                       onKeyDown={onResultKeyDown}
                       key={item.id}
                       className="pf-v6-u-mb-xs"
-                      component={(props) => <ChromeLink {...props} href={item.pathname} isExternal />}
+                      component={(props) => (
+                        <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchValue, item)} href={item.pathname} isExternal />
+                      )}
                     >
                       <SearchTitle title={item.title} bundleTitle={item.bundleTitle.replace(/(\[|\])/gm, '')} className="pf-v6-u-mb-xs" isExternal />
                       <SearchDescription description={item.description} />
