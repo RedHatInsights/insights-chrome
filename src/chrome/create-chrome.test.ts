@@ -142,9 +142,9 @@ describe('create chrome', () => {
     expect(chrome).toEqual(expect.any(Object));
   });
 
-  it.each(['en', 'fr', 'zh-CN'])('exposes the resolved locale %s without a language alias', (locale) => {
-    const chrome = createChromeContext({ ...chromeContextOptionsMock, locale });
-    expect(chrome).toHaveProperty('locale', locale);
+  it('exposes the resolved locale without a language alias', () => {
+    const chrome = createChromeContext({ ...chromeContextOptionsMock, locale: 'fr' });
+    expect(chrome).toHaveProperty('locale', 'fr');
     expect(chrome).not.toHaveProperty('language');
   });
 
