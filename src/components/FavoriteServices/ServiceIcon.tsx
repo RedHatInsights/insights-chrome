@@ -32,6 +32,7 @@ import MonitoringIcon from '@patternfly/react-icons/dist/dynamic/icons/monitorin
 import AutomationIcon from '@patternfly/react-icons/dist/dynamic/icons/automation-icon';
 import BellIcon from '@patternfly/react-icons/dist/dynamic/icons/bell-icon';
 import BrainIcon from '@patternfly/react-icons/dist/dynamic/icons/brain-icon';
+import DownloadIcon from '@patternfly/react-icons/dist/dynamic/icons/download-icon';
 
 export enum FavorableIcons {
   AITechnologyIcon = 'AITechnologyIcon',
@@ -67,6 +68,7 @@ export enum FavorableIcons {
   CubeIcon = 'CubeIcon',
   BoxesIcon = 'BoxesIcon',
   MonitoringIcon = 'MonitoringIcon',
+  DownloadIcon = 'DownloadIcon',
 }
 
 const iconEnum: { [key in FavorableIcons]: React.ComponentType } = {
@@ -103,6 +105,7 @@ const iconEnum: { [key in FavorableIcons]: React.ComponentType } = {
   BoxesIcon,
   BrainIcon,
   MonitoringIcon,
+  DownloadIcon,
 };
 
 const ServiceIcon = ({ icon }: { icon?: FavorableIcons }) => {
