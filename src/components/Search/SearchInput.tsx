@@ -202,15 +202,18 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
 
   const [isExpanded, setIsExpanded] = React.useState(false);
 
-  const cancelPendingQuery = () => {
+  // Drops any in-flight reply and clears both the term and its results together,
+  // so results are never rendered (or tagged for analytics) without the query that produced them.
+  const resetSearch = () => {
     requestId.current++;
     setIsFetching(false);
+    setSearchValue('');
+    setSearchItems([]);
   };
 
   const onToggleExpand = (_event: React.SyntheticEvent<HTMLButtonElement>, isExpanded: boolean) => {
-    cancelPendingQuery();
+    resetSearch();
     setIsExpanded(!isExpanded);
-    setSearchValue('');
   };
 
   // single source of truth for both the PF expanded state and the search icon analytics tags
@@ -235,9 +238,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
       value={searchValue}
       onChange={handleChange}
       onClear={(ev) => {
-        cancelPendingQuery();
-        setSearchValue('');
-        setSearchItems([]);
+        resetSearch();
         ev.stopPropagation();
         setIsOpen(false);
         onStateChange(false);

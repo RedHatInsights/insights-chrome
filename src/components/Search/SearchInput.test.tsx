@@ -106,6 +106,29 @@ describe('SearchInput analytics data attributes', () => {
     expect(externalLink).toHaveAttribute('data-analytics-text', 'Package docs');
   });
 
+  it('should not show results without their search term after collapsing and reopening', async () => {
+    renderSearchInput();
+    fireEvent.click(await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    const input = await screen.findByPlaceholderText('Search for services');
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'pack' } });
+    });
+
+    // collapse, then reopen
+    fireEvent.click(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    await waitFor(() => expect(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL })).toHaveAttribute('aria-expanded', 'false'));
+    fireEvent.click(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    const reopenedInput = await screen.findByPlaceholderText('Search for services');
+    expect(reopenedInput).toHaveValue('');
+    await act(async () => {
+      fireEvent.keyDown(reopenedInput, { key: 'ArrowDown' });
+    });
+
+    // results produced by "pack" must not be rendered under an empty term
+    expect(screen.queryByRole('menuitem', { name: /Packages/ })).not.toBeInTheDocument();
+    expect(document.querySelector('[data-analytics-category="search result: "]')).toBeNull();
+  });
+
   it('should ignore stale replies when requests resolve out of order', async () => {
     type QueryResult = Awaited<ReturnType<typeof localQuery>>;
     const resolvers: Record<string, (value: QueryResult) => void> = {};
