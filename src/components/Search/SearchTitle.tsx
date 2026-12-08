@@ -1,6 +1,7 @@
 import React from 'react';
 import { Icon } from '@patternfly/react-core/dist/dynamic/components/Icon';
 import ExternalLinkAltIcon from '@patternfly/react-icons/dist/dynamic/icons/external-link-alt-icon';
+import { hasBundleTitle } from './bundleTitle';
 import './SearchTitle.scss';
 
 const SearchTitle = ({
@@ -14,7 +15,7 @@ const SearchTitle = ({
   className?: string;
   isExternal?: boolean;
 }) => {
-  const showBundleTitle = bundleTitle.replace(/\s/g, '').length > 0;
+  const showBundleTitle = hasBundleTitle(bundleTitle);
   return (
     <div className={`chr-search-title-content ${className}`}>
       <small className="chr-c-search-title pf-v6-u-display-inline-block">

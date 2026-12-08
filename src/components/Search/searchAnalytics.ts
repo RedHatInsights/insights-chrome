@@ -1,4 +1,5 @@
 import type { SearchItem } from './SearchTypes';
+import { formatBundleTitle, hasBundleTitle } from './bundleTitle';
 
 /**
  * Data attributes consumed by the Red Hat-wide Adobe tag manager (Site Search dashboard).
@@ -10,6 +11,12 @@ export const SEARCH_ANALYTICS_CATEGORY = 'search';
 export const SEARCH_ANALYTICS_ICON_TEXT = 'search icon';
 export const SEARCH_RESULT_CATEGORY_PREFIX = 'search result:';
 
+/**
+ * Used both as the toggle's accessibility label AND as the selector in `applySearchIconAnalytics`
+ * (PF does not forward props to the toggle, so it is located by aria-label).
+ * When translating this label (i18n), keep the toggle and the selector on the same value,
+ * otherwise search icon tagging stops silently with no error.
+ */
 export const SEARCH_TOGGLE_ARIA_LABEL = 'Expandable search input toggle';
 
 // HTML attribute names are case-insensitive; use lowercase so React passes it through without warnings.
@@ -44,8 +51,8 @@ export const toPlainText = (html: string): string => {
 
 export const getSearchResultLinkText = (item: Pick<SearchItem, 'title' | 'bundleTitle'>): string => {
   const title = toPlainText(item.title);
-  const bundleTitle = toPlainText(item.bundleTitle.replace(/(\[|\])/gm, ''));
-  return bundleTitle.length > 0 ? `${title} | ${bundleTitle}` : title;
+  const bundleTitle = formatBundleTitle(item.bundleTitle);
+  return hasBundleTitle(bundleTitle) ? `${title} | ${toPlainText(bundleTitle)}` : title;
 };
 
 export const getSearchResultAnalyticsAttributes = (term: string, item: Pick<SearchItem, 'title' | 'bundleTitle'>): SearchAnalyticsAttributes => ({

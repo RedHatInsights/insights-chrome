@@ -22,10 +22,15 @@ describe('searchAnalytics', () => {
     });
 
     it('should not execute embedded scripts or handlers', () => {
+      const xssWindow = window as unknown as { __searchAnalyticsXss?: jest.Mock };
       const handler = jest.fn();
-      (window as unknown as { __searchAnalyticsXss: jest.Mock }).__searchAnalyticsXss = handler;
-      expect(toPlainText('<img src=x onerror="window.__searchAnalyticsXss()">Safe')).toBe('Safe');
-      expect(handler).not.toHaveBeenCalled();
+      xssWindow.__searchAnalyticsXss = handler;
+      try {
+        expect(toPlainText('<img src=x onerror="window.__searchAnalyticsXss()">Safe')).toBe('Safe');
+        expect(handler).not.toHaveBeenCalled();
+      } finally {
+        delete xssWindow.__searchAnalyticsXss;
+      }
     });
   });
 

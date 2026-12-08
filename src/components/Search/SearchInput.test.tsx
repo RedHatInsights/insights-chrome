@@ -106,7 +106,7 @@ describe('SearchInput analytics data attributes', () => {
     expect(externalLink).toHaveAttribute('data-analytics-text', 'Package docs');
   });
 
-  it('should tag results with the query that produced them when requests resolve out of order', async () => {
+  it('should ignore stale replies when requests resolve out of order', async () => {
     type QueryResult = Awaited<ReturnType<typeof localQuery>>;
     const resolvers: Record<string, (value: QueryResult) => void> = {};
     mockLocalQuery.mockImplementation(
@@ -137,8 +137,47 @@ describe('SearchInput analytics data attributes', () => {
       fireEvent.keyDown(input, { key: 'ArrowDown' });
     });
 
-    const link = await screen.findByRole('menuitem', { name: /Pa item/ });
+    const link = await screen.findByRole('menuitem', { name: /Pac item/ });
     expect(input).toHaveValue('pac');
-    expect(link).toHaveAttribute('data-analytics-category', 'search result: pa');
+    expect(link).toHaveAttribute('data-analytics-category', 'search result: pac');
+    expect(screen.queryByRole('menuitem', { name: /^Pa item/ })).not.toBeInTheDocument();
+  });
+
+  it('should not repopulate results when a request resolves after the input is collapsed', async () => {
+    type QueryResult = Awaited<ReturnType<typeof localQuery>>;
+    let resolveQuery: (value: QueryResult) => void = () => undefined;
+    mockLocalQuery.mockImplementation(
+      () =>
+        new Promise<QueryResult>((resolve) => {
+          resolveQuery = resolve;
+        })
+    );
+
+    renderSearchInput();
+    fireEvent.click(await screen.findByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    const input = await screen.findByPlaceholderText('Search for services');
+    await act(async () => {
+      fireEvent.change(input, { target: { value: 'pack' } });
+    });
+
+    // collapsing the expandable input clears the search value while the request is still in flight
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    });
+    await waitFor(() => expect(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL })).toHaveAttribute('aria-expanded', 'false'));
+
+    await act(async () => {
+      resolveQuery([{ id: 'late-item', title: 'Late item', bundleTitle: '', description: '', pathname: '/late' }]);
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: SEARCH_TOGGLE_ARIA_LABEL }));
+    const reopenedInput = await screen.findByPlaceholderText('Search for services');
+    expect(reopenedInput).toHaveValue('');
+    await act(async () => {
+      fireEvent.keyDown(reopenedInput, { key: 'ArrowDown' });
+    });
+
+    expect(screen.queryByRole('menuitem', { name: /Late item/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 });
