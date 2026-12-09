@@ -1,5 +1,7 @@
 import React, { Dispatch, SetStateAction, useEffect } from 'react';
 import { useSetAtom } from 'jotai';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 import { Button } from '@patternfly/react-core/dist/dynamic/components/Button';
 import { EmptyState, EmptyStateBody } from '@patternfly/react-core/dist/dynamic/components/EmptyState';
@@ -20,6 +22,7 @@ type VirtualAssistantState = {
 };
 
 const NotFoundVAButton = () => {
+  const intl = useIntl();
   const setShowAssistant = useSetAtom(virtualAssistantShowAssistantAtom);
   const { hookResult: useVirtualAssistant, loading } = useRemoteHook<[VirtualAssistantState, Dispatch<SetStateAction<VirtualAssistantState>>]>({
     scope: 'virtualAssistant',
@@ -56,7 +59,7 @@ const NotFoundVAButton = () => {
       className="pf-v6-c-button pf-m-link"
       isDisabled={loading || !setState || !Models}
     >
-      Contact your org admin with the Virtual Assistant.
+      {intl.formatMessage(messages.contactOrgAdminWithAssistant)}
     </Button>
   );
 };

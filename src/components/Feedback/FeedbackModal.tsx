@@ -184,13 +184,19 @@ const FeedbackModal = memo(() => {
   };
 
   return (
-    <Modal aria-label="Feedback modal" isOpen={isModalOpen} className="chr-c-feedback-modal" variant={ModalVariant.large} onClose={handleCloseModal}>
+    <Modal
+      aria-label={intl.formatMessage(messages.feedbackModalLabel)}
+      isOpen={isModalOpen}
+      className="chr-c-feedback-modal"
+      variant={ModalVariant.large}
+      onClose={handleCloseModal}
+    >
       <Grid>
         <GridItem span={8} rowSpan={12}>
           <ModalDescription modalPage={modalPage} />
         </GridItem>
         <GridItem span={4} className="chr-c-feedback-image">
-          <img alt="feedback illustration" src={feedbackIllo} />
+          <img alt={intl.formatMessage(messages.feedbackIllustrationAlt)} src={feedbackIllo} />
         </GridItem>
       </Grid>
       {!isAvailable && <Label color="red"> {intl.formatMessage(messages.submitOnlyInStageProd)} </Label>}

@@ -1,32 +1,25 @@
-import { useAtomValue } from 'jotai';
-import { useLocation } from 'react-router-dom';
-
-import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
+import { useEffect } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../locales/Messages';
 import useBreadcrumbsLinks from './useBreadcrumbsLinks';
-import useBundle from './useBundle';
-import { useEffect, useMemo } from 'react';
 
 const useTabName = () => {
-  const { bundleTitle } = useBundle();
-  const activeModule = useAtomValue(activeModuleAtom);
-  const { pathname } = useLocation();
-  const fragments = useBreadcrumbsLinks();
+  const intl = useIntl();
+  const [, bundle, ...pages] = useBreadcrumbsLinks();
+  const bundleTitle = bundle?.title;
+  const page = pages[pages.length - 1]?.title ?? '';
+  const parent = pages[pages.length - 2]?.title;
 
-  const title = useMemo(() => {
-    const fragmentsWithoutBundle = fragments
-      .slice(2) // remove the root and bundle breadcrumbs
-      .slice(-2) // limit to closest link parent
-      .map(({ title }) => title);
-    // toReversed is not properly supported in all envs we run this code
-    fragmentsWithoutBundle.reverse();
-    return `${fragmentsWithoutBundle.join(' - ')} | ${bundleTitle}`;
-  }, [activeModule, pathname, fragments]);
   useEffect(() => {
-    // sometimes the nav files are not loaded yet and the first section is empty
-    if (title.split(' | ')?.[0].length > 1) {
-      document.title = title;
+    // The breadcrumbs can be empty while navigation files load.
+    if (bundleTitle === undefined || (parent === undefined && page.length <= 1)) {
+      return;
     }
-  }, [title]);
+    document.title =
+      parent !== undefined
+        ? intl.formatMessage(messages.tabTitleWithParent, { page, parent, bundle: bundleTitle })
+        : intl.formatMessage(messages.tabTitle, { page, bundle: bundleTitle });
+  }, [bundleTitle, page, parent, intl]);
 };
 
 export default useTabName;
