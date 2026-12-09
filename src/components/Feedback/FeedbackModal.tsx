@@ -113,9 +113,9 @@ const FeedbackModal = memo(() => {
             modalDescription={
               <Content component="p">
                 {intl.formatMessage(messages.describeReportBugWithSupportCaseLink, {
-                  SupportCaseLink: (chunks) => (
+                  supportCaseLink: (
                     <Content component="a" href="https://access.redhat.com/support/cases/#/case/new/get-support?caseCreate=true&source=console" target="_blank">
-                      {chunks} <ExternalLinkAltIcon />
+                      {intl.formatMessage(messages.openSupportCase).trimEnd()} <ExternalLinkAltIcon />
                     </Content>
                   ),
                 })}
@@ -140,9 +140,9 @@ const FeedbackModal = memo(() => {
             modalDescription={
               <Content component="p">
                 {intl.formatMessage(messages.informDirectionDescriptionWithResearchTeamLink, {
-                  ResearchTeamLink: (chunks) => (
+                  researchTeamLink: (
                     <Content component="a" href="https://www.redhat.com/en/about/user-research" target="_blank">
-                      {chunks}
+                      {intl.formatMessage(messages.researchTeamLinkText)}
                     </Content>
                   ),
                 })}

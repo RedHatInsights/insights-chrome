@@ -11,7 +11,7 @@ const BugDescriptionMessage = () => {
   return (
     <p>
       {intl.formatMessage(messages.describeReportBugWithSupportCaseLink, {
-        SupportCaseLink: (chunks) => <a href="/support">{chunks}</a>,
+        supportCaseLink: <a href="/support">{intl.formatMessage(messages.openSupportCase).trimEnd()}</a>,
       })}
     </p>
   );

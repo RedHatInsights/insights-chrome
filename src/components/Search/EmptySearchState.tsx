@@ -44,7 +44,7 @@ const EmptySearchVALink = () => {
   return (
     <Content component="p" className="pf-v6-u-text-color-subtle">
       {intl.formatMessage(messages.emptySearchHelpWithAssistant, {
-        AssistantButton: (chunks) => (
+        assistantButton: (
           <button
             type="button"
             onClick={() => {
@@ -59,7 +59,7 @@ const EmptySearchVALink = () => {
             disabled={loading || !setState}
             className="pf-v6-c-button pf-m-link pf-m-inline"
           >
-            {chunks}
+            {intl.formatMessage(messages.virtualAssistantLinkText)}
           </button>
         ),
       })}

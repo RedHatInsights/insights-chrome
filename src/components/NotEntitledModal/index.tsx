@@ -66,7 +66,7 @@ const NotEntitledModal = () => {
         </StackItem>
         <StackItem className="chr-c-error-modal__content--body">
           {intl.formatMessage(entitlementData.emptyText, {
-            paragraphBreak: () => (
+            paragraphBreak: (
               <>
                 <br />
                 <br />

@@ -205,8 +205,8 @@ describe('DefaultErrorComponent', () => {
       expect(screen.getByRole('link', { name: 'Status page' })).toHaveAttribute('href', 'https://status.redhat.com/');
     });
 
-    it('renders translated link tags in the order specified by the message', () => {
-      const translatedMessage = '<StatusLink>Check service status</StatusLink> first; then contact <SupportLink>Red Hat support</SupportLink> if needed.';
+    it('keeps links in the order specified by the translated message', () => {
+      const translatedMessage = 'Check {statusLink} first; then contact {supportLink} if needed.';
       render(
         <IntlProvider locale="fr" messages={{ problemProcessingRequestWithSupportAndStatusLinks: translatedMessage }}>
           <Provider>
@@ -216,7 +216,7 @@ describe('DefaultErrorComponent', () => {
       );
 
       const links = screen.getAllByRole('link').filter((link) => link.getAttribute('href') !== '/');
-      expect(links.map((link) => link.textContent)).toEqual(['Check service status', 'Red Hat support']);
+      expect(links.map((link) => link.textContent)).toEqual(['Status page', 'Red Hat support']);
       expect(links[0]).toHaveAttribute('href', 'https://status.redhat.com/');
       expect(links[1]).toHaveAttribute('href', 'https://access.redhat.com/support');
     });

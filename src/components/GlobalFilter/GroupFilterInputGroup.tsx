@@ -79,22 +79,22 @@ const GroupFilterInputGroup: React.FunctionComponent<GroupFilterInputGroupProps>
           bodyContent={
             <div>
               {intl.formatMessage(messages.filterByTagsPopoverContent, {
-                SatelliteLink: (chunks) => (
+                satelliteLink: (
                   <a
                     href="https://docs.redhat.com/en/documentation/subscription_central/1-latest/html-single/getting_started_with_the_subscriptions_service/index#proc-installing-satellite-inventory-upload-plugin_assembly-about-subscriptionwatch"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {chunks}
+                    {intl.formatMessage(messages.importedTagsLinkText)}
                   </a>
                 ),
-                ClientConfigurationGuideLink: (chunks) => (
+                clientConfigurationGuideLink: (
                   <a
                     href="https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html-single/client_configuration_guide_for_red_hat_lightspeed/index#proc-lightspeed-creating-custom-group-tags-yaml-file_lightspeed-cg-adding-tags"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {chunks}
+                    {intl.formatMessage(messages.clientConfigurationGuideLinkText)}
                   </a>
                 ),
               })}

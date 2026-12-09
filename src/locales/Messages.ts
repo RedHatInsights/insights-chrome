@@ -102,15 +102,25 @@ export default defineMessages({
     description: 'Link text to the console lifecycle policy in the Preview info modal.',
     defaultMessage: 'Learn more',
   },
+  returnToProductionInstruction: {
+    id: 'returnToProductionInstruction',
+    description: 'Instruction in the Preview mode banner for returning to production. Shown on wider screens.',
+    defaultMessage: 'To return to production, turn off Preview mode',
+  },
+  turnOnPreviewInstruction: {
+    id: 'turnOnPreviewInstruction',
+    description: 'Instruction in the production mode banner for enabling Preview mode. Shown on wider screens.',
+    defaultMessage: 'To see new pre-production features, turn on Preview mode',
+  },
   previewModeBanner: {
     id: 'previewModeBanner',
-    description: 'Switch label when Preview mode is on. Keep the WideScreen tag around the instruction shown only on wider screens.',
-    defaultMessage: "You're in Hybrid Cloud Console Preview mode. <WideScreen> To return to production, turn off Preview mode</WideScreen>",
+    description: 'Switch label when Preview mode is on. {wideScreenInstruction} is shown only on wider screens.',
+    defaultMessage: "You're in Hybrid Cloud Console Preview mode. {wideScreenInstruction}",
   },
   productionModeBanner: {
     id: 'productionModeBanner',
-    description: 'Switch label when production mode is on. Keep the WideScreen tag around the instruction shown only on wider screens.',
-    defaultMessage: "You're in Hybrid Cloud Console production mode. <WideScreen> To see new pre-production features, turn on Preview mode</WideScreen>",
+    description: 'Switch label when production mode is on. {wideScreenInstruction} is shown only on wider screens.',
+    defaultMessage: "You're in Hybrid Cloud Console production mode. {wideScreenInstruction}",
   },
   previewToggle: {
     id: 'previewToggle',
@@ -119,8 +129,8 @@ export default defineMessages({
   },
   previewSettingsHint: {
     id: 'previewSettingsHint',
-    description: 'Help text under the option to hide the Preview banner. CogIcon inserts the Settings gear icon.',
-    defaultMessage: 'You can enable "Preview" from the Settings menu <CogIcon></CogIcon> at any time.',
+    description: 'Help text under the option to hide the Preview banner. {cogIcon} inserts the Settings gear icon.',
+    defaultMessage: 'You can enable "Preview" from the Settings menu {cogIcon} at any time.',
   },
   hidePreviewBannerMenuLabel: {
     id: 'hidePreviewBannerMenuLabel',
@@ -204,8 +214,8 @@ export default defineMessages({
   },
   addMoreFavoriteServicesHint: {
     id: 'addMoreFavoriteServicesHint',
-    description: 'Alert explaining how to add more favorites. Keep the AllServicesLink tag around the link to the full services directory.',
-    defaultMessage: 'Get quick access to your favorite services. To add more services to your favorites, <AllServicesLink>View all services</AllServicesLink>',
+    description: 'Alert explaining how to add more favorites. {allServicesLink} links to the full services directory.',
+    defaultMessage: 'Get quick access to your favorite services. To add more services to your favorites, {allServicesLink}',
   },
   feedbackModalLabel: {
     id: 'feedbackModalLabel',
@@ -430,21 +440,24 @@ export default defineMessages({
   },
   problemProcessingRequestWithSupportLink: {
     id: 'problemProcessingRequestWithSupportLink',
-    description: 'Feedback submission error with an inline link to Red Hat support. Keep the SupportLink tag around the link.',
-    defaultMessage:
-      'There was a problem processing the request. Try reloading the page. If the problem persists, contact <SupportLink>Red Hat support</SupportLink>.',
+    description: 'Feedback submission error with an inline link to Red Hat support. {supportLink} is the link.',
+    defaultMessage: 'There was a problem processing the request. Try reloading the page. If the problem persists, contact {supportLink}.',
   },
   problemProcessingRequestWithSupportAndStatusLinks: {
     id: 'problemProcessingRequestWithSupportAndStatusLinks',
-    description:
-      'Error page instructions with inline links to support and service status. Keep SupportLink and StatusLink tags around their corresponding links.',
+    description: 'Error page instructions with inline links to support and service status. {supportLink} and {statusLink} are the corresponding links.',
     defaultMessage:
-      'There was a problem processing the request. Try reloading the page. If the problem persists, contact <SupportLink>Red Hat support</SupportLink> or check our <StatusLink>Status page</StatusLink> for known outages.',
+      'There was a problem processing the request. Try reloading the page. If the problem persists, contact {supportLink} or check our {statusLink} for known outages.',
   },
   statusPage: {
     id: 'statusPage',
     description: 'Status page',
     defaultMessage: 'Status page',
+  },
+  redHatSupportLinkText: {
+    id: 'redHatSupportLinkText',
+    description: 'Link text to Red Hat support in request error messages.',
+    defaultMessage: 'Red Hat support',
   },
   helpPanel: {
     id: 'helpPanel',
@@ -581,6 +594,11 @@ export default defineMessages({
     id: 'openSupportCase',
     description: 'Open a support case ',
     defaultMessage: 'Open a support case ',
+  },
+  researchTeamLinkText: {
+    id: 'researchTeamLinkText',
+    description: 'Link text to the User Research Team in feedback instructions.',
+    defaultMessage: 'User Research Team',
   },
   getSupport: {
     id: 'getSupport',
@@ -882,9 +900,8 @@ export default defineMessages({
   },
   permissionErrorDescription: {
     id: 'permissionErrorDescription',
-    description: 'Guidance on the permission-denied page. Keep the MuaLink rich-text tag around the link to the My Access page.',
-    defaultMessage:
-      'Contact your organization administrator(s) for more information or visit <MuaLink>My Access</MuaLink> to learn more about your permissions.',
+    description: 'Guidance on the permission-denied page. {muaLink} links to the My Access page.',
+    defaultMessage: 'Contact your organization administrator(s) for more information or visit {muaLink} to learn more about your permissions.',
   },
   permissionErrorDetail: {
     id: 'permissionErrorDetail',
@@ -903,9 +920,20 @@ export default defineMessages({
   },
   filterByTagsPopoverContent: {
     id: 'filterByTagsPopoverContent',
-    description: 'Complete help text in the tags popover. Keep SatelliteLink around the imported link and ClientConfigurationGuideLink around the guide link.',
+    description:
+      'Complete help text in the tags popover. {satelliteLink} links to imported tags and {clientConfigurationGuideLink} links to the configuration guide.',
     defaultMessage:
-      'Tagging can be used to classify further and organize your hosts shown within the Insights inventory. If connected to a Satellite, tags from that Satellite can be <SatelliteLink>imported</SatelliteLink>. Additionally, you can define your own tags via the Insights-Client configuration. Please see our <ClientConfigurationGuideLink>Client Configuration Guide</ClientConfigurationGuideLink> for more details. Please note that Workload tags are automatically added by the Insights service.',
+      'Tagging can be used to classify further and organize your hosts shown within the Insights inventory. If connected to a Satellite, tags from that Satellite can be {satelliteLink}. Additionally, you can define your own tags via the Insights-Client configuration. Please see our {clientConfigurationGuideLink} for more details. Please note that Workload tags are automatically added by the Insights service.',
+  },
+  importedTagsLinkText: {
+    id: 'importedTagsLinkText',
+    description: 'Link text for tags imported from Satellite in the global filter help.',
+    defaultMessage: 'imported',
+  },
+  clientConfigurationGuideLinkText: {
+    id: 'clientConfigurationGuideLinkText',
+    description: 'Link text to the Client Configuration Guide in the global filter help.',
+    defaultMessage: 'Client Configuration Guide',
   },
   reportABug: {
     id: 'reportABug',
@@ -914,9 +942,9 @@ export default defineMessages({
   },
   describeReportBugWithSupportCaseLink: {
     id: 'describeReportBugWithSupportCaseLink',
-    description: 'Bug report instructions with an inline link to open a support case. Keep SupportCaseLink around the link.',
+    description: 'Bug report instructions with an inline link to open a support case. {supportCaseLink} is the link.',
     defaultMessage:
-      'Describe the bug you encountered. Include where it is located and what action caused it. If this issue is urgent or blocking your workflow, <SupportCaseLink>Open a support case</SupportCaseLink>.',
+      'Describe the bug you encountered. Include where it is located and what action caused it. If this issue is urgent or blocking your workflow, {supportCaseLink}.',
   },
   describeBugUrgentCases: {
     id: 'describeBugUrgentCases',
@@ -940,9 +968,9 @@ export default defineMessages({
   },
   informDirectionDescriptionWithResearchTeamLink: {
     id: 'informDirectionDescriptionWithResearchTeamLink',
-    description: 'Research opportunity description with an inline link to the User Research Team. Keep ResearchTeamLink around the link.',
+    description: 'Research opportunity description with an inline link to the User Research Team. {researchTeamLink} is the link.',
     defaultMessage:
-      'By participating in feedback sessions, usability tests, and interviews with our <ResearchTeamLink>User Research Team</ResearchTeamLink>, your feedback will directly influence the future of Red Hat’s products. Opt in below to hear about future research opportunities via email.',
+      'By participating in feedback sessions, usability tests, and interviews with our {researchTeamLink}, your feedback will directly influence the future of Red Hat’s products. Opt in below to hear about future research opportunities via email.',
   },
   bugReported: {
     id: 'bugReported',
@@ -1261,8 +1289,13 @@ export default defineMessages({
   },
   emptySearchHelpWithAssistant: {
     id: 'emptySearchHelpWithAssistant',
-    description: 'Advice when console search has no results and Virtual Assistant is available. Keep AssistantButton around the text that opens the assistant.',
-    defaultMessage: 'Try searching Hybrid Cloud help or start a conversation with our <AssistantButton>Virtual Assistant.</AssistantButton>',
+    description: 'Advice when console search has no results and Virtual Assistant is available. {assistantButton} opens the assistant.',
+    defaultMessage: 'Try searching Hybrid Cloud help or start a conversation with our {assistantButton}',
+  },
+  virtualAssistantLinkText: {
+    id: 'virtualAssistantLinkText',
+    description: 'Link-style button text that opens the Virtual Assistant from the search empty state.',
+    defaultMessage: 'Virtual Assistant.',
   },
   noResultsFound: {
     id: 'noResultsFound',
@@ -1331,8 +1364,13 @@ export default defineMessages({
   },
   marketplaceManageSubscriptions: {
     id: 'marketplaceManageSubscriptions',
-    description: 'Help text below the marketplace product list. Keep SubscriptionsLink around the text that links to the subscriptions service.',
-    defaultMessage: 'To manage or learn more about your Red Hat subscriptions, visit <SubscriptionsLink>subscriptions.</SubscriptionsLink>',
+    description: 'Help text below the marketplace product list. {subscriptionsLink} links to the subscriptions service.',
+    defaultMessage: 'To manage or learn more about your Red Hat subscriptions, visit {subscriptionsLink}',
+  },
+  subscriptionsLinkText: {
+    id: 'subscriptionsLinkText',
+    description: 'Link text to the Red Hat subscriptions service in the marketplace product selection page.',
+    defaultMessage: 'subscriptions.',
   },
   marketplaceBannerAccountsLinked: {
     id: 'marketplaceBannerAccountsLinked',
@@ -1378,9 +1416,9 @@ export default defineMessages({
   },
   allServicesFavoriteInstructions: {
     id: 'allServicesFavoriteInstructions',
-    description: 'Introductory help on the All Services page. Keep the empty StarIcon tag where the icon should appear in the sentence.',
+    description: 'Introductory help on the All Services page. {starIcon} inserts the star icon.',
     defaultMessage:
-      'Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ( <StarIcon></StarIcon> ) to add it to your favorites.',
+      'Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ( {starIcon} ) to add it to your favorites.',
   },
   allServicesNoMatch: {
     id: 'allServicesNoMatch',
@@ -1647,17 +1685,15 @@ export default defineMessages({
   },
   entitlementInsightsBody: {
     id: 'entitlementInsightsBody',
-    description:
-      'Explanation and trial invitation in the Insights entitlement dialog. Each empty <paragraphBreak></paragraphBreak> tag separates two paragraphs.',
+    description: 'Explanation and trial invitation in the Insights entitlement dialog. Each {paragraphBreak} placeholder separates two paragraphs.',
     defaultMessage:
-      'Red Hat Insights for Red Hat Enterprise Linux simplifies how IT teams maintain and optimize a stable, secure, and performant operating environment.<paragraphBreak></paragraphBreak>This is done by visualizing subscription and resource utilization of RHEL, and using powerful rule-based analytical models to proactively identify and prioritize operational and security risks so teams can take action faster and easier.<paragraphBreak></paragraphBreak>Start your trial today.',
+      'Red Hat Insights for Red Hat Enterprise Linux simplifies how IT teams maintain and optimize a stable, secure, and performant operating environment.{paragraphBreak}This is done by visualizing subscription and resource utilization of RHEL, and using powerful rule-based analytical models to proactively identify and prioritize operational and security risks so teams can take action faster and easier.{paragraphBreak}Start your trial today.',
   },
   entitlementSubscriptionsBody: {
     id: 'entitlementSubscriptionsBody',
-    description:
-      'Explanation and contact instructions in the Subscriptions entitlement dialog. The empty <paragraphBreak></paragraphBreak> tag separates the paragraphs.',
+    description: 'Explanation and contact instructions in the Subscriptions entitlement dialog. The {paragraphBreak} placeholder separates the paragraphs.',
     defaultMessage:
-      'Subscriptions enables you to understand your total subscription usage and capacity across your hybrid infrastructure over time.<paragraphBreak></paragraphBreak>If you are interested in trying Subscriptions, your Red Hat account team can help.',
+      'Subscriptions enables you to understand your total subscription usage and capacity across your hybrid infrastructure over time.{paragraphBreak}If you are interested in trying Subscriptions, your Red Hat account team can help.',
   },
   entitlementCostManagementTitle: {
     id: 'entitlementCostManagementTitle',

@@ -106,14 +106,14 @@ const DefaultErrorComponent = (props: DefaultErrorComponentProps) => {
         <EmptyStateBody>
           <p className="chr-c-error-component__text">
             {intl.formatMessage(messages.problemProcessingRequestWithSupportAndStatusLinks, {
-              SupportLink: (chunks) => (
+              supportLink: (
                 <a target="_blank" href="https://access.redhat.com/support" rel="noreferrer">
-                  {chunks}
+                  {intl.formatMessage(messages.redHatSupportLinkText)}
                 </a>
               ),
-              StatusLink: (chunks) => (
+              statusLink: (
                 <a href="https://status.redhat.com/" target="_blank" rel="noreferrer">
-                  {chunks}
+                  {intl.formatMessage(messages.statusPage)}
                 </a>
               ),
             })}

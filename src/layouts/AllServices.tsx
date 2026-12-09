@@ -151,7 +151,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
                 <Content>
                   <Content component="p">
                     {intl.formatMessage(Messages.allServicesFavoriteInstructions, {
-                      StarIcon: () => (
+                      starIcon: (
                         <Icon status="warning" size="md" isInline>
                           <StarIcon />
                         </Icon>
