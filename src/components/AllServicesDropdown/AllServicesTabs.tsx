@@ -107,7 +107,7 @@ const AllServicesTabs = ({
         <Divider className="pf-v6-u-mt-md" />
         <Content className="pf-v6-u-pl-lg pf-v6-u-pr-0 pf-v6-u-pt-lg pf-v6-u-mb-sm pf-v6-u-pb-xs" component={ContentVariants.small}>
           {intl.formatMessage(messages.servicesCategoryWithLink, {
-            AllServicesLink: (chunks) => (
+            allServicesLink: (
               <Link
                 to="/allservices"
                 className="pf-v6-u-font-size-xs pf-v6-u-p-md pf-v5-u-pl-sm chr-m-plain"
@@ -116,7 +116,7 @@ const AllServicesTabs = ({
                   setIsExpanded(false);
                 }}
               >
-                {chunks}
+                {intl.formatMessage(messages.viewAllServices)}
               </Link>
             ),
           })}

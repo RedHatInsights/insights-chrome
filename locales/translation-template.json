@@ -948,8 +948,12 @@
     "description": "Accessible name for the dialog that explains Preview mode before turning it on."
   },
   "previewModalExplanation": {
-    "defaultMessage": "You can enable Preview mode to try out upcoming features that are in technology preview. <LifecycleLink>Learn more</LifecycleLink>.",
-    "description": "Body of the Preview info modal. Keep the LifecycleLink tag around the link to the console lifecycle policy."
+    "defaultMessage": "You can enable Preview mode to try out upcoming features that are in technology preview. {lifecycleLink}.",
+    "description": "Body of the Preview info modal. Keep the {lifecycleLink} placeholder where the link to the console lifecycle policy should appear."
+  },
+  "previewLifecycleLinkText": {
+    "defaultMessage": "Learn more",
+    "description": "Link text to the console lifecycle policy in the Preview info modal."
   },
   "previewModalTitle": {
     "defaultMessage": "Preview",
@@ -1220,8 +1224,8 @@
     "description": "Accessible name for the category sidebar in the All Services menu."
   },
   "servicesCategoryWithLink": {
-    "defaultMessage": "Services <AllServicesLink>View all services</AllServicesLink>",
-    "description": "Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the AllServicesLink tag around the link."
+    "defaultMessage": "Services {allServicesLink}",
+    "description": "Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the {allServicesLink} placeholder where the link should appear."
   },
   "settingsAccessManagement": {
     "defaultMessage": "Access management",

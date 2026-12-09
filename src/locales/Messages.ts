@@ -53,8 +53,9 @@ export default defineMessages({
   },
   servicesCategoryWithLink: {
     id: 'servicesCategoryWithLink',
-    description: 'Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the AllServicesLink tag around the link.',
-    defaultMessage: 'Services <AllServicesLink>View all services</AllServicesLink>',
+    description:
+      'Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the {allServicesLink} placeholder where the link should appear.',
+    defaultMessage: 'Services {allServicesLink}',
   },
   ansibleAutomationPlatformProductName: {
     id: 'ansibleAutomationPlatformProductName',
@@ -93,8 +94,13 @@ export default defineMessages({
   },
   previewModalExplanation: {
     id: 'previewModalExplanation',
-    description: 'Body of the Preview info modal. Keep the LifecycleLink tag around the link to the console lifecycle policy.',
-    defaultMessage: 'You can enable Preview mode to try out upcoming features that are in technology preview. <LifecycleLink>Learn more</LifecycleLink>.',
+    description: 'Body of the Preview info modal. Keep the {lifecycleLink} placeholder where the link to the console lifecycle policy should appear.',
+    defaultMessage: 'You can enable Preview mode to try out upcoming features that are in technology preview. {lifecycleLink}.',
+  },
+  previewLifecycleLinkText: {
+    id: 'previewLifecycleLinkText',
+    description: 'Link text to the console lifecycle policy in the Preview info modal.',
+    defaultMessage: 'Learn more',
   },
   previewModeBanner: {
     id: 'previewModeBanner',
