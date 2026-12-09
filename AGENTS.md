@@ -11,13 +11,14 @@ insights-chrome is the micro-frontend platform shell for the Hybrid Cloud Consol
 
 Detailed domain-specific guidelines for AI agents:
 
-| File                                                                   | Domain                                                             |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [docs/security-guidelines.md](docs/security-guidelines.md)             | Authentication, authorization, token handling, RBAC, feature flags |
-| [docs/testing-guidelines.md](docs/testing-guidelines.md)               | Jest, Cypress, Playwright, coverage requirements, mocking patterns |
-| [docs/error-handling-guidelines.md](docs/error-handling-guidelines.md) | Error boundaries, Sentry, chunk loading, graceful degradation      |
-| [docs/integration-guidelines.md](docs/integration-guidelines.md)       | Module Federation, Scalprum, Chrome API, WebSocket, analytics      |
-| [docs/performance-guidelines.md](docs/performance-guidelines.md)       | Code splitting, caching, bundle optimization, Jotai patterns       |
+| File                                                                               | Domain                                                             |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [docs/security-guidelines.md](docs/security-guidelines.md)                         | Authentication, authorization, token handling, RBAC, feature flags |
+| [docs/testing-guidelines.md](docs/testing-guidelines.md)                           | Jest, Cypress, Playwright, coverage requirements, mocking patterns |
+| [docs/error-handling-guidelines.md](docs/error-handling-guidelines.md)             | Error boundaries, Sentry, chunk loading, graceful degradation      |
+| [docs/integration-guidelines.md](docs/integration-guidelines.md)                   | Module Federation, Scalprum, Chrome API, WebSocket, analytics      |
+| [docs/performance-guidelines.md](docs/performance-guidelines.md)                   | Code splitting, caching, bundle optimization, Jotai patterns       |
+| [docs/internationalization-guidelines.md](docs/internationalization-guidelines.md) | Message authoring, FormatJS placeholders, and translation catalogs |
 
 Existing documentation for deeper reference:
 
@@ -123,6 +124,15 @@ docs/              # Documentation (you are here)
 - Use `ChromeLink` for internal navigation (not `<a>` or `<Link>`)
 - Avoid inline styles — use SCSS modules or PatternFly utility classes
 - Do not import PropTypes — use TypeScript types
+
+### Internationalization
+
+- Keep each complete user-facing sentence or paragraph in one message descriptor in `src/locales/Messages.ts`. Do not build sentences by concatenating translated fragments or composing adjacent `formatMessage` calls.
+- Never put rich-text tags or markup such as `<Link>`, `<b>`, or empty tags in `defaultMessage` or translation catalogs. Use named ICU placeholders like `{helpLink}` and pass React elements through `intl.formatMessage` values.
+- Keep inline link labels in their own complete, contextualized message descriptor, using an existing descriptor when it fits. Do not hardcode user-facing English inside JSX. Keep surrounding prose, punctuation, and word order in the containing message descriptor so translators can move the placeholder.
+- Use placeholders for icons, paragraph breaks, and responsive content too. Any separately localized text inserted through a placeholder must be a complete standalone label or instruction, not a sentence fragment.
+- When changing messages, regenerate catalogs with `npm run translations:extract` and `npm run translations:compile`, and test translated placeholder order, punctuation, and rendered links.
+- See [docs/internationalization-guidelines.md](docs/internationalization-guidelines.md) for examples.
 
 ## Common Pitfalls
 
