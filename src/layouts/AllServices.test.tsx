@@ -20,29 +20,7 @@ jest.mock('../components/AllServices/AllServicesSection', () => ({
   default: () => <div data-testid="mock-all-services-section">AllServicesSection</div>,
 }));
 
-jest.mock('../components/AllServices/AllServicesBundle', () => ({
-  __esModule: true,
-  default: () => <div data-testid="mock-all-services-bundle">AllServicesBundle</div>,
-}));
-
-jest.mock('../hooks/useAllServices', () => ({
-  __esModule: true,
-  default: () => ({
-    linkSections: [],
-    error: null,
-    ready: true,
-    filterValue: '',
-    setFilterValue: jest.fn(),
-  }),
-}));
-
-jest.mock('../state/atoms/visibleBundlesAtom', () => ({
-  useVisibleBundles: jest.fn().mockReturnValue([]),
-}));
-
-jest.mock('../utils/common', () => ({
-  updateDocumentTitle: jest.fn(),
-}));
+jest.unmock('react-intl');
 
 jest.unmock('../components/NotificationsDrawer/DrawerPanelContent');
 
@@ -55,20 +33,22 @@ jest.mock('@redhat-cloud-services/frontend-components/Spinner', () => ({
   default: () => <div data-testid="spinner" />,
 }));
 
-const mockUseFlag = jest.fn<(flagName: string) => boolean>();
+const mockUseFlag = jest.fn<boolean, [string]>();
 jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: (flagName: string) => mockUseFlag(flagName),
 }));
 
-import { render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider, createStore } from 'jotai';
 import AllServices from './AllServices';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { drawerPanelContentAtom } from '../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import InternalChromeContext from '../utils/internalChromeContext';
+import { visibleBundlesAtom, visibleServiceTilesErrorAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
+import englishMessages from '../locales/en.json';
 
 const mockUser = {
   identity: {
@@ -91,8 +71,8 @@ const mockAuthContextValue = {
   ready: true,
   login: jest.fn(),
   logout: jest.fn(),
-  getUser: jest.fn<() => Promise<typeof mockUser>>().mockResolvedValue(mockUser),
-  getToken: jest.fn<() => Promise<string>>().mockResolvedValue('test-token'),
+  getUser: jest.fn<Promise<typeof mockUser>, []>().mockResolvedValue(mockUser),
+  getToken: jest.fn<Promise<string>, []>().mockResolvedValue('test-token'),
 };
 
 const mockInternalChromeContextValue = {
@@ -101,7 +81,7 @@ const mockInternalChromeContextValue = {
   },
 };
 
-const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
+const renderAllServices = (flagOverrides: Record<string, boolean> = {}, store = createStore(), locale = 'en', messages = englishMessages) => {
   const defaultFlags: Record<string, boolean> = {
     'platform.chrome.notifications-drawer': false,
     'platform.chrome.help-panel': false,
@@ -112,7 +92,7 @@ const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
   const flags = { ...defaultFlags, ...flagOverrides };
   mockUseFlag.mockImplementation((name: string) => flags[name] ?? false);
 
-  const store = createStore();
+  store.set(visibleServiceTilesReadyAtom, true);
 
   return {
     store,
@@ -123,7 +103,9 @@ const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           <InternalChromeContext.Provider value={mockInternalChromeContextValue as any}>
             <Provider store={store}>
-              <AllServices />
+              <IntlProvider locale={locale} messages={messages}>
+                <AllServices />
+              </IntlProvider>
             </Provider>
           </InternalChromeContext.Provider>
         </ChromeAuthContext.Provider>
@@ -131,6 +113,37 @@ const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
     ),
   };
 };
+
+describe('AllServices - redesigned search', () => {
+  it('does not show an empty state when a translated link matches only in the redesign', () => {
+    const store = createStore();
+    store.set(visibleBundlesAtom, [{ id: 'insights', title: 'Insights', navItems: [] }]);
+    renderAllServices({ 'platform.chrome.allservices.redesign': true }, store, 'fr', {
+      ...englishMessages,
+      findAppOrService: 'Rechercher un service',
+      noResultsFound: 'Aucun résultat',
+      redHatAiCatalog: 'Catalogue IA de Red Hat',
+    });
+
+    const search = screen.getByPlaceholderText('Rechercher un service');
+    fireEvent.change(search, { target: { value: 'Catalogue IA' } });
+    expect(screen.getByRole('link', { name: 'Catalogue IA de Red Hat' })).toBeInTheDocument();
+    expect(screen.queryByText('Aucun résultat')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'zzzzxyz' } });
+    expect(screen.getByText('Aucun résultat')).toBeInTheDocument();
+  });
+});
+
+describe('AllServices error state', () => {
+  it('renders the translated error view when service tiles fail after mount', () => {
+    const { store } = renderAllServices();
+
+    act(() => store.set(visibleServiceTilesErrorAtom, true));
+
+    expect(screen.getByText(englishMessages.allServicesLoadError)).toBeInTheDocument();
+  });
+});
 
 describe('AllServices - Drawer Wiring', () => {
   beforeEach(() => {

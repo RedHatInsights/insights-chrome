@@ -1,4 +1,6 @@
 import React, { Fragment, useCallback } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { useFlag } from '@unleash/proxy-client-react';
 import { useSetAtom } from 'jotai';
 import { ScalprumComponent, ScalprumComponentProps } from '@scalprum/react-core';
@@ -7,6 +9,7 @@ import SilentErrorBoundary from '../Routes/SilentErrorBoundary';
 import { SelectedWorkspace, selectedWorkspaceAtom } from '../../state/atoms/workspaceSelectorAtom';
 
 const WorkspaceSelector = (): React.JSX.Element | null => {
+  const intl = useIntl();
   const isWorkspaceSelectorEnabled = useFlag('platform.chrome.workspace-global_selector');
   const setSelectedWorkspace = useSetAtom(selectedWorkspaceAtom);
 
@@ -27,7 +30,7 @@ const WorkspaceSelector = (): React.JSX.Element | null => {
   const workspaceSelectorProps: ScalprumComponentProps = {
     scope: 'rbac',
     module: './modules/WorkspaceSelector',
-    fallback: <Skeleton width="200px" screenreaderText="Loading workspace selector" />,
+    fallback: <Skeleton width="200px" screenreaderText={intl.formatMessage(messages.loadingWorkspaceSelector)} />,
     ErrorComponent: <Fragment />,
     onSelect,
     menuWidth: 'max-content',

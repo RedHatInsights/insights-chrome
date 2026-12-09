@@ -110,7 +110,7 @@ const isServiceTilesConfig = (data: unknown): data is AllServicesSection[] => {
 
       const value = link as Record<string, unknown>;
       if (value.isGroup === true) {
-        return typeof value.title === 'string' && Array.isArray(value.links) && value.links.every(isServiceLinkConfig);
+        return typeof value.title === 'string' && (value.links === null || (Array.isArray(value.links) && value.links.every(isServiceLinkConfig)));
       }
 
       return isServiceLinkConfig(link);

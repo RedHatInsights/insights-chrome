@@ -174,6 +174,18 @@ describe('loadServiceTiles', () => {
 
     expect(mockGetItem).toHaveBeenCalledWith(`v${CACHE_SCHEMA_VERSION}:${CONFIG_SOURCES.SERVICE_TILES}`);
   });
+
+  it('accepts generated service groups with null links', async () => {
+    const sections = [
+      {
+        title: 'Section',
+        links: [{ isGroup: true, title: 'Empty group', links: null }],
+      },
+    ] as unknown as AllServicesSection[];
+    jest.mocked(axios.get).mockResolvedValue({ data: sections });
+
+    await expect(loadServiceTiles(true, signal)).resolves.toEqual(sections);
+  });
 });
 
 describe('evaluateServiceTilesVisibility', () => {
