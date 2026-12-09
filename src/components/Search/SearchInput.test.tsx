@@ -4,7 +4,6 @@ import { MemoryRouter } from 'react-router-dom';
 import SearchInput from './SearchInput';
 import { localQuery } from '../../utils/localSearch';
 import { useSegment } from '../../analytics/useSegment';
-import { SEARCH_TOGGLE_ARIA_LABEL } from './searchAnalytics';
 
 jest.mock('../../analytics/useSegment');
 
@@ -17,6 +16,8 @@ jest.mock('../../state/atoms/localSearchAtom', () => {
 jest.mock('../../utils/localSearch', () => ({
   localQuery: jest.fn(),
 }));
+
+const SEARCH_TOGGLE_ARIA_LABEL = 'Expandable search input toggle';
 
 const mockLocalQuery = localQuery as jest.MockedFunction<typeof localQuery>;
 

@@ -12,12 +12,11 @@ export const SEARCH_ANALYTICS_ICON_TEXT = 'search icon';
 export const SEARCH_RESULT_CATEGORY_PREFIX = 'search result:';
 
 /**
- * Used both as the toggle's accessibility label AND as the selector in `applySearchIconAnalytics`
- * (PF does not forward props to the toggle, so it is located by aria-label).
- * When translating this label (i18n), keep the toggle and the selector on the same value,
- * otherwise search icon tagging stops silently with no error.
+ * PF does not forward props to the expandable toggle, so it is located structurally: it is the only
+ * button inside the SearchInput's input group that carries `aria-expanded`. The aria-label is
+ * translated, so it must not be used as a selector.
  */
-export const SEARCH_TOGGLE_ARIA_LABEL = 'Expandable search input toggle';
+const SEARCH_TOGGLE_SELECTOR = '.pf-v6-c-input-group button[aria-expanded]';
 
 // HTML attribute names are case-insensitive; use lowercase so React passes it through without warnings.
 export const ANALYTICS_LINK_TYPE_ATTR = 'data-analytics-linktype';
@@ -67,7 +66,7 @@ export const getSearchResultAnalyticsAttributes = (term: string, item: Pick<Sear
  * the input is collapsed (search icon); when expanded the same toggle acts as a close button.
  */
 export const applySearchIconAnalytics = (container: HTMLElement | null, isExpanded: boolean) => {
-  const toggle = container?.querySelector<HTMLButtonElement>(`button[aria-label="${SEARCH_TOGGLE_ARIA_LABEL}"]`);
+  const toggle = container?.querySelector<HTMLButtonElement>(SEARCH_TOGGLE_SELECTOR);
   if (!toggle) {
     return;
   }

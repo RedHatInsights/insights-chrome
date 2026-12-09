@@ -1,0 +1,9 @@
+// Drawer modules are wrapped in a div inside `.pf-v6-c-drawer__panel`, which is a column
+// flex container. Without sizing, the wrapper is content-height, so modules that should fill
+// the drawer (e.g. the Help panel) collapse and everything inside them is content-sized.
+.learningResources {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}

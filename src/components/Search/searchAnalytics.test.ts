@@ -1,6 +1,5 @@
 import {
   SEARCH_ICON_ANALYTICS_ATTRIBUTES,
-  SEARCH_TOGGLE_ARIA_LABEL,
   applySearchIconAnalytics,
   getSearchResultAnalyticsAttributes,
   getSearchResultLinkText,
@@ -61,9 +60,12 @@ describe('searchAnalytics', () => {
   describe('applySearchIconAnalytics', () => {
     const renderToggle = () => {
       const container = document.createElement('div');
+      const inputGroup = document.createElement('div');
+      inputGroup.className = 'pf-v6-c-input-group';
       const toggle = document.createElement('button');
-      toggle.setAttribute('aria-label', SEARCH_TOGGLE_ARIA_LABEL);
-      container.appendChild(toggle);
+      toggle.setAttribute('aria-expanded', 'false');
+      inputGroup.appendChild(toggle);
+      container.appendChild(inputGroup);
       return { container, toggle };
     };
 
@@ -85,6 +87,17 @@ describe('searchAnalytics', () => {
       Object.keys(SEARCH_ICON_ANALYTICS_ATTRIBUTES).forEach((name) => {
         expect(toggle.hasAttribute(name)).toBe(false);
       });
+    });
+
+    it('should locate the toggle regardless of its (translated) aria-label and ignore buttons outside the input group', () => {
+      const { container, toggle } = renderToggle();
+      toggle.setAttribute('aria-label', 'Umschalter für erweiterbare Sucheingabe');
+      const menuButton = document.createElement('button');
+      menuButton.setAttribute('aria-expanded', 'false');
+      container.insertBefore(menuButton, container.firstChild);
+      applySearchIconAnalytics(container, false);
+      expect(toggle.getAttribute('data-analytics-text')).toBe('search icon');
+      expect(menuButton.hasAttribute('data-analytics-text')).toBe(false);
     });
 
     it('should no-op without a container or toggle', () => {

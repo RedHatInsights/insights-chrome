@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
+import { useIntl } from 'react-intl';
+import messages from './locales/Messages';
 import { Provider as JotaiProvider } from 'jotai';
 // Side-effect only: webpack will not put a shared module in scope unless this
 // compilation imports it. RootApp no longer imports @patternfly/quickstarts, but
@@ -26,12 +28,17 @@ const useInitializeAnalytics = () => {
 };
 
 const App = () => {
+  const intl = useIntl();
   const { gatewayError, configLoaded } = useSessionConfig();
 
   useInitializeAnalytics();
 
   if (!configLoaded) {
-    return gatewayError ? <GatewayErrorComponent error={gatewayError} serviceName="Hybrid Cloud Console" /> : <AppPlaceholder />;
+    return gatewayError ? (
+      <GatewayErrorComponent error={gatewayError} serviceName={intl.formatMessage(messages.hybridCloudConsoleServiceName)} />
+    ) : (
+      <AppPlaceholder />
+    );
   }
 
   return <RootApp />;

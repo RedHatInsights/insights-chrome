@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import classNames from 'classnames';
 import debounce from 'lodash/debounce';
 import { Bullseye } from '@patternfly/react-core/dist/dynamic/layouts/Bullseye';
@@ -23,7 +25,7 @@ import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
 import type { SearchItem } from './SearchTypes';
 import SearchFeedback, { SearchFeedbackType } from './SearchFeedback';
 import { formatBundleTitle } from './bundleTitle';
-import { SEARCH_TOGGLE_ARIA_LABEL, applySearchIconAnalytics, getSearchResultAnalyticsAttributes } from './searchAnalytics';
+import { applySearchIconAnalytics, getSearchResultAnalyticsAttributes } from './searchAnalytics';
 
 export type SearchInputprops = {
   isExpanded?: boolean;
@@ -45,6 +47,7 @@ type SearchInputListener = {
 };
 
 const SearchInput = ({ onStateChange }: SearchInputListener) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [currentFeedbackType, setcurrentFeedbackType] = useState<SearchFeedbackType>();
@@ -234,7 +237,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
 
   const toggle = (
     <PFSearchInput
-      placeholder="Search for services"
+      placeholder={intl.formatMessage(messages.searchForServices)}
       value={searchValue}
       onChange={handleChange}
       onClear={(ev) => {
@@ -247,7 +250,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
         expandableInput: {
           isExpanded: willExpand(),
           onToggleExpand,
-          toggleAriaLabel: SEARCH_TOGGLE_ARIA_LABEL,
+          toggleAriaLabel: intl.formatMessage(messages.expandableServiceSearchToggle),
         },
       }}
       onClick={onInputClick}
@@ -280,7 +283,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
           ) : (
             <>
               {internalItems.length > 0 && (
-                <MenuGroup label={`Top ${internalItems.length} results`}>
+                <MenuGroup label={intl.formatMessage(messages.searchTopResults, { count: internalItems.length })}>
                   {internalItems.map((item) => (
                     <MenuItem
                       onKeyDown={onResultKeyDown}
@@ -295,7 +298,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                 </MenuGroup>
               )}
               {externalItems.length > 0 && (
-                <MenuGroup label="External resources">
+                <MenuGroup label={intl.formatMessage(messages.searchExternalResources)}>
                   {externalItems.map((item) => (
                     <MenuItem
                       onKeyDown={onResultKeyDown}
