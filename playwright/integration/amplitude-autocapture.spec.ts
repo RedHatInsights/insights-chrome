@@ -163,6 +163,8 @@ test.describe('Amplitude Autocapture - Enriched User Properties', () => {
 
   test('should not send Amplitude requests when feature flag is disabled', async ({ page }) => {
     await clearCachedFeatureFlags(page);
+    // Exercise the feature flag, not the local-dev hostname guard.
+    await page.addInitScript(() => localStorage.setItem('chrome:analytics:local-dev', 'true'));
 
     // Intercept Unleash feature flags and DISABLE Amplitude autocapture
     await page.route('**/api/featureflags/v0**', async (route) => {
