@@ -79,6 +79,16 @@ describe('<AllServices />', () => {
     cy.get('.pf-v6-c-card').should('have.length.greaterThan', 1); // Asserts that more than one item is found
   });
 
+  it('renders the star icon inside the instructions without changing the English copy', () => {
+    cy.contains('p', /^Every service available on Hybrid Cloud Console/)
+      .should(
+        'have.text',
+        'Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star (  ) to add it to your favorites.'
+      )
+      .find('svg')
+      .should('exist');
+  });
+
   it('shows empty state when no services match filter', () => {
     cy.get('.pf-v6-c-text-input-group__text-input').clear().type('zzzzxyz');
     cy.get('.pf-v6-c-text-input-group__text-input').should('have.value', 'zzzzxyz');

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { debounce } from 'lodash';
 import { ActionGroup } from '@patternfly/react-core/dist/dynamic/components/Form';
 import { Bullseye } from '@patternfly/react-core/dist/dynamic/layouts/Bullseye';
@@ -27,6 +29,7 @@ type IPBlock = {
 };
 
 const IPWhitelistTable: React.FC = () => {
+  const intl = useIntl();
   const [allAddresses, setAllAddresses] = useState<IPBlock[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [actionPending, setActionPending] = useState(false);
@@ -115,15 +118,13 @@ const IPWhitelistTable: React.FC = () => {
         setInputAddresses('');
         setIsIPModalOpen(false);
       }}
-      title={'Add IP addresses to allowlist'}
+      title={intl.formatMessage(messages.satelliteAllowlistAddTitle)}
       variant={ModalVariant.medium}
     >
       <Form onSubmit={(event: React.FormEvent<HTMLFormElement>) => event.preventDefault()}>
         <FormGroup>
           <Content>
-            <Content component="p">
-              Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allowlist.
-            </Content>
+            <Content component="p">{intl.formatMessage(messages.satelliteAllowlistAddInstructions)}</Content>
           </Content>
           <TextInput
             validated={validationError ? ValidatedOptions.error : ValidatedOptions.default}
@@ -134,7 +135,7 @@ const IPWhitelistTable: React.FC = () => {
             <FormHelperText>
               <HelperText>
                 <HelperTextItem icon={<ExclamationCircleIcon />} variant={ValidatedOptions.error}>
-                  Enter a valid IP address or CIDR notation IP range
+                  {intl.formatMessage(messages.satelliteAllowlistInvalidIp)}
                 </HelperTextItem>
               </HelperText>
             </FormHelperText>
@@ -142,7 +143,7 @@ const IPWhitelistTable: React.FC = () => {
         </FormGroup>
         <ActionGroup>
           <Button isDisabled={inputAddresses.length <= 0 || validationError || actionPending} onClick={onSubmitAddresses}>
-            Submit
+            {intl.formatMessage(messages.satelliteAllowlistSubmit)}
           </Button>
         </ActionGroup>
       </Form>
@@ -156,19 +157,19 @@ const IPWhitelistTable: React.FC = () => {
         setRemoveAddresses('');
         setIsIPRemoveModalOpen(false);
       }}
-      title={'Remove IP addresses from allowlist'}
+      title={intl.formatMessage(messages.satelliteAllowlistRemoveTitle)}
       variant={ModalVariant.medium}
     >
       <Form onSubmit={(event: React.FormEvent<HTMLFormElement>) => event.preventDefault()}>
         <FormGroup>
           <Content>
-            <Content component="p">The following IP addresses will be removed from the allowlist</Content>
+            <Content component="p">{intl.formatMessage(messages.satelliteAllowlistRemoveInstructions)}</Content>
           </Content>
           <TextInput isDisabled value={removeAddresses}></TextInput>
         </FormGroup>
         <ActionGroup>
           <Button onClick={onRemoveAddresses} isDisabled={actionPending} variant="danger">
-            Remove
+            {intl.formatMessage(messages.satelliteAllowlistRemove)}
           </Button>
         </ActionGroup>
       </Form>
@@ -176,9 +177,9 @@ const IPWhitelistTable: React.FC = () => {
   );
 
   const columnNames = {
-    ip_block: 'IP Block',
-    org_id: 'Org ID',
-    created_at: 'Created At',
+    ip_block: intl.formatMessage(messages.satelliteIpBlockColumn),
+    org_id: intl.formatMessage(messages.satelliteOrgIdColumn),
+    created_at: intl.formatMessage(messages.satelliteCreatedAtColumn),
     remove: '',
   };
 
@@ -188,10 +189,8 @@ const IPWhitelistTable: React.FC = () => {
     <Tr style={{ border: 'none' }}>
       <Td colSpan={8}>
         <Bullseye>
-          <EmptyState headingLevel="h2" titleText="No IP addresses allowed" variant={EmptyStateVariant.sm}>
-            <EmptyStateBody>
-              Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allow-list.
-            </EmptyStateBody>
+          <EmptyState headingLevel="h2" titleText={intl.formatMessage(messages.satelliteAllowlistEmptyTitle)} variant={EmptyStateVariant.sm}>
+            <EmptyStateBody>{intl.formatMessage(messages.satelliteAllowlistEmptyBody)}</EmptyStateBody>
           </EmptyState>
         </Bullseye>
       </Td>
@@ -201,7 +200,7 @@ const IPWhitelistTable: React.FC = () => {
   const ipTable = (
     <OuterScrollContainer style={{ maxHeight: '25rem' }}>
       <InnerScrollContainer>
-        <Table aria-label="IP allowlist" variant={TableVariant.compact} isStickyHeader>
+        <Table aria-label={intl.formatMessage(messages.satelliteIpAllowlist)} variant={TableVariant.compact} isStickyHeader>
           <Thead>
             <Tr>
               <Th>{columnNames.ip_block}</Th>
@@ -226,7 +225,7 @@ const IPWhitelistTable: React.FC = () => {
                         setIsIPRemoveModalOpen(true);
                       }}
                     >
-                      Remove
+                      {intl.formatMessage(messages.satelliteAllowlistRemove)}
                     </Button>
                   </TableText>
                 </Td>
@@ -245,7 +244,7 @@ const IPWhitelistTable: React.FC = () => {
       <>
         {loaded ? ipTable : skeletonTable}
         <div>
-          <Button onClick={() => setIsIPModalOpen(true)}>Add IP Addresses</Button>
+          <Button onClick={() => setIsIPModalOpen(true)}>{intl.formatMessage(messages.satelliteAllowlistAddButton)}</Button>
         </div>
       </>
     </>

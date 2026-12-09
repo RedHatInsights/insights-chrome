@@ -20,14 +20,7 @@ jest.mock('../components/AllServices/AllServicesSection', () => ({
   default: ({ title }: { title: string }) => <div data-testid="mock-all-services-section">{title}</div>,
 }));
 
-jest.mock('../components/AllServices/AllServicesBundle', () => ({
-  __esModule: true,
-  default: () => <div data-testid="mock-all-services-bundle">AllServicesBundle</div>,
-}));
-
-jest.mock('../utils/common', () => ({
-  updateDocumentTitle: jest.fn(),
-}));
+jest.unmock('react-intl');
 
 jest.unmock('../components/NotificationsDrawer/DrawerPanelContent');
 
@@ -40,21 +33,22 @@ jest.mock('@redhat-cloud-services/frontend-components/Spinner', () => ({
   default: () => <div data-testid="spinner" />,
 }));
 
-const mockUseFlag = jest.fn<(flagName: string) => boolean>();
+const mockUseFlag = jest.fn<boolean, [string]>();
 jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: (flagName: string) => mockUseFlag(flagName),
 }));
 
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider, createStore } from 'jotai';
 import AllServices from './AllServices';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { drawerPanelContentAtom } from '../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
-import { visibleServiceTilesAtom, visibleServiceTilesErrorAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import InternalChromeContext from '../utils/internalChromeContext';
+import { visibleBundlesAtom, visibleServiceTilesAtom, visibleServiceTilesErrorAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
+import englishMessages from '../locales/en.json';
 
 const mockUser = {
   identity: {
@@ -77,8 +71,8 @@ const mockAuthContextValue = {
   ready: true,
   login: jest.fn(),
   logout: jest.fn(),
-  getUser: jest.fn<() => Promise<typeof mockUser>>().mockResolvedValue(mockUser),
-  getToken: jest.fn<() => Promise<string>>().mockResolvedValue('test-token'),
+  getUser: jest.fn<Promise<typeof mockUser>, []>().mockResolvedValue(mockUser),
+  getToken: jest.fn<Promise<string>, []>().mockResolvedValue('test-token'),
 };
 
 const mockInternalChromeContextValue = {
@@ -87,7 +81,7 @@ const mockInternalChromeContextValue = {
   },
 };
 
-const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
+const renderAllServices = (flagOverrides: Record<string, boolean> = {}, store = createStore(), locale = 'en', messages = englishMessages) => {
   const defaultFlags: Record<string, boolean> = {
     'platform.chrome.notifications-drawer': false,
     'platform.chrome.help-panel': false,
@@ -98,29 +92,49 @@ const renderAllServices = (flagOverrides: Record<string, boolean> = {}) => {
   const flags = { ...defaultFlags, ...flagOverrides };
   mockUseFlag.mockImplementation((name: string) => flags[name] ?? false);
 
-  const store = createStore();
   store.set(visibleServiceTilesAtom, [{ title: 'Available services', links: [{ title: 'Available service', href: '/available-service' }] }]);
   store.set(visibleServiceTilesReadyAtom, true);
-  const tree = () => (
-    <MemoryRouter>
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-      <ChromeAuthContext.Provider value={mockAuthContextValue as any}>
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-        <InternalChromeContext.Provider value={mockInternalChromeContextValue as any}>
-          <Provider store={store}>
-            <AllServices />
-          </Provider>
-        </InternalChromeContext.Provider>
-      </ChromeAuthContext.Provider>
-    </MemoryRouter>
-  );
-  const rendered = render(tree());
 
   return {
     store,
-    ...rendered,
+    ...render(
+      <MemoryRouter>
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        <ChromeAuthContext.Provider value={mockAuthContextValue as any}>
+          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+          <InternalChromeContext.Provider value={mockInternalChromeContextValue as any}>
+            <Provider store={store}>
+              <IntlProvider locale={locale} messages={messages}>
+                <AllServices />
+              </IntlProvider>
+            </Provider>
+          </InternalChromeContext.Provider>
+        </ChromeAuthContext.Provider>
+      </MemoryRouter>
+    ),
   };
 };
+
+describe('AllServices - redesigned search', () => {
+  it('does not show an empty state when a translated link matches only in the redesign', () => {
+    const store = createStore();
+    store.set(visibleBundlesAtom, [{ id: 'insights', title: 'Insights', navItems: [] }]);
+    renderAllServices({ 'platform.chrome.allservices.redesign': true }, store, 'fr', {
+      ...englishMessages,
+      findAppOrService: 'Rechercher un service',
+      noResultsFound: 'Aucun résultat',
+      redHatAiCatalog: 'Catalogue IA de Red Hat',
+    });
+
+    const search = screen.getByPlaceholderText('Rechercher un service');
+    fireEvent.change(search, { target: { value: 'Catalogue IA' } });
+    expect(screen.getByRole('link', { name: 'Catalogue IA de Red Hat' })).toBeInTheDocument();
+    expect(screen.queryByText('Aucun résultat')).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: 'zzzzxyz' } });
+    expect(screen.getByText('Aucun résultat')).toBeInTheDocument();
+  });
+});
 
 describe('AllServices - Drawer Wiring', () => {
   beforeEach(() => {
@@ -136,7 +150,7 @@ describe('AllServices - Drawer Wiring', () => {
     expect(() => act(() => store.set(visibleServiceTilesErrorAtom, true))).not.toThrow();
     expect(screen.getByRole('heading', { name: 'All Services' })).toBeTruthy();
     expect(screen.getByText('Available services')).toBeTruthy();
-    expect(screen.getByText('Some services could not be loaded. Try refreshing the page.')).toBeTruthy();
+    expect(screen.getByText(englishMessages.allServicesLoadError)).toBeTruthy();
   });
 
   describe('Component renders without crashing', () => {

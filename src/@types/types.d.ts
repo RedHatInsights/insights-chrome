@@ -218,6 +218,7 @@ export type ChromeNavItemProps = {
   isHidden?: boolean;
   ignoreCase?: boolean;
   title?: string;
+  ouiaId?: string;
   isExternal?: boolean;
   isBeta?: boolean;
   href: string;

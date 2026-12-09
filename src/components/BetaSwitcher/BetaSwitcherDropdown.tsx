@@ -5,9 +5,12 @@ import { EllipsisVIcon } from '@patternfly/react-icons/dist/dynamic/icons/ellips
 import { Content } from '@patternfly/react-core/dist/dynamic/components/Content';
 import { CogIcon } from '@patternfly/react-icons/dist/dynamic/icons/cog-icon';
 import { useSetAtom } from 'jotai';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { hidePreviewBannerAtom } from '../../state/atoms/releaseAtom';
 
 const BetaSwitcherDropdown = () => {
+  const intl = useIntl();
   const hidePreview = useSetAtom(hidePreviewBannerAtom);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -15,11 +18,7 @@ const BetaSwitcherDropdown = () => {
     setIsOpen((prev) => !prev);
   };
 
-  const description = (
-    <Content component="small">
-      You can enable &quot;Preview&quot; from the Settings menu <CogIcon /> at any time.
-    </Content>
-  );
+  const description = <Content component="small">{intl.formatMessage(messages.previewSettingsHint, { CogIcon: () => <CogIcon /> })}</Content>;
 
   return (
     <Dropdown
@@ -33,7 +32,7 @@ const BetaSwitcherDropdown = () => {
         <MenuToggle
           className="pf-v6-u-icon-color-inverse pf-v6-u-pt-0 pf-v6-u-pb-0"
           ref={toggleRef}
-          aria-label="hide preview banner"
+          aria-label={intl.formatMessage(messages.hidePreviewBannerMenuLabel)}
           variant="plain"
           onClick={onToggleClick}
           isExpanded={isOpen}
@@ -51,7 +50,7 @@ const BetaSwitcherDropdown = () => {
           description={description}
           key="hide-preview-banner"
         >
-          Hide &quot;Preview&quot; banner
+          {intl.formatMessage(messages.hidePreviewBanner)}
         </DropdownItem>
       </DropdownList>
     </Dropdown>

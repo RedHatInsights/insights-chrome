@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { matchRoutes, useLocation } from 'react-router-dom';
 import { Required } from 'utility-types';
 
-import useBundle from './useBundle';
+import { useIntl } from 'react-intl';
+import messages from '../locales/Messages';
+import { getBundleDisplayTitle, getUrl } from './useBundle';
 import { NavItem } from '../@types/types';
 import { findNavLeafPath } from '../utils/common';
 import { extractNavItemGroups, isNavItems } from '../utils/fetchNavigationFiles';
@@ -11,7 +13,10 @@ import { moduleRoutesAtom } from '../state/atoms/chromeModuleAtom';
 import { navigationAtom } from '../state/atoms/navigationAtom';
 
 const useBreadcrumbsLinks = () => {
-  const { bundleId, bundleTitle } = useBundle();
+  const intl = useIntl();
+  const bundleId = getUrl('bundle');
+  const bundleTitle = getBundleDisplayTitle(bundleId, intl.formatMessage) ?? bundleId;
+  const rootTitle = intl.formatMessage(messages.hybridCloudConsoleProductName);
   const routes = useAtomValue(moduleRoutesAtom);
   const navigation = useAtomValue(navigationAtom);
   const { pathname } = useLocation();
@@ -21,7 +26,7 @@ const useBreadcrumbsLinks = () => {
   useEffect(() => {
     const segments: Required<NavItem, 'href'>[] = [
       {
-        title: 'Red Hat Hybrid Cloud Console',
+        title: rootTitle,
         href: '/',
       },
       {
@@ -55,7 +60,7 @@ const useBreadcrumbsLinks = () => {
       }
     }
     setSegments(segments);
-  }, [pathname, navigation]);
+  }, [pathname, navigation, wildCardRoutes, bundleId, bundleTitle, rootTitle]);
   return segments;
 };
 

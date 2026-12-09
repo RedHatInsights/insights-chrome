@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Icon } from '@patternfly/react-core/dist/dynamic/components/Icon';
 import { NavItem } from '@patternfly/react-core/dist/dynamic/components/Nav';
 import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip';
@@ -22,12 +24,14 @@ const ChromeNavItem = ({
   isHidden,
   ignoreCase,
   title,
+  ouiaId = title,
   isExternal,
   isBeta: isBetaEnv,
   active,
   product,
   notifier,
 }: ChromeNavItemProps) => {
+  const intl = useIntl();
   const isPreview = useAtomValue(isPreviewAtom);
   const hasNotifier = !!notifier;
   const markActiveProduct = useSetAtom(activeProductAtom);
@@ -52,7 +56,7 @@ const ChromeNavItem = ({
       preventDefault
       isActive={active}
       to={href}
-      ouiaId={title}
+      ouiaId={ouiaId}
       component={(props: LinkWrapperProps) => <ChromeLink {...props} isBeta={isBetaEnv} isExternal={isExternal} appId={appId} />}
     >
       {typeof title === 'string' && !ignoreCase ? titleCase(title) : title}{' '}
@@ -62,7 +66,7 @@ const ChromeNavItem = ({
         </Icon>
       )}
       {isBetaEnv && !isPreview && !isExternal && (
-        <Tooltip position={'right'} content={<div>This service is a Preview.</div>}>
+        <Tooltip position={'right'} content={<div>{intl.formatMessage(messages.previewServiceTooltip)}</div>}>
           <Icon className="chr-c-navigation__beta-icon" isInline>
             <FlaskIcon />
           </Icon>

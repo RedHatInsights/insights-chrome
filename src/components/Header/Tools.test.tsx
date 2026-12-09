@@ -12,6 +12,8 @@ import { useFlag, useFlagsStatus } from '@unleash/proxy-client-react';
 // This allows using screen.getByTestId/queryByTestId for OUIA IDs
 configure({ testIdAttribute: 'data-ouia-component-id' });
 
+jest.unmock('react-intl');
+
 jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: jest.fn(() => false),
   useFlagsStatus: jest.fn(() => ({ flagsReady: true, flagsError: null })),
@@ -164,20 +166,31 @@ const mockInternalChromeContext = {
   drawerActions: { toggleDrawerContent: jest.fn() },
 };
 
-import { layoutForceFeltThemeAtom, layoutForceGlassThemeAtom } from '../../state/atoms/releaseAtom';
+import { hydratePreviewAtom, layoutForceFeltThemeAtom, layoutForceGlassThemeAtom } from '../../state/atoms/releaseAtom';
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import { setServiceDegradedAtom } from '../../state/atoms/degradedStateAtom';
 import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDrawerAtom';
 import type { ToolbarConfig } from './Header';
 
-const renderTools = (flagOverrides: Partial<typeof defaultFlags> = {}, toolbarConfig?: ToolbarConfig, store?: ReturnType<typeof createStore>) => {
+const renderTools = (
+  flagOverrides: Partial<typeof defaultFlags> = {},
+  toolbarConfig?: ToolbarConfig,
+  store?: ReturnType<typeof createStore>,
+  catalog?: Record<string, string>
+) => {
   const flags = { ...defaultFlags, ...flagOverrides };
   mockedUseFlag.mockImplementation((name: string) => flags[name] ?? false);
   const jotaiStore = store ?? createStore();
 
   return render(
     <MemoryRouter>
-      <IntlProvider locale="en">
+      <IntlProvider
+        locale={catalog ? 'fr' : 'en'}
+        messages={catalog}
+        onError={(error) => {
+          if (error.code !== 'MISSING_TRANSLATION') throw error;
+        }}
+      >
         <ChromeAuthContext.Provider value={{ user: mockUser, token: 'test-token' } as any}>
           <InternalChromeContext.Provider value={mockInternalChromeContext as any}>
             <Provider store={jotaiStore}>
@@ -189,6 +202,26 @@ const renderTools = (flagOverrides: Partial<typeof defaultFlags> = {}, toolbarCo
     </MemoryRouter>
   );
 };
+
+describe('Tools - mobile Preview action', () => {
+  it.each([
+    [false, {}, 'Utiliser la version préliminaire'],
+    [true, {}, "Cessez d'utiliser la version préliminaire"],
+    [false, { mobileUsePreview: 'Passer à la version préliminaire' }, 'Passer à la version préliminaire'],
+    [true, { mobileStopUsingPreview: 'Quitter la version préliminaire' }, 'Quitter la version préliminaire'],
+  ] as const)('renders the localized action (Preview active: %s, new messages: %j)', (isPreview, fullSentence, expectedLabel) => {
+    const store = createStore();
+    store.set(hydratePreviewAtom, isPreview);
+    renderTools({}, undefined, store, {
+      use: 'Utiliser',
+      stopUsing: "Cessez d'utiliser",
+      betaRelease: 'la version préliminaire',
+      ...fullSentence,
+    });
+
+    expect(screen.getByRole('menuitem', { name: expectedLabel })).toBeInTheDocument();
+  });
+});
 
 describe('Tools - dark mode system feature flag', () => {
   beforeEach(() => jest.clearAllMocks());
