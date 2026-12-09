@@ -367,11 +367,6 @@ export default defineMessages({
     description: 'Accessible name for the question-mark button that opens global tag filter help.',
     defaultMessage: 'Tags help',
   },
-  tagsModalTabName: {
-    id: 'tagsModalTabName',
-    description: 'Noun for the tab in the global tag filter modal. The shared TagModal prefixes this with “All ”.',
-    defaultMessage: 'tags',
-  },
   activationTitle: {
     id: 'activationTitle',
     description: 'Thank you for submitting your activation request',

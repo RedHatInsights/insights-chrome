@@ -1359,10 +1359,6 @@
     "defaultMessage": "Tags help Popover",
     "description": "Accessible name for the help popover explaining tag filters in the global filter."
   },
-  "tagsModalTabName": {
-    "defaultMessage": "tags",
-    "description": "Noun for the tab in the global tag filter modal. The shared TagModal prefixes this with “All ”."
-  },
   "teamWillReviewBug": {
     "defaultMessage": "We appreciate your feedback and our team will review your report shortly",
     "description": "We appreciate your feedback and our team will review your report shortly"
