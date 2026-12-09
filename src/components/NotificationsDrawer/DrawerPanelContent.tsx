@@ -10,6 +10,8 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDrawerAtom';
 
+import './DrawerPanelContent.scss';
+
 /**
  * Error fallback for drawer content. Prevents a failed remote module from
  * crashing the entire Chrome UI — only the drawer shows the error.
