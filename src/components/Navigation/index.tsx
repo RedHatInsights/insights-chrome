@@ -68,6 +68,7 @@ const Navigation: React.FC<NavigationProps> = ({ loaded, schema }) => {
                 {showBundleCatalog ? (
                   <ChromeNavItem
                     title={intl.formatMessage(messages.quickstartsNavigationTitle)}
+                    ouiaId="Quickstarts"
                     ignoreCase
                     href={`/${getUrl('bundle')}/quickstarts`}
                     appId="dynamic"

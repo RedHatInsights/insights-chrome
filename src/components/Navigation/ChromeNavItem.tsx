@@ -24,6 +24,7 @@ const ChromeNavItem = ({
   isHidden,
   ignoreCase,
   title,
+  ouiaId = title,
   isExternal,
   isBeta: isBetaEnv,
   active,
@@ -55,7 +56,7 @@ const ChromeNavItem = ({
       preventDefault
       isActive={active}
       to={href}
-      ouiaId={title}
+      ouiaId={ouiaId}
       component={(props: LinkWrapperProps) => <ChromeLink {...props} isBeta={isBetaEnv} isExternal={isExternal} appId={appId} />}
     >
       {typeof title === 'string' && !ignoreCase ? titleCase(title) : title}{' '}
