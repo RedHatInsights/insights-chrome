@@ -90,6 +90,8 @@ test.describe('Segment Identify Traits - internal flag', () => {
             });
           }
         }
+        await route.fulfill({ status: 200, json: { success: true } });
+        return;
       }
 
       await route.continue();
