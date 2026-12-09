@@ -183,7 +183,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
                   ? bundles.map((bundle) => <AllServicesBundle key={bundle.id} {...bundle} />)
                   : sections.map((section, index) => <AllServicesSection key={index} {...section} />)}
               </Gallery>
-              {(sections.length === 0 || (enableAllServicesRedesign && bundles.length === 0)) && filterValue.length !== 0 && (
+              {(enableAllServicesRedesign ? bundles.length === 0 : sections.length === 0) && filterValue.length !== 0 && (
                 <Bullseye>
                   <EmptyState titleText={intl.formatMessage(Messages.noResultsFound)} headingLevel="h4" icon={SearchIcon}>
                     <EmptyStateBody>{intl.formatMessage(Messages.allServicesNoMatch)}</EmptyStateBody>
