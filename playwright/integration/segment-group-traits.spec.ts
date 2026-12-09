@@ -68,9 +68,10 @@ test.describe('Segment Group Traits - organization_name', () => {
             });
           }
         }
+        await route.fulfill({ status: 200, json: { success: true } });
+        return;
       }
 
-      // Let the request continue so the SDK doesn't stall
       await route.continue();
     });
 

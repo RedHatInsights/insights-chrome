@@ -74,6 +74,8 @@ test.describe('Segment theme telemetry', () => {
             parseErrors.push(error instanceof Error ? error.message : String(error));
           }
         }
+        await route.fulfill({ status: 200, json: { success: true } });
+        return;
       }
       await route.continue();
     });
