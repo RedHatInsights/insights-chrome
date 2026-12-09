@@ -115,7 +115,11 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
   const isOrgAdmin = user?.identity?.user?.is_org_admin;
   const settingsPath = isITLessEnv ? `/settings/my-user-access` : enableIntegrations ? `/settings/integrations` : '/settings/sources';
   const identityAndAccessManagmentPath = isOrgAdmin ? (workspacesEnabled ? '/iam/overview' : '/iam/user-access/overview') : '/iam/my-user-access';
-  const betaSwitcherTitle = intl.formatMessage(isPreview ? messages.mobileStopUsingPreview : messages.mobileUsePreview);
+  const mobilePreviewMessage = isPreview ? messages.mobileStopUsingPreview : messages.mobileUsePreview;
+  // Keep the existing localized copy until the active catalog has the full sentence.
+  const betaSwitcherTitle = intl.messages?.[mobilePreviewMessage.id]
+    ? intl.formatMessage(mobilePreviewMessage)
+    : `${intl.formatMessage(isPreview ? messages.stopUsing : messages.use)} ${intl.formatMessage(messages.betaRelease)}`;
   const { themeMode, setLightMode, setDarkMode, setSystemMode } = useTheme();
   const { contrastMode, setDefaultContrast, setHighContrast, setSystemContrast } = useHighContrast();
   const schedulerDrawerEnabled = useFlag('console.chrome-scheduler_drawer');
