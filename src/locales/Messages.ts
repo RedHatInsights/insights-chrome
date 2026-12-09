@@ -592,8 +592,8 @@ export default defineMessages({
   },
   openSupportCase: {
     id: 'openSupportCase',
-    description: 'Open a support case ',
-    defaultMessage: 'Open a support case ',
+    description: 'Link or button that opens a support case.',
+    defaultMessage: 'Open a support case',
   },
   researchTeamLinkText: {
     id: 'researchTeamLinkText',
@@ -898,8 +898,8 @@ export default defineMessages({
     description: 'Learn more about Preview Environment',
     defaultMessage: 'Learn more about Preview Environment',
   },
-  permissionErrorDescription: {
-    id: 'permissionErrorDescription',
+  permissionErrorDescriptionWithMuaLink: {
+    id: 'permissionErrorDescriptionWithMuaLink',
     description: 'Guidance on the permission-denied page. {muaLink} links to the My Access page.',
     defaultMessage: 'Contact your organization administrator(s) for more information or visit {muaLink} to learn more about your permissions.',
   },

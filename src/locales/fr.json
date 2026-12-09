@@ -97,7 +97,7 @@
   "openSupportCase": "Ouvrir un ticket de support",
   "orgAdministrator": "Administrateur de l'organisation",
   "orgId": "Org ID:",
-  "permissionErrorDescription": "Contactez les administrateurs de votre organisation pour plus d'informations ou consultez <MuaLink>Mon Accès</MuaLink> pour en savoir plus sur vos autorisations.",
+  "permissionErrorDescriptionWithMuaLink": "Contactez les administrateurs de votre organisation pour plus d'informations ou consultez {muaLink} pour en savoir plus sur vos autorisations.",
   "permissionErrorDetail": "Détail: {message}.",
   "personalAccount": "Compte personnel",
   "problemProcessingRequest": "Un problème est survenu lors du traitement de la demande. Essayez de recharger la page. Si le problème persiste, contactez",

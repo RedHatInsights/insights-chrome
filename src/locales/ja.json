@@ -97,7 +97,7 @@
   "openSupportCase": "サポートケースを作成する",
   "orgAdministrator": "組織の管理者",
   "orgId": "組織 ID:",
-  "permissionErrorDescription": "詳細は、組織の管理者にお問い合わせいただくか、<MuaLink>マイアクセス</MuaLink> にアクセスして、ご自身のパーミッションの詳細について確認してください。",
+  "permissionErrorDescriptionWithMuaLink": "詳細は、組織の管理者にお問い合わせいただくか、{muaLink} にアクセスして、ご自身のパーミッションの詳細について確認してください。",
   "permissionErrorDetail": "詳細: {message}。",
   "personalAccount": "パーソナルアカウント",
   "problemProcessingRequest": "リクエストの処理中に問題が発生しました。ページをリロードしてみてください。問題が解決しない場合は、",

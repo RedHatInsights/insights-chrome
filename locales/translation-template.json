@@ -917,7 +917,7 @@
   },
   "openSupportCase": {
     "defaultMessage": "Open a support case",
-    "description": "Open a support case "
+    "description": "Link or button that opens a support case."
   },
   "orgAdministrator": {
     "defaultMessage": "Org. Administrator",
@@ -935,7 +935,7 @@
     "defaultMessage": "Other Services",
     "description": "All Services directory section heading for services outside the main console product areas."
   },
-  "permissionErrorDescription": {
+  "permissionErrorDescriptionWithMuaLink": {
     "defaultMessage": "Contact your organization administrator(s) for more information or visit {muaLink} to learn more about your permissions.",
     "description": "Guidance on the permission-denied page. {muaLink} links to the My Access page."
   },

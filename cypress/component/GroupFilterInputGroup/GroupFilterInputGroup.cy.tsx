@@ -39,9 +39,10 @@ describe('<GroupFilterInputGroup />', () => {
       <IntlProvider
         locale="fr"
         messages={{
-          // Synthetic text tests catalog overrides and movable tags, not translation quality.
-          [messages.filterByTagsPopoverContent.id]:
-            'See <ClientConfigurationGuideLink>the guide</ClientConfigurationGuideLink> first, then <SatelliteLink>import tags</SatelliteLink>.',
+          // Synthetic text tests catalog overrides and movable placeholders, not translation quality.
+          [messages.filterByTagsPopoverContent.id]: 'See {clientConfigurationGuideLink} first, then {satelliteLink}.',
+          [messages.clientConfigurationGuideLinkText.id]: 'the guide',
+          [messages.importedTagsLinkText.id]: 'import tags',
         }}
       >
         <GroupFilterInputGroup {...initialProps} />

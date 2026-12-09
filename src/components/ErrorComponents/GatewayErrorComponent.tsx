@@ -23,7 +23,7 @@ type DescriptionProps = {
 
 const Description = ({ detail, complianceError }: DescriptionProps) => {
   const intl = useIntl();
-  const description = intl.formatMessage(Messages.permissionErrorDescription, {
+  const description = intl.formatMessage(Messages.permissionErrorDescriptionWithMuaLink, {
     muaLink: (
       <ChromeLink appId="rbac" href="/iam/my-user-access">
         {intl.formatMessage(Messages.myAccess)}

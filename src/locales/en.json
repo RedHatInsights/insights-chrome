@@ -233,7 +233,7 @@
   "orgId": "Org ID:",
   "organizationIdUnavailable": "N/A",
   "otherServicesTitle": "Other Services",
-  "permissionErrorDescription": "Contact your organization administrator(s) for more information or visit {muaLink} to learn more about your permissions.",
+  "permissionErrorDescriptionWithMuaLink": "Contact your organization administrator(s) for more information or visit {muaLink} to learn more about your permissions.",
   "permissionErrorDetail": "Detail: {message}.",
   "personalAccount": "Personal account",
   "platformsCategory": "Platforms",

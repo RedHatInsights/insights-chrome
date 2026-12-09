@@ -115,7 +115,7 @@ const FeedbackModal = memo(() => {
                 {intl.formatMessage(messages.describeReportBugWithSupportCaseLink, {
                   supportCaseLink: (
                     <Content component="a" href="https://access.redhat.com/support/cases/#/case/new/get-support?caseCreate=true&source=console" target="_blank">
-                      {intl.formatMessage(messages.openSupportCase).trimEnd()} <ExternalLinkAltIcon />
+                      {intl.formatMessage(messages.openSupportCase)} <ExternalLinkAltIcon />
                     </Content>
                   ),
                 })}

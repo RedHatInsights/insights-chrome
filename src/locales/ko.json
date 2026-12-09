@@ -97,7 +97,7 @@
   "openSupportCase": "지원 케이스 만들기",
   "orgAdministrator": "조직 관리자",
   "orgId": "조직 ID：",
-  "permissionErrorDescription": "자세한 내용은 조직 관리자에게 문의하거나 ' <MuaLink>내 액세스</MuaLink> ' 에서 권한에 대한 자세한 내용을 확인하세요.",
+  "permissionErrorDescriptionWithMuaLink": "자세한 내용은 조직 관리자에게 문의하거나 {muaLink}에서 권한에 대한 자세한 내용을 확인하세요.",
   "permissionErrorDetail": "자세한 내용: {message}.",
   "personalAccount": "개인 계정",
   "problemProcessingRequest": "요청을 처리하는 데 문제가 발생했습니다. 페이지를 다시 로드해 보십시오. 문제가 지속되면 다음 연락처에 문의하십시오.",
