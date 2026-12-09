@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnalyticsBrowser } from '@segment/analytics-next';
 import { useFlag } from '@unleash/proxy-client-react';
 import { ITLess, isProd } from '../utils/common';
@@ -9,6 +9,7 @@ import SegmentContext from './SegmentContext';
 import { resetIntegrations } from './resetIntegrations';
 import { getAnalyticsUserId } from './getAnalyticsUserId';
 import { shouldBlockLocalDevAnalytics } from './localDevAnalytics';
+import { createDisabledSegmentClient } from './createDisabledSegmentClient';
 import { getUrl } from '../hooks/useBundle';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import { useAtomValue } from 'jotai';
@@ -114,11 +115,10 @@ const getIdentityTraits = (
   };
 };
 
-const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
+const EnabledSegmentProvider = ({ children }: React.PropsWithChildren) => {
   const initialized = useRef(false);
   const isITLessEnv = ITLess();
   const isDisabled = localStorage.getItem('chrome:segment:disable') === 'true' || isITLessEnv;
-  const blockLocalDevAnalytics = shouldBlockLocalDevAnalytics();
   const disableIntegrations = localStorage.getItem('chrome:analytics:disable') === 'true' || isITLessEnv;
   const analytics = useRef<AnalyticsBrowser>(undefined);
   const analyticsLoaded = useRef(false);
@@ -223,7 +223,6 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
           { writeKey: newKey },
           {
             initialPageview: false,
-            disable: blockLocalDevAnalytics,
             disableClientPersistence: true,
             integrations: { All: !isITLessEnv && !disableIntegrations, Pendo: false },
           }
@@ -356,7 +355,6 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
       },
       {
         initialPageview: false,
-        disable: blockLocalDevAnalytics,
         disableClientPersistence: true,
         integrations: {
           All: !disableIntegrations,
@@ -381,6 +379,23 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
       {children}
     </SegmentContext.Provider>
   );
+};
+
+const DisabledSegmentProvider = ({ children }: React.PropsWithChildren) => {
+  const [analytics] = useState(createDisabledSegmentClient);
+  const noSegment = useRef<AnalyticsBrowser>();
+  // Preserve the non-Segment pageBottom hook without starting Segment identity or page events.
+  usePageEvent(noSegment);
+  useEffect(() => resetIntegrations(analytics), [analytics]);
+
+  return <SegmentContext.Provider value={{ ready: true, analytics }}>{children}</SegmentContext.Provider>;
+};
+
+const SegmentProvider = ({ children }: React.PropsWithChildren) => {
+  // Apply local-dev opt-in changes on the next mount to avoid remounting the app subtree.
+  const [blocked] = useState(shouldBlockLocalDevAnalytics);
+  const Provider = blocked ? DisabledSegmentProvider : EnabledSegmentProvider;
+  return <Provider>{children}</Provider>;
 };
 
 export default SegmentProvider;
