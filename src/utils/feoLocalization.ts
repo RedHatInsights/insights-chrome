@@ -40,8 +40,10 @@ export function localizeModuleTitle(title: string, id: string, messages: FeoMess
 }
 
 export function localizeNavItem(item: NavItem, messages: FeoMessages): NavItem {
+  const localized = overlayText(item, item.i18nKey, ['title', 'product'], messages);
   return {
-    ...overlayText(item, item.i18nKey, ['title', 'product'], messages),
+    ...localized,
+    ...(localized.title !== item.title ? { sourceTitle: item.sourceTitle ?? item.title } : {}),
     ...(item.navItems ? { navItems: item.navItems.map((child) => localizeNavItem(child, messages)) } : {}),
     ...(item.routes ? { routes: item.routes.map((child) => localizeNavItem(child, messages)) } : {}),
   };

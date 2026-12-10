@@ -55,6 +55,7 @@ export type NavItem = {
   isExternal?: boolean;
   isFedramp?: boolean;
   title?: string;
+  sourceTitle?: string;
   appId?: string;
   groupId?: string;
   expandable?: boolean;
