@@ -17,7 +17,7 @@ type IndexEntry = {
   title: string[];
   bundle: string[];
   bundleTitle: string[];
-  id: string;
+  id?: unknown;
   uri: string;
   relative_uri: string;
   poc_description_t: string;
@@ -27,7 +27,7 @@ type IndexEntry = {
 
 type GeneratedSearchIndexResponse = {
   alt_title?: string[];
-  id: string;
+  id?: unknown;
   href: string;
   title: string;
   description?: string;
@@ -45,7 +45,6 @@ const isGeneratedSearchIndex = (data: unknown): data is GeneratedSearchIndexResp
 
       const value = entry as Record<string, unknown>;
       return (
-        typeof value.id === 'string' &&
         typeof value.href === 'string' &&
         typeof value.title === 'string' &&
         (value.description === undefined || typeof value.description === 'string') &&
@@ -109,6 +108,14 @@ export const getBundleTitle = (pathname: string): string => {
   return bundleTitle;
 };
 
+const hasSearchEntryId = (id: unknown): id is string => typeof id === 'string' && id.length > 0;
+
+const hasStaticSearchEntryId = (id: unknown): id is string => {
+  if (hasSearchEntryId(id)) return true;
+  console.warn('Skipping search entry without a nonempty string id', id);
+  return false;
+};
+
 const asyncSearchIndexAtom = atom(async () => {
   const staticPath = getChromeStaticPathname('search');
   const searchIndex: (SearchEntry & { feoGenerated?: boolean })[] = [];
@@ -122,6 +129,7 @@ const asyncSearchIndexAtom = atom(async () => {
 
   if (generatedIndex.status === 'fulfilled') {
     generatedIndex.value.forEach((entry) => {
+      if (!hasStaticSearchEntryId(entry.id)) return;
       if (idSet.has(entry.id)) {
         console.warn('Duplicate id found in index', entry.id);
         return;
@@ -154,6 +162,7 @@ const asyncSearchIndexAtom = atom(async () => {
 
   if (legacyIndex.status === 'fulfilled') {
     legacyIndex.value.data.forEach((entry) => {
+      if (!hasStaticSearchEntryId(entry.id)) return;
       if (idSet.has(entry.id)) {
         console.warn('Duplicate id found in index', entry.id);
         return;
@@ -195,7 +204,7 @@ export function createSearchDb() {
 }
 
 export function validateSearchEntry(entry: SearchEntry) {
-  if (typeof entry.id !== 'string' || typeof entry.pathname !== 'string') throw new Error('Search entry requires string id and pathname');
+  if (!hasSearchEntryId(entry.id) || typeof entry.pathname !== 'string') throw new Error('Search entry requires a nonempty string id and string pathname');
   const isInternalPath = entry.pathname.startsWith('/');
   const externalUrl = isInternalPath ? undefined : parseHttpUrl(entry.pathname);
   if (!isInternalPath && !externalUrl) {
@@ -230,8 +239,6 @@ export function insertEntry(db: Orama<typeof entrySchema>, entry: SearchEntry) {
 const registeredSearchEntriesAtom = atom(() => new Map<string, SearchEntry>());
 export const insertSearchEntryAtom = atom(null, async (get, _set, entry: SearchEntry) => {
   const snapshot = { ...entry, altTitle: entry.altTitle?.slice() };
-  // Orama generates an id for an empty one, so the registry could not replay it.
-  if (snapshot.id === '') throw new Error('Search entry requires a nonempty id');
   const document = validateSearchEntry(snapshot);
   if (!document) return undefined;
   const entries = get(registeredSearchEntriesAtom);

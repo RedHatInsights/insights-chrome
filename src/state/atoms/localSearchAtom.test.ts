@@ -64,6 +64,32 @@ describe('loadGeneratedSearchIndex', () => {
   });
 });
 
+describe('static search index', () => {
+  const legacyEntry = {
+    title: ['Example service'],
+    bundleTitle: ['Example bundle'],
+    uri: '/example/service',
+    relative_uri: '/example/service',
+  };
+  const generatedEntry = { title: 'Example service', href: '/example/service' };
+
+  it.each([
+    ['legacy', legacyEntry],
+    ['generated', generatedEntry],
+  ] as const)('keeps valid %s entries searchable when another entry has an invalid id', async (source, entry) => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const entries = [entry, { ...entry, id: '' }, { ...entry, id: 123 }, { ...entry, id: 'valid-service' }];
+    jest.mocked(axios.get).mockImplementation(async (url) => ({
+      data: String(url).endsWith(source === 'legacy' ? '/search-index.json' : '/search-index-generated.json') ? entries : [],
+    }));
+
+    const db = await createStore().get(asyncLocalOrama);
+    const results = await localQuery(db, 'Example service');
+    expect(results.map(({ id }) => id)).toEqual(['valid-service']);
+    for (const id of [undefined, '', 123]) expect(warn).toHaveBeenCalledWith('Skipping search entry without a nonempty string id', id);
+  });
+});
+
 describe('localized search index', () => {
   const english = [
     {
@@ -187,7 +213,7 @@ describe('localized search index', () => {
       bundleTitle: 'Remote',
       type: 'services' as const,
     };
-    await expect(store.set(insertSearchEntryAtom, entry)).rejects.toThrow('Search entry requires a nonempty id');
+    await expect(store.set(insertSearchEntryAtom, entry)).rejects.toThrow('Search entry requires a nonempty string id and string pathname');
     expect(count(db)).toBe(before);
   });
 
