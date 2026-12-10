@@ -174,6 +174,18 @@ describe('loadServiceTiles', () => {
 
     expect(mockGetItem).toHaveBeenCalledWith(`v${CACHE_SCHEMA_VERSION}:${CONFIG_SOURCES.SERVICE_TILES}`);
   });
+
+  it('accepts generated service groups with null links', async () => {
+    const sections = [
+      {
+        title: 'Section',
+        links: [{ isGroup: true, title: 'Empty group', links: null }],
+      },
+    ] as unknown as AllServicesSection[];
+    jest.mocked(axios.get).mockResolvedValue({ data: sections });
+
+    await expect(loadServiceTiles(true, signal)).resolves.toEqual(sections);
+  });
 });
 
 describe('evaluateServiceTilesVisibility', () => {
@@ -232,6 +244,19 @@ describe('evaluateServiceTilesVisibility', () => {
     expect(result[0].links).toHaveLength(2);
     const group = result[0].links[0] as { isGroup: true; links: { title: string }[] };
     expect(group.links).toEqual([]);
+  });
+
+  it('normalizes empty service groups whose links are null', async () => {
+    const sections = [
+      {
+        title: 'Section',
+        links: [{ isGroup: true, title: 'Empty group', links: null }],
+      },
+    ] as unknown as AllServicesSection[];
+
+    await expect(evaluateServiceTilesVisibility(sections)).resolves.toEqual([
+      { title: 'Section', links: [{ isGroup: true, title: 'Empty group', links: [] }] },
+    ]);
   });
 
   it('should preserve sections with no hidden items', async () => {

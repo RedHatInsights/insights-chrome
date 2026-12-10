@@ -27,10 +27,10 @@ test.describe('Navigation rendering stability', () => {
     // Wait for the page heading — confirms the all services layout mounted
     await expect(page.getByRole('heading', { name: 'All Services', level: 2 })).toBeVisible({ timeout: 30000 });
 
-    // The page must render at least one bundle section heading (h4)
-    const sectionHeadings = page.getByRole('heading', { level: 4 });
-    await expect(sectionHeadings.first()).toBeVisible({ timeout: 15000 });
-    const sectionCount = await sectionHeadings.count();
+    // Both the legacy and redesigned layouts render service sections as cards; their heading levels differ.
+    const serviceSections = page.locator('.chr-c-all-services .pf-v6-c-card');
+    await expect(serviceSections.first()).toBeVisible({ timeout: 15000 });
+    const sectionCount = await serviceSections.count();
     expect(sectionCount).toBeGreaterThanOrEqual(3);
 
     // Each section should contain at least one service link
@@ -63,10 +63,10 @@ test.describe('Navigation rendering stability', () => {
     await page.goto('/allservices');
     await page.waitForLoadState('load');
 
-    // Wait for sections to render before interacting with search
-    const sectionHeadings = page.getByRole('heading', { level: 4 });
-    await expect(sectionHeadings.first()).toBeVisible({ timeout: 30000 });
-    const initialSectionCount = await sectionHeadings.count();
+    // Wait for sections to render before interacting with search. Card titles have different heading levels by layout.
+    const serviceSections = page.locator('.chr-c-all-services .pf-v6-c-card');
+    await expect(serviceSections.first()).toBeVisible({ timeout: 30000 });
+    const initialSectionCount = await serviceSections.count();
 
     // Type a search term to filter services — this exercises the navigation data further
     const searchInput = page.getByRole('textbox', { name: /search/i });
@@ -74,11 +74,11 @@ test.describe('Navigation rendering stability', () => {
     await searchInput.fill('advisor');
 
     // After filtering, the visible section count should be reduced
-    await expect.poll(() => sectionHeadings.count()).toBeLessThan(initialSectionCount);
+    await expect.poll(() => serviceSections.count()).toBeLessThan(initialSectionCount);
 
     // Clear the search to restore all sections
     await searchInput.clear();
-    await expect.poll(() => sectionHeadings.count()).toBe(initialSectionCount);
+    await expect.poll(() => serviceSections.count()).toBe(initialSectionCount);
 
     // No navigation-related JS errors during the whole flow
     const navJsErrors = jsErrors.filter(

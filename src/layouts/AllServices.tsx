@@ -89,7 +89,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
   }, [isNotificationsDrawerExpanded]);
 
   useEffect(() => {
-    if (enableAllServicesRedesign && visibleBundles.length > 0) {
+    if (!error && enableAllServicesRedesign && visibleBundles.length > 0) {
       const otherServicesBundle: BundleNavigation = {
         id: 'otherServices',
         title: intl.formatMessage(Messages.otherServicesTitle),
@@ -100,9 +100,12 @@ const AllServices = ({ Footer }: AllServicesProps) => {
       setOriginalBundles(withOthers);
       setBundles(withOthers);
     }
-  }, [enableAllServicesRedesign, visibleBundles, intl]);
+  }, [enableAllServicesRedesign, error, visibleBundles, intl]);
 
   useEffect(() => {
+    if (error) {
+      return;
+    }
     if (!filterValue) {
       setBundles(originalBundles);
     } else {
@@ -114,7 +117,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
         .filter((bundle): bundle is BundleNavigation => bundle !== null);
       setBundles(filtered);
     }
-  }, [filterValue, originalBundles]);
+  }, [error, filterValue, originalBundles]);
 
   if (error) {
     return <div>{intl.formatMessage(Messages.allServicesLoadError)}</div>;

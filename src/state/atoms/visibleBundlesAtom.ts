@@ -48,8 +48,9 @@ export const evaluateServiceTilesVisibility = async (sections: AllServicesSectio
     sections.map(async (section) => {
       const evaluatedLinks = await Promise.all(
         section.links.map(async (link) => {
-          if (isAllServicesGroup(link) && link.links) {
-            const links = await Promise.all(link.links.map((item) => evaluateVisibility(item, { source: 'service-tiles', onError })));
+          if (isAllServicesGroup(link)) {
+            const groupLinks = Array.isArray(link.links) ? link.links : [];
+            const links = await Promise.all(groupLinks.map((item) => evaluateVisibility(item, { source: 'service-tiles', onError })));
             return { ...link, links } as AllServicesGroup;
           } else if (isAllServicesLink(link)) {
             return evaluateVisibility(link, { source: 'service-tiles', onError });
@@ -109,7 +110,7 @@ const isServiceTilesConfig = (data: unknown): data is AllServicesSection[] => {
 
       const value = link as Record<string, unknown>;
       if (value.isGroup === true) {
-        return typeof value.title === 'string' && Array.isArray(value.links) && value.links.every(isServiceLinkConfig);
+        return typeof value.title === 'string' && (value.links === null || (Array.isArray(value.links) && value.links.every(isServiceLinkConfig)));
       }
 
       return isServiceLinkConfig(link);

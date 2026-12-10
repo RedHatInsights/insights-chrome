@@ -38,7 +38,7 @@ jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: (flagName: string) => mockUseFlag(flagName),
 }));
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider, createStore } from 'jotai';
@@ -47,7 +47,7 @@ import { drawerPanelContentAtom } from '../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import InternalChromeContext from '../utils/internalChromeContext';
-import { visibleBundlesAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
+import { visibleBundlesAtom, visibleServiceTilesErrorAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
 import englishMessages from '../locales/en.json';
 
 const mockUser = {
@@ -132,6 +132,16 @@ describe('AllServices - redesigned search', () => {
 
     fireEvent.change(search, { target: { value: 'zzzzxyz' } });
     expect(screen.getByText('Aucun résultat')).toBeInTheDocument();
+  });
+});
+
+describe('AllServices error state', () => {
+  it('renders the translated error view when service tiles fail after mount', () => {
+    const { store } = renderAllServices();
+
+    act(() => store.set(visibleServiceTilesErrorAtom, true));
+
+    expect(screen.getByText(englishMessages.allServicesLoadError)).toBeInTheDocument();
   });
 });
 
