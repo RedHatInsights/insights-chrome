@@ -1,0 +1,81 @@
+.chr-c-page-skeleton-fallback {
+  --chr-page-skeleton-header-height: auto;
+  --chr-page-skeleton-header-padding: var(--pf-t--global--spacer--md);
+  --chr-page-skeleton-header-padding-inline: var(--pf-t--global--spacer--lg);
+  --chr-page-skeleton-card-gap: var(--pf-t--global--spacer--lg);
+  --chr-page-skeleton-row-height: 38px;
+  --chr-page-skeleton-header-row-height: 38px;
+
+  &__subnav {
+    display: flex;
+    align-items: center;
+    gap: var(--pf-t--global--spacer--xl);
+    min-height: 45px;
+    padding-inline: var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--2xl);
+  }
+
+  &__breadcrumbs {
+    display: flex;
+    align-items: center;
+    min-height: 33px;
+    margin-top: var(--pf-t--global--spacer--lg);
+    padding-inline: var(--pf-t--global--spacer--lg);
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: var(--chr-page-skeleton-header-height);
+    // No own top margin: inside the app layout the page main's flex gap provides
+    // it. The shell variant adds the gap through the sibling rules below.
+    margin-top: 0;
+    padding: var(--chr-page-skeleton-header-padding) var(--chr-page-skeleton-header-padding-inline);
+  }
+
+  &__subnav + &__header,
+  &__breadcrumbs + &__header {
+    margin-top: var(--pf-t--global--spacer--lg);
+  }
+
+  &__description {
+    margin-top: var(--pf-t--global--spacer--lg);
+  }
+
+  &__description + &__description {
+    margin-top: 0;
+  }
+
+  &__action {
+    margin-top: var(--pf-t--global--spacer--xl);
+  }
+
+  &__card {
+    margin-top: var(--chr-page-skeleton-card-gap);
+  }
+
+  &__card-body {
+    padding: var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--2xl);
+  }
+
+  &__table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    display: grid;
+    align-items: center;
+    min-height: var(--chr-page-skeleton-row-height);
+    border-top: var(--pf-t--global--border--width--regular) solid var(--pf-t--global--border--color--default);
+
+    &:first-child {
+      min-height: var(--chr-page-skeleton-header-row-height);
+      border-top: 0;
+    }
+  }
+
+  &__cell {
+    padding-inline: var(--pf-t--global--spacer--md);
+  }
+}
