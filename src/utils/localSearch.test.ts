@@ -4,6 +4,7 @@ import { faker } from '@faker-js/faker';
 import { ReleaseEnv, SearchDataType } from '@redhat-cloud-services/types/index.js';
 import { SearchPermissions, createSearchDb, entrySchema, insertEntry } from '../state/atoms/localSearchAtom';
 import { localQuery } from './localSearch';
+import { localizeSearchEntry } from './feoLocalization';
 
 jest.mock('./isNavItemVisible', () => ({
   evaluateVisibility: jest.fn().mockResolvedValue({ isHidden: false }),
@@ -262,6 +263,17 @@ describe('localQuery() with translated entries', () => {
     expect(await ids('rôles')).toContain('roles-fr');
     expect(await ids('roles')).toContain('roles-fr');
     expect(await ids('ensemble')).toContain('overview-fr');
+  });
+
+  it.each([
+    ['<img alt="Bundle logo">', ''],
+    ['Identité & accès', 'Identité &amp; accès'],
+  ])('returns catalog bundle title %s as safe display text', async (bundleTitle, displayText) => {
+    SearchPermissions.set('catalog-test', []);
+    await insertEntry(db, localizeSearchEntry(entry('catalog-test', 'Catalog example'), 'iam', { 'bundle.iam.title': bundleTitle }));
+
+    const results = await localQuery(db, 'Catalog example');
+    expect(results).toEqual([expect.objectContaining({ id: 'catalog-test', bundleTitle: displayText })]);
   });
 
   it('still finds entries by their English alias', async () => {

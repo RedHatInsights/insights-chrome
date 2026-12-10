@@ -182,7 +182,7 @@ export const localQuery = async (
       results.push({
         title: highlightText(term, title, 'title'),
         description: highlightText(term, description, 'description'),
-        bundleTitle,
+        bundleTitle: sanitizeHtml(bundleTitle, { allowedTags: [], allowedAttributes: {} }),
         pathname,
         id,
         ...(isExternal ? { isExternal } : {}),
