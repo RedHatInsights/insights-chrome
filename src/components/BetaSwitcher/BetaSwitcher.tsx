@@ -18,6 +18,7 @@ import {
 import BetaInfoModal from './BetaInfoModal';
 import { userConfigAtom } from '../../state/atoms/userConfigAtom';
 import { degradedStateAtom } from '../../state/atoms/degradedStateAtom';
+import { ITLess } from '../../utils/common';
 import BetaSwitcherDropdown from './BetaSwitcherDropdown';
 
 import './BetaSwitcher.scss';
@@ -48,8 +49,12 @@ const BetaSwitcher = () => {
     setUserPreviewSeen();
   };
 
+  const betaInfoModal = !uiPreviewSeen ? <BetaInfoModal isOpen={isBetaModalOpen} toggleOpen={setIsBetaModalOpen} onAccept={handleBetaAccept} /> : null;
+
   if (hideBanner || layoutHidden) {
-    return null;
+    // ITLess never shows the bar, but the settings menu's "Enable Preview mode" still opens this modal
+    // for first-time users (togglePreviewWithCheckAtom), so keep it mounted there. Other hidden cases are unchanged.
+    return ITLess() ? betaInfoModal : null;
   }
 
   return (
@@ -85,7 +90,7 @@ const BetaSwitcher = () => {
           </SplitItem>
         ) : null}
       </Split>
-      {!uiPreviewSeen ? <BetaInfoModal isOpen={isBetaModalOpen} toggleOpen={setIsBetaModalOpen} onAccept={handleBetaAccept} /> : null}
+      {betaInfoModal}
     </div>
   );
 };
