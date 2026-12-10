@@ -7,17 +7,14 @@ import type { Tokenizer } from '@orama/orama';
 // keeps every script: Intl.Segmenter finds word boundaries (dictionary based
 // for CJK), and Latin accents are folded so "roles" also finds "Rôles".
 
-const segmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'word' }) : undefined;
+const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
 
 // Only combining marks from the Latin diacritics block are removed; Japanese
 // voicing marks and Hangul jamo recompose under NFC.
 const foldAccents = (token: string) => token.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
 
 function words(text: string): string[] {
-  if (segmenter) {
-    return Array.from(segmenter.segment(text), ({ segment, isWordLike }) => (isWordLike ? segment : '')).filter(Boolean);
-  }
-  return text.split(/[^\p{L}\p{N}_'-]+/u).filter(Boolean);
+  return Array.from(segmenter.segment(text), ({ segment, isWordLike }) => (isWordLike ? segment : '')).filter(Boolean);
 }
 
 export function createSearchTokenizer(): Tokenizer {
@@ -26,7 +23,6 @@ export function createSearchTokenizer(): Tokenizer {
     language: 'english',
     normalizationCache,
     tokenize(raw) {
-      if (typeof raw !== 'string') return [raw];
       // French elisions ("d’ensemble", "l'accès") and hostnames
       // ("docs.example.com") are one segment; index the parts as well so
       // "ensemble" and "example" match, as Orama's English splitter did.

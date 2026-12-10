@@ -28,23 +28,4 @@ describe('createSearchTokenizer', () => {
   it('drops punctuation and duplicates', () => {
     expect(tokenize('Roles, roles!')).toEqual(['roles']);
   });
-
-  it('passes non-string values through', () => {
-    expect(createSearchTokenizer().tokenize(true as unknown as string)).toEqual([true]);
-  });
-
-  it('splits on non-letters when Intl.Segmenter is unavailable', () => {
-    const { Segmenter } = Intl;
-    // @ts-expect-error simulate an engine without Intl.Segmenter
-    delete Intl.Segmenter;
-    try {
-      jest.isolateModules(() => {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { createSearchTokenizer: fallback } = require('./searchTokenizer');
-        expect(fallback().tokenize('Rôles 角色')).toEqual(['roles', '角色']);
-      });
-    } finally {
-      Intl.Segmenter = Segmenter;
-    }
-  });
 });
