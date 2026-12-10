@@ -18,7 +18,7 @@ const BetaSwitcherDropdown = () => {
     setIsOpen((prev) => !prev);
   };
 
-  const description = <Content component="small">{intl.formatMessage(messages.previewSettingsHint, { CogIcon: () => <CogIcon /> })}</Content>;
+  const description = <Content component="small">{intl.formatMessage(messages.previewSettingsHint, { cogIcon: <CogIcon /> })}</Content>;
 
   return (
     <Dropdown

@@ -16,12 +16,6 @@ export type GatewayErrorComponentProps = {
   serviceName?: string;
 };
 
-const MuaLink = (chunks: React.ReactNode) => (
-  <ChromeLink appId="rbac" href="/iam/my-user-access">
-    {chunks}
-  </ChromeLink>
-);
-
 type DescriptionProps = {
   detail?: string;
   complianceError?: boolean;
@@ -29,8 +23,12 @@ type DescriptionProps = {
 
 const Description = ({ detail, complianceError }: DescriptionProps) => {
   const intl = useIntl();
-  const description = intl.formatMessage(Messages.permissionErrorDescription, {
-    MuaLink,
+  const description = intl.formatMessage(Messages.permissionErrorDescriptionWithMuaLink, {
+    muaLink: (
+      <ChromeLink appId="rbac" href="/iam/my-user-access">
+        {intl.formatMessage(Messages.myAccess)}
+      </ChromeLink>
+    ),
   });
   const errorDetail = intl.formatMessage(Messages.permissionErrorDetail, {
     message: detail || '',

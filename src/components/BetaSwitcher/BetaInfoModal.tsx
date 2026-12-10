@@ -37,9 +37,9 @@ const BetaInfoModal = ({ onAccept, isOpen, toggleOpen }: { toggleOpen: (isOpen: 
       <Content>
         <Content component="p">
           {intl.formatMessage(messages.previewModalExplanation, {
-            LifecycleLink: (chunks) => (
+            lifecycleLink: (
               <a href="https://access.redhat.com/support/policy/updates/hybridcloud-console/lifecycle" target="_blank" rel="noreferrer">
-                {chunks}
+                {intl.formatMessage(messages.previewLifecycleLinkText)}
               </a>
             ),
           })}

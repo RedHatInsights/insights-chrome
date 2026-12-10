@@ -15,8 +15,7 @@ describe('NotEntitledModal', () => {
         }}
         messages={{
           entitlementInsightsTitle: 'Votre abonnement comprend Red Hat Insights.',
-          entitlementInsightsBody:
-            'Premier paragraphe.<paragraphBreak></paragraphBreak>Deuxième paragraphe.<paragraphBreak></paragraphBreak>Dernier paragraphe.',
+          entitlementInsightsBody: 'Premier paragraphe.{paragraphBreak}Deuxième paragraphe.{paragraphBreak}Dernier paragraphe.',
           entitlementRequestTrial: 'Demander un essai',
         }}
       >

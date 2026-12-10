@@ -88,9 +88,9 @@ const ProductSelection = () => {
                 <Content>
                   <Content component="p">
                     {intl.formatMessage(messages.marketplaceManageSubscriptions, {
-                      SubscriptionsLink: (chunks) => (
+                      subscriptionsLink: (
                         <ChromeLink href="/insights/subscriptions/rhel" appId="subscriptions">
-                          {chunks}
+                          {intl.formatMessage(messages.subscriptionsLinkText)}
                         </ChromeLink>
                       ),
                     })}

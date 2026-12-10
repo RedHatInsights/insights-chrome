@@ -58,7 +58,7 @@ const FavoriteServicesGallery = ({ favoritedServices }: { favoritedServices: Ser
           </Menu>
           <Alert variant="info" title={intl.formatMessage(messages.addMoreFavoriteServicesTitle)} className="pf-v6-u-m-md" isInline>
             {intl.formatMessage(messages.addMoreFavoriteServicesHint, {
-              AllServicesLink: (chunks) => <ChromeLink href="/allservices">{chunks}</ChromeLink>,
+              allServicesLink: <ChromeLink href="/allservices">{intl.formatMessage(messages.viewAllServices)}</ChromeLink>,
             })}
           </Alert>
         </>

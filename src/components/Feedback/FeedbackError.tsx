@@ -24,9 +24,9 @@ const FeedbackError = ({ onCloseModal }: FeedbackErrorProps) => {
         <Content component={ContentVariants.h1}>{intl.formatMessage(messages.somethingWentWrong)}</Content>
         <Content component="p">
           {intl.formatMessage(messages.problemProcessingRequestWithSupportLink, {
-            SupportLink: (chunks) => (
+            supportLink: (
               <a target="_blank" href="https://access.redhat.com/support/cases/#/case/new/get-support?caseCreate=true&source=console" rel="noreferrer">
-                {chunks}
+                {intl.formatMessage(messages.redHatSupportLinkText)}
               </a>
             ),
           })}

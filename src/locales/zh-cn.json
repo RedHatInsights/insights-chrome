@@ -97,7 +97,7 @@
   "openSupportCase": "创建一个支持问题单",
   "orgAdministrator": "机构管理员",
   "orgId": "机构 ID：",
-  "permissionErrorDescription": "如需了解更多信息，请联系您的机构管理员或访问 <MuaLink>我的访问权限</MuaLink> 以了解有关您权限的更多信息。",
+  "permissionErrorDescriptionWithMuaLink": "如需了解更多信息，请联系您的机构管理员或访问 {muaLink} 以了解有关您权限的更多信息。",
   "permissionErrorDetail": "详情：{message}。",
   "personalAccount": "个人账户",
   "problemProcessingRequest": "处理请求存在问题。请尝试重新载入该页面。如果问题仍然存在，请联系",

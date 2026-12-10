@@ -67,7 +67,11 @@ const BetaSwitcher = () => {
               label={
                 <Content className="pf-v6-u-text-color-inverse" component={ContentVariants.small}>
                   {intl.formatMessage(isPreview ? messages.previewModeBanner : messages.productionModeBanner, {
-                    WideScreen: (chunks) => <div className="pf-v6-u-display-none pf-v6-u-display-inline-on-md">{chunks}</div>,
+                    wideScreenInstruction: (
+                      <div className="pf-v6-u-display-none pf-v6-u-display-inline-on-md">
+                        {intl.formatMessage(isPreview ? messages.returnToProductionInstruction : messages.turnOnPreviewInstruction)}
+                      </div>
+                    ),
                   })}
                 </Content>
               }
