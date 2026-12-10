@@ -10,6 +10,11 @@ import { ChromeAPI } from '@redhat-cloud-services/types';
 import { NavItem, Navigation } from '../../@types/types';
 import { ScalprumConfig } from '../../state/atoms/scalprumConfigAtom';
 
+jest.mock('./QuickstartsRuntimeMount', () => ({
+  __esModule: true,
+  default: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+}));
+
 jest.mock('../Footer/Footer', () => () => null);
 
 let mockScalprumProviderProps: ScalprumProviderConfigurableProps<{ chrome: ChromeAPI }> | undefined;
@@ -22,6 +27,7 @@ jest.mock('@scalprum/react-core', () => {
       mockScalprumProviderProps = props;
       return actual.ScalprumProvider(props);
     },
+    ScalprumComponent: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
   };
 });
 
@@ -166,6 +172,8 @@ import { degradedStateAtom } from '../../state/atoms/degradedStateAtom';
 import { useFlag } from '@unleash/proxy-client-react';
 import { selectedTagsAtom } from '../../state/atoms/globalFilterAtom';
 import { navigationAtom } from '../../state/atoms/navigationAtom';
+import { languageAtom } from '../../state/atoms/languageAtom';
+import { LANGUAGE_DETECTION_FLAG } from '../../hooks/useLanguageResolution';
 
 interface HydrateAtomsProps {
   // a mix of unrelated atom/value pairs; useHydrateAtoms' own generics are too strict to express that plainly
@@ -235,19 +243,6 @@ describe('ScalprumRoot', () => {
   const initialProps = {
     cookieElement: null,
     setCookieElement: () => undefined,
-    helpTopicsAPI: {
-      addHelpTopics: jest.fn(),
-      disableTopics: jest.fn(),
-      enableTopics: jest.fn(),
-    },
-    quickstartsAPI: {
-      version: 1,
-      set: jest.fn(),
-      toggle: jest.fn(),
-
-      Catalog: () => <div></div>,
-      activateQuickstart: jest.fn(),
-    },
   };
 
   beforeAll(() => {
@@ -292,6 +287,35 @@ describe('ScalprumRoot', () => {
       },
     ],
   ];
+
+  it('passes the resolved locale to Scalprum without a language alias', async () => {
+    const { user } = chromeContextMockValue;
+    const chromeAuth = {
+      ...chromeContextMockValue,
+      user: { ...user, identity: { ...user.identity, user: { ...user.identity.user, locale: 'fr' } } },
+    };
+
+    await jest.mocked(useFlag).withImplementation(
+      (flag: string) => flag === LANGUAGE_DETECTION_FLAG,
+      async () => {
+        await act(async () => {
+          render(
+            <JotaiTestProvider initialValues={[...defaultAtomValues, [languageAtom, 'fr']]}>
+              <ChromeAuthContext.Provider value={chromeAuth}>
+                <MemoryRouter initialEntries={['/insights']}>
+                  <ScalprumRoot globalFilterHidden config={config} {...initialProps} />
+                </MemoryRouter>
+              </ChromeAuthContext.Provider>
+            </JotaiTestProvider>
+          );
+        });
+      }
+    );
+
+    const chrome = mockScalprumProviderProps?.api?.chrome;
+    expect(chrome).toHaveProperty('locale', 'fr');
+    expect(chrome).not.toHaveProperty('language');
+  });
 
   describe('responsive sidebar toggle', () => {
     let bodyWidth: jest.SpiedGetter<number>;

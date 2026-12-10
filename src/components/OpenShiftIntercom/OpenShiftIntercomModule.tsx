@@ -1,4 +1,6 @@
 import React, { Dispatch, SetStateAction, useCallback, useEffect, useRef } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Button } from '@patternfly/react-core/dist/dynamic/components/Button';
 import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip';
 import RocketIconLight from '@patternfly/react-icons/dist/esm/icons/rocket-icon';
@@ -7,6 +9,7 @@ import { useRemoteHook } from '@scalprum/react-core';
 import { getOpenShiftIntercomStore, useOpenShiftIntercomStore } from '../../state/stores/openShiftIntercomStore';
 import './OpenShiftIntercom.scss';
 import { useFlag } from '@unleash/proxy-client-react';
+import withChromeIntl from '../ChromeIntlProvider/withChromeIntl';
 
 // Intercom positioning constants
 const INTERCOM_CONFIG = {
@@ -33,6 +36,7 @@ export type OpenShiftIntercomModuleProps = {
 };
 
 const OpenShiftIntercomModule: React.FC<OpenShiftIntercomModuleProps> = ({ className }) => {
+  const intl = useIntl();
   const { isExpanded } = useOpenShiftIntercomStore();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const displayModule = useFlag('platform.chrome.openshift-intercom');
@@ -179,11 +183,11 @@ const OpenShiftIntercomModule: React.FC<OpenShiftIntercomModuleProps> = ({ class
 
   // Only render if feature flag is enabled AND Intercom is available
   return displayModule && isIntercomAvailable ? (
-    <Tooltip content={<div>Customer Success</div>}>
+    <Tooltip content={<div>{intl.formatMessage(messages.openShiftCustomerSuccess)}</div>}>
       <Button
         ref={buttonRef}
         variant="primary"
-        aria-label="Customer Success"
+        aria-label={intl.formatMessage(messages.openShiftCustomerSuccess)}
         onClick={handleToggle}
         className={`${className} chr-button-intercom ${isExpanded ? 'expanded' : ''}`}
         widget-type="OpenShiftIntercom"
@@ -193,4 +197,4 @@ const OpenShiftIntercomModule: React.FC<OpenShiftIntercomModuleProps> = ({ class
   ) : null;
 };
 
-export default OpenShiftIntercomModule;
+export default withChromeIntl(OpenShiftIntercomModule);

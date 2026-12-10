@@ -1,0 +1,34 @@
+name: Validate i18n catalogs
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/i18n/**'
+      - '.github/workflows/i18n-validation.yml'
+      - 'locales/**'
+      - 'src/locales/**'
+      - 'package.json'
+      - 'package-lock.json'
+  push:
+    branches: [master]
+    paths:
+      - '.github/i18n/**'
+      - '.github/workflows/i18n-validation.yml'
+      - 'locales/**'
+      - 'src/locales/**'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions: {}
+
+jobs:
+  validate:
+    name: Validate catalogs
+    uses: RedHatInsights/i18n-tooling/.github/workflows/i18n-validate.yml@47516182fcae7788c324addc2299fbd7007d8fb7
+    with:
+      node-version: '24'
+      package-manager: npm
+      validation-config: .github/i18n/catalog-validation.json
+    permissions:
+      contents: read

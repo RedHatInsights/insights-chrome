@@ -7,6 +7,7 @@ import { useLocation } from 'react-router-dom';
 import axios from 'axios';
 import SegmentContext from './SegmentContext';
 import { resetIntegrations } from './resetIntegrations';
+import { getAnalyticsUserId } from './getAnalyticsUserId';
 import { getUrl } from '../hooks/useBundle';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import { useAtomValue } from 'jotai';
@@ -85,7 +86,7 @@ const getIdentityTraits = (
   );
   const email = user.identity.user?.email;
   return {
-    cloud_user_id: user.identity.internal?.account_id,
+    cloud_user_id: getAnalyticsUserId(user),
     adobe_cloud_visitor_id: getAdobeVisitorId(),
     internal: user.identity.user?.is_internal ?? false,
     email_domain: emailDomain(email),
@@ -184,6 +185,7 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
     }
   };
 
+  // TODO: Fully remove the remaining Pendo integration code as tech debt; keep it disabled in both load paths until then.
   if (!analytics.current) {
     analytics.current = new AnalyticsBrowser();
   }
@@ -217,7 +219,11 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
       if (selectedWriteKey.current !== newKey) {
         analytics.current = AnalyticsBrowser.load(
           { writeKey: newKey },
-          { initialPageview: false, disableClientPersistence: true, integrations: { All: !isITLessEnv && !disableIntegrations } }
+          {
+            initialPageview: false,
+            disableClientPersistence: true,
+            integrations: { All: !isITLessEnv && !disableIntegrations, Pendo: false },
+          }
         );
         selectedWriteKey.current = newKey;
         resetIntegrations(analytics.current);
@@ -235,18 +241,17 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
         intercomHash.current = fetchedIntercomHash;
         // integration config based on https://app.intercom.com/a/apps/thyhluqp/settings/identity-verification/web
         analytics.current.identify(
-          user.identity.internal?.account_id,
+          getAnalyticsUserId(user),
           getIdentityTraits(user, currentLocation.pathname, activeModule, isPreview, latestThemeTelemetryDefaults.current),
           {
             ...identityOptions,
-            context: {
-              ...identityOptions.context,
-              ...(intercomHash.current
-                ? {
+            ...(intercomHash.current
+              ? {
+                  integrations: {
                     Intercom: { user_hash: intercomHash.current },
-                  }
-                : {}),
-            },
+                  },
+                }
+              : {}),
           }
         );
         analytics.current.group(user.identity.internal?.org_id, groupTraits);
@@ -267,18 +272,17 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
           intercomHash.current = fetchedIntercomHash;
           // integration config based on https://app.intercom.com/a/apps/thyhluqp/settings/identity-verification/web
           analytics.current.identify(
-            user.identity.internal?.account_id,
+            getAnalyticsUserId(user),
             getIdentityTraits(user, currentLocation.pathname, activeModule, isPreview, latestThemeTelemetryDefaults.current),
             {
               ...identityOptions,
-              context: {
-                ...identityOptions.context,
-                ...(intercomHash.current
-                  ? {
+              ...(intercomHash.current
+                ? {
+                    integrations: {
                       Intercom: { user_hash: intercomHash.current },
-                    }
-                  : {}),
-              },
+                    },
+                  }
+                : {}),
             }
           );
           analytics.current.group(user.identity.internal?.org_id, groupTraits);
@@ -319,13 +323,13 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
       }
       const currentLocation = latestModuleUpdate.current;
       analytics.current.identify(
-        user.identity.internal?.account_id,
+        getAnalyticsUserId(user),
         getIdentityTraits(user, currentLocation.pathname, currentLocation.activeModule, isPreview, themeTelemetryDefaults),
         {
           context: {
             groupId: user.identity.internal?.org_id,
-            ...(intercomHash.current ? { Intercom: { user_hash: intercomHash.current } } : {}),
           },
+          ...(intercomHash.current ? { integrations: { Intercom: { user_hash: intercomHash.current } } } : {}),
         }
       );
     };
@@ -352,6 +356,7 @@ const SegmentProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
         disableClientPersistence: true,
         integrations: {
           All: !disableIntegrations,
+          Pendo: false,
           'Segment.io': {
             apiHost: document.location.host + '/connections/api/v1',
           },

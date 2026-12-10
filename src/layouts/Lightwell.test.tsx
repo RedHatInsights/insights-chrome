@@ -1,3 +1,7 @@
+jest.mock('@unleash/proxy-client-react', () => ({
+  useFlag: jest.fn(() => false),
+}));
+
 jest.mock('../components/Header/Header', () => ({
   Header: () => <div data-testid="mock-header">Header</div>,
 }));
@@ -32,21 +36,20 @@ jest.unmock('../components/NotificationsDrawer/DrawerPanelContent');
 // so we initialize scalprum with a stub config instead.
 import { getSharedScope, initialize } from '@scalprum/core';
 
-const mockUseFlag = jest.fn<(flagName: string) => boolean>();
-jest.mock('@unleash/proxy-client-react', () => ({
-  useFlag: (flagName: string) => mockUseFlag(flagName),
-}));
-
+import { useFlag } from '@unleash/proxy-client-react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider, createStore } from 'jotai';
 import Lightwell from './Lightwell';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+// A value import of jest stops SWC from hoisting jest.mock above the module imports.
+import { type jest as Jest, beforeEach, describe, expect, it } from '@jest/globals';
 import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
 import { layoutBannerHiddenAtom, layoutForceGlassThemeAtom, layoutLightwellHeaderAtom } from '../state/atoms/releaseAtom';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import InternalChromeContext from '../utils/internalChromeContext';
+
+const mockUseFlag = useFlag as unknown as Jest.Mock<(flagName: string) => boolean>;
 
 const mockUser = {
   identity: {
@@ -83,6 +86,7 @@ const renderLightwell = (flagOverrides: Record<string, boolean> = {}, initialRou
   const defaultFlags: Record<string, boolean> = {
     'platform.chrome.notifications-drawer': false,
     'platform.chrome.help-panel': false,
+    'platform.chrome.learning-resources-quickstarts': false,
   };
 
   const flags = { ...defaultFlags, ...flagOverrides };
@@ -112,9 +116,9 @@ describe('Lightwell', () => {
   beforeAll(() => {
     initialize({
       appsConfig: {
-        contentSources: {
-          name: 'contentSources',
-          manifestLocation: '/test/manifest.json',
+        lightwellExperience: {
+          name: 'lightwellExperience',
+          manifestLocation: '/apps/lightwell-experience/fed-mods.json',
         },
       },
     });
@@ -220,9 +224,11 @@ describe('Lightwell', () => {
     expect(store.get(layoutLightwellHeaderAtom)).toBe(false);
   });
 
-  it('should set activeModuleAtom to contentSources on mount and clear on unmount', () => {
+  it('loads lightwell-experience without waiting for feature flags', () => {
     const { store, unmount } = renderLightwell();
-    expect(store.get(activeModuleAtom)).toBe('contentSources');
+
+    expect(store.get(activeModuleAtom)).toBe('lightwellExperience');
+    expect(mockUseFlag).not.toHaveBeenCalledWith('platform.chrome.lightwell-experience');
     unmount();
     expect(store.get(activeModuleAtom)).toBeUndefined();
   });
