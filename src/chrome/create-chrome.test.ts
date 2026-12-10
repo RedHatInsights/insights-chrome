@@ -6,6 +6,8 @@ import { AxiosResponse } from 'axios';
 import { OfflineTokenResponse } from '../auth/offline';
 import { AnalyticsBrowser } from '@segment/analytics-next';
 import QuickStartCatalog from '../components/QuickStart/QuickStartCatalog';
+import { tenantDocumentTitleAtom } from '../state/atoms/pageAtom';
+import chromeStore from '../state/chromeStore';
 
 jest.mock('@scalprum/core', () => {
   return {
@@ -154,6 +156,10 @@ describe('create chrome', () => {
     expect(chrome.getBundleData()).toEqual({ bundleId: 'landing', bundleTitle: 'Home' });
     chrome.updateDocumentTitle('Roles');
     expect(document.title).toBe('Roles | Home');
+    const owner = { pathname: '/', title: 'Roles', noSuffix: undefined };
+    expect(chromeStore.get(tenantDocumentTitleAtom)).toEqual(owner);
+    chrome.updateDocumentTitle();
+    expect(chromeStore.get(tenantDocumentTitleAtom)).toEqual(owner);
   });
 
   it('should postpone getUserPermissions resolve, after chrome cache is initialized', async () => {

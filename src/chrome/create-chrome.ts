@@ -24,7 +24,7 @@ import { feoMessagesAtom } from '../state/atoms/feoLocaleAtom';
 import { usePendoFeedback } from '../components/Feedback';
 import { NavListener, activeAppAtom } from '../state/atoms/activeAppAtom';
 import { isDebuggerEnabledAtom } from '../state/atoms/debuggerModalatom';
-import { appActionAtom, pageObjectIdAtom } from '../state/atoms/pageAtom';
+import { appActionAtom, pageObjectIdAtom, tenantDocumentTitleAtom } from '../state/atoms/pageAtom';
 import { drawerPanelContentAtom } from '../state/atoms/drawerPanelContentAtom';
 import { ScalprumComponentProps } from '@scalprum/react-core';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
@@ -151,7 +151,12 @@ export const createChromeContext = ({
   };
 
   // Tenants call this from effects and callbacks, so read the store, not a hook.
-  const updateLocalizedDocumentTitle = (title?: string, noSuffix?: boolean) => updateDocumentTitle(title, noSuffix, chromeStore.get(feoMessagesAtom));
+  const updateLocalizedDocumentTitle = (title?: string, noSuffix?: boolean) => {
+    if (typeof title === 'string') {
+      chromeStore.set(tenantDocumentTitleAtom, { pathname: window.location.pathname, title, noSuffix });
+    }
+    updateDocumentTitle(title, noSuffix, chromeStore.get(feoMessagesAtom));
+  };
 
   const identifyApp = (_data: any, appTitle?: string, noSuffix?: boolean) => {
     updateLocalizedDocumentTitle(appTitle, noSuffix);

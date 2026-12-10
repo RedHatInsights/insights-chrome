@@ -8,9 +8,11 @@ import useBreadcrumbsLinks from './useBreadcrumbsLinks';
 import useTabName from './useTabName';
 import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
 import { chromeModulesAtom } from '../state/atoms/chromeModuleAtom';
-import { feoLocalizationEnabledAtom } from '../state/atoms/feoLocaleAtom';
+import { feoLocalizationEnabledAtom, feoMessagesAtom } from '../state/atoms/feoLocaleAtom';
 import { languageAtom } from '../state/atoms/languageAtom';
 import { navigationAtom } from '../state/atoms/navigationAtom';
+import { tenantDocumentTitleAtom } from '../state/atoms/pageAtom';
+import { updateDocumentTitle } from '../utils/common';
 import messages from '../../testdata/feo-localization/messages.fr.json';
 import locales from '../../testdata/feo-localization/locales.json';
 
@@ -93,3 +95,63 @@ it.each([
     await waitFor(() => expect(document.title).toBe(hasBreadcrumbs ? 'User Access | Identity & Access Management' : 'Existing title'));
   }
 );
+
+it.each([false, true])('preserves a tenant title through a late catalog and navigation update (noSuffix: %s)', async (noSuffix) => {
+  jest.spyOn(axios, 'get').mockImplementation(async (url) => ({ data: String(url).endsWith('locales.json') ? locales : messages }));
+  const pathname = '/iam/user-access/users';
+  const userLink = { title: 'Users', i18nKey: 'nav.rbac.iam.user-access.users', href: pathname, active: true };
+  jsdomReconfigure({ url: `https://localhost${pathname}` });
+  const store = createStore();
+  store.set(feoLocalizationEnabledAtom, true);
+  store.set(navigationAtom, { iam: { sortedLinks: [], navItems: [userLink] } });
+  renderHook(useTabName, {
+    wrapper: ({ children }) => (
+      <Provider store={store}>
+        <IntlProvider locale="en">
+          <MemoryRouter initialEntries={[pathname]}>{children}</MemoryRouter>
+        </IntlProvider>
+      </Provider>
+    ),
+  });
+  expect(document.title).toBe('Users | Identity & Access Management');
+
+  const title = 'Tenant user settings';
+  act(() => {
+    store.set(tenantDocumentTitleAtom, { pathname, title, noSuffix });
+    updateDocumentTitle(title, noSuffix);
+  });
+  expect(document.title).toBe(noSuffix ? title : `${title} | Identity & Access Management`);
+
+  act(() => store.set(languageAtom, 'fr'));
+  const localizedTitle = noSuffix ? title : `${title} | Gestion des identités et des accès`;
+  await waitFor(() => {
+    expect(store.get(feoMessagesAtom)).toEqual(messages);
+    expect(document.title).toBe(localizedTitle);
+  });
+
+  act(() => store.set(navigationAtom, { iam: { sortedLinks: [], navItems: [{ ...userLink, i18nKey: undefined, title: 'User accounts' }] } }));
+  expect(document.title).toBe(localizedTitle);
+});
+
+it('restores the shell title on a different pathname even when breadcrumbs have not changed', () => {
+  mockBreadcrumbs.mockReturnValue([root, bundle, parent, page]);
+  jsdomReconfigure({ url: `https://localhost${page.href}` });
+  const store = createStore();
+  const { rerender } = renderHook(useTabName, {
+    wrapper: ({ children }) => (
+      <Provider store={store}>
+        <IntlProvider locale="en">{children}</IntlProvider>
+      </Provider>
+    ),
+  });
+  const title = 'Tenant systems';
+  act(() => {
+    store.set(tenantDocumentTitleAtom, { pathname: page.href, title, noSuffix: true });
+    updateDocumentTitle(title, true);
+  });
+  expect(document.title).toBe(title);
+
+  jsdomReconfigure({ url: `https://localhost${page.href}/next` });
+  rerender();
+  expect(document.title).toBe('Systems - Advisor | RHEL');
+});
