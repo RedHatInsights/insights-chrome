@@ -14,7 +14,6 @@ import Logo from './Logo';
 import ChromeLink, { type LinkWrapperProps } from '../ChromeLink';
 import { DeepRequired } from 'utility-types';
 
-import './Header.scss';
 import { activationRequestURLs } from '../../utils/consts';
 import SearchInput from '../Search/SearchInput';
 import AllServicesDropdown from '../AllServicesDropdown/AllServicesDropdown';

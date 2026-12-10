@@ -7,7 +7,7 @@ import { useAtom, useSetAtom } from 'jotai';
 import { useFlag } from '@unleash/proxy-client-react';
 import { Header } from '../components/Header/Header';
 import RedirectBanner from '../components/Stratosphere/RedirectBanner';
-import LoadingFallback from '../utils/loading-fallback';
+import { getContentLoadingFallback } from '../utils/app-loading-fallbacks';
 import ErrorComponent from '../components/ErrorComponents/DefaultErrorComponent';
 import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
@@ -16,8 +16,6 @@ import DrawerPanel from '../components/NotificationsDrawer/DrawerPanelContent';
 import useLightwellRouteSetup from '../hooks/useLightwellRouteSetup';
 import Breadcrumbs from '../components/Breadcrumbs/Breadcrumbs';
 import LightwellNavigation from '../components/Navigation/LightwellNavigation';
-import { withHorizontalSubnav } from './layoutUtils';
-import './Lightwell.scss';
 
 const LIGHTWELL_EXPERIENCE_REMOTE = {
   scope: 'lightwellExperience',
@@ -86,7 +84,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
         isPlain
         sidebar={null}
         onPageResize={null}
-        masthead={withHorizontalSubnav(
+        masthead={
           <Masthead className="chr-c-masthead" display={{ default: 'inline' }}>
             <Header
               breadcrumbsProps={{ hideNav: true }}
@@ -101,15 +99,17 @@ const Lightwell = ({ Footer }: LightwellProps) => {
                 },
               }}
             />
-          </Masthead>,
-          <LightwellNavigation />
-        )}
+          </Masthead>
+        }
         {...(isDrawerEnabled && {
           onNotificationDrawerExpand: focusDrawer,
           notificationDrawer: <DrawerPanel ref={drawerPanelRef} toggleDrawer={toggleDrawer} />,
           isNotificationDrawerExpanded: isNotificationsDrawerExpanded,
         })}
       >
+        <div className="chr-c-page-subnav">
+          <LightwellNavigation />
+        </div>
         <ToolbarGroup className="chr-c-breadcrumbs__group">
           <Breadcrumbs />
         </ToolbarGroup>
@@ -119,7 +119,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
           module={LIGHTWELL_EXPERIENCE_REMOTE.module}
           appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
           ErrorComponent={<ErrorComponent />}
-          fallback={LoadingFallback}
+          fallback={getContentLoadingFallback()}
         />
       </Page>
       {Footer}

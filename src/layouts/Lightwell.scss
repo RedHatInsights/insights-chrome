@@ -1,3 +1,6 @@
+// Imported eagerly from src/styles/eager.ts so the layout is styled on first paint
+// (the layout itself is lazy). Scoped to Lightwell classes, so other apps are unaffected.
+
 #chrome-app-render-root.chr-m-footer-after-page {
   display: flex;
   flex-direction: column;
@@ -18,4 +21,81 @@
     // Prevent subgrid — keep inline masthead layout
     --pf-v6-c-masthead--m-display-inline--GridTemplateColumns: min-content 1fr;
   }
+}
+
+// Mirrors the remote's patternfly-base-overrides.css so first paint matches its
+// final layout; older remotes resolve to the same values.
+.pf-v6-c-page.chr-c-page--lightwell {
+  --lw-base--page--inline-padding: var(--pf-t--global--spacer--lg);
+  --lw-base--page--block-padding: var(--pf-t--global--spacer--lg);
+
+  @media (min-width: 48rem) {
+    --lw-base--page--inline-padding: var(--pf-t--global--spacer--2xl);
+    --lw-base--page--block-padding: var(--pf-t--global--spacer--xl);
+  }
+
+  .pf-v6-c-page__main-container {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    margin: 0;
+    padding-inline: var(--lw-base--page--inline-padding);
+    padding-block: var(--lw-base--page--block-padding);
+    background-color: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-radius: 0;
+    border: none;
+    --pf-v6-c-page__main-container--MaxHeight: none;
+  }
+
+  .pf-v6-c-page__drawer {
+    flex: 1;
+    max-width: 138rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .pf-v6-c-page__main,
+  .pf-v6-c-page__main-container,
+  .pf-v6-c-page__drawer {
+    outline: none;
+  }
+
+  .pf-v6-c-page__main,
+  .pf-v6-c-page__main-container {
+    overflow-x: unset;
+    overflow-y: unset;
+  }
+
+  .pf-v6-c-page__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pf-t--global--spacer--lg);
+  }
+
+  .pf-v6-c-page__main-section {
+    margin: 0;
+    padding: 0;
+  }
+
+  // No search field in the Lightwell masthead, so the All services toggle does not
+  // need its search-overlap margin (the remote applies this after loading).
+  .chr-c-link-service-toggle {
+    margin-right: 0;
+  }
+
+  // Matches the inset the remote applies to the subnav after loading.
+  .chr-c-page-subnav {
+    padding-inline: var(--pf-t--global--spacer--sm);
+  }
+
+  // Breadcrumb spacing: centered row with no block padding. Done through
+  // variables so no PF utility or !important override is needed.
+  --chr-c-breadcrumbs--align-items: center;
+  --chr-c-breadcrumbs--min-block-size: 2.0625rem;
+  --chr-c-breadcrumbs--row-padding-block-start: 0;
+  --chr-c-breadcrumbs--row-padding-inline-end: var(--pf-t--global--spacer--md);
+  --chr-c-breadcrumbs--list-padding-block-start: 0;
+  --chr-c-breadcrumbs--item-padding-block-end: 0;
 }
