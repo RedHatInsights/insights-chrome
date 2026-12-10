@@ -19,10 +19,8 @@ const useTabName = () => {
   const parent = pages[pages.length - 2]?.title;
   // Only overlay a module title already used by a page breadcrumb. Do not
   // introduce a title fallback while navigation loads or for routes without it.
-  const pageTitle =
-    page && parent === undefined && activeModule && modules[activeModule]?.defaultDocumentTitle === page
-      ? localizeModuleTitle(page, activeModule, feoMessages)
-      : page;
+  const breadcrumbShowsModuleTitle = !!page && parent === undefined && !!activeModule && modules[activeModule]?.defaultDocumentTitle === page;
+  const pageTitle = breadcrumbShowsModuleTitle ? localizeModuleTitle(page, activeModule, feoMessages) : page;
 
   useEffect(() => {
     if (bundleTitle === undefined || (parent === undefined && !pageTitle.trim())) {

@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 import { Orama, components, create, getByID, insert } from '@orama/orama';
-import type { SearchDataType, SearchEntry } from '@redhat-cloud-services/types';
+import type { ResultItem, SearchDataType, SearchEntry } from '@redhat-cloud-services/types';
 
 import { getChromeStaticPathname } from '../../utils/common';
 import axios, { AxiosResponse } from 'axios';
@@ -198,6 +198,20 @@ export const entrySchema = {
   isExternal: 'boolean',
 } as const;
 
+export type SearchResultItem = ResultItem & { isExternal?: boolean };
+
+// Locale rebuilds must not reuse result objects from an earlier index.
+const resultCaches = new WeakMap<Orama<typeof entrySchema>, Record<string, SearchResultItem[]>>();
+export const getLocalQueryCache = (db: Orama<typeof entrySchema>) => {
+  let cache = resultCaches.get(db);
+  if (!cache) {
+    cache = {};
+    resultCaches.set(db, cache);
+  }
+  return cache;
+};
+const invalidateLocalQueryCache = (db: Orama<typeof entrySchema>) => resultCaches.delete(db);
+
 // Translated entries share the index with English ones; see searchTokenizer.
 export function createSearchDb() {
   return create({ schema: entrySchema, components: { tokenizer: createSearchTokenizer() } });
@@ -240,12 +254,12 @@ const registeredSearchEntriesAtom = atom(() => new Map<string, SearchEntry>());
 export const insertSearchEntryAtom = atom(null, async (get, _set, entry: SearchEntry) => {
   const snapshot = { ...entry, altTitle: entry.altTitle?.slice() };
   const document = validateSearchEntry(snapshot);
-  if (!document) return undefined;
+  if (!document) return;
   const entries = get(registeredSearchEntriesAtom);
   if (!entries.has(snapshot.id)) entries.set(snapshot.id, snapshot);
   const db = await get(asyncLocalOrama);
   if (!getByID(db, snapshot.id)) await insert(db, document);
-  return db;
+  invalidateLocalQueryCache(db);
 });
 
 export const asyncLocalOrama = atom(async (get) => {
@@ -258,7 +272,8 @@ export const asyncLocalOrama = atom(async (get) => {
   await Promise.all([
     ...entries.map((entry) => {
       if (!entry.feoGenerated) return insertEntry(db, entry);
-      return insertEntry(db, localizeSearchEntry(entry, entry.pathname.startsWith('/') ? getUrl('bundle', entry.pathname) : undefined, messages));
+      const bundleId = entry.pathname.startsWith('/') ? getUrl('bundle', entry.pathname) : undefined;
+      return insertEntry(db, localizeSearchEntry(entry, bundleId, messages));
     }),
     ...[...registered.values()].filter(({ id }) => !baseIds.has(id)).map((entry) => insertEntry(db, entry)),
   ]);

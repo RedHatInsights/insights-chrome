@@ -53,12 +53,18 @@ export function localizeNavItem(item: NavItem, messages: FeoMessages): NavItem {
   };
 }
 
-export function localizeBundles<T extends { id?: string; title?: string; navItems: NavItem[] }>(bundles: T[], messages: FeoMessages): T[] {
-  if (!Object.keys(messages).length) return bundles;
-  return bundles.map((bundle) => ({
+type LocalizableBundle = { id?: string; title?: string; navItems: NavItem[] };
+
+export function localizeBundle<T extends LocalizableBundle>(bundle: T, messages: FeoMessages): T {
+  return {
     ...overlayText(bundle, bundle.id ? keys.bundle(bundle.id) : undefined, ['title', 'description'], messages),
     navItems: bundle.navItems.map((item) => localizeNavItem(item, messages)),
-  }));
+  };
+}
+
+export function localizeBundles<T extends LocalizableBundle>(bundles: T[], messages: FeoMessages): T[] {
+  if (!Object.keys(messages).length) return bundles;
+  return bundles.map((bundle) => localizeBundle(bundle, messages));
 }
 
 function localizeTile(tile: AllServicesLink, messages: FeoMessages): AllServicesLink {
@@ -87,20 +93,21 @@ export const aliasSlug = (alias: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-export function localizeSearchEntry(entry: SearchEntry, bundleId: string | undefined, messages: FeoMessages): SearchEntry {
-  const prefix = keys.search(entry.id);
-  const translated = overlayText(entry, prefix, ['title', 'description'], messages);
-  const aliases = (entry.altTitle ?? []).map((alias) => {
+function localizeAliases(entry: SearchEntry, prefix: string, messages: FeoMessages): string[] {
+  return (entry.altTitle ?? []).map((alias) => {
     const slug = aliasSlug(alias);
     return slug ? overlayField(alias, `${prefix}.alt_title.${slug}`, messages) : alias;
   });
-  const textChanged = translated !== entry || aliases.some((alias, i) => alias !== entry.altTitle?.[i]);
+}
+
+export function localizeSearchEntry(entry: SearchEntry, bundleId: string | undefined, messages: FeoMessages): SearchEntry {
+  const prefix = keys.search(entry.id);
+  const translated = overlayText(entry, prefix, ['title', 'description'], messages);
+  const aliases = localizeAliases(entry, prefix, messages);
+  const searchTextChanged = translated !== entry || aliases.some((alias, i) => alias !== entry.altTitle?.[i]);
   const bundleTitle = bundleId ? localizeBundleTitle(entry.bundleTitle, bundleId, messages) : entry.bundleTitle;
-  if (!textChanged && bundleTitle === entry.bundleTitle) return entry;
-  return {
-    ...translated,
-    bundleTitle,
-    // Preserve the exact English index when no search text was translated.
-    altTitle: textChanged ? [...new Set([...aliases, ...(entry.altTitle ?? []), entry.title, entry.description])] : entry.altTitle,
-  };
+  if (!searchTextChanged && bundleTitle === entry.bundleTitle) return entry;
+  // Preserve the exact English index when no search text was translated.
+  const mergedIndexTerms = searchTextChanged ? [...new Set([...aliases, ...(entry.altTitle ?? []), entry.title, entry.description])] : entry.altTitle;
+  return { ...translated, bundleTitle, altTitle: mergedIndexTerms };
 }

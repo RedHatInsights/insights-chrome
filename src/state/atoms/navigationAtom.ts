@@ -2,7 +2,7 @@ import { atom } from 'jotai';
 import { NavItem, Navigation } from '../../@types/types.d';
 import { highlightItems, levelArray } from '../../utils/common';
 import { feoMessagesAtom } from './feoLocaleAtom';
-import { localizeBundles } from '../../utils/feoLocalization';
+import { localizeBundle } from '../../utils/feoLocalization';
 
 export type InternalNavigation = {
   [key: string]: Navigation;
@@ -25,7 +25,7 @@ export const localizedNavigationAtom = atom((get): InternalNavigation => {
   const messages = get(feoMessagesAtom);
   if (!Object.keys(messages).length) return navigation;
   return Object.fromEntries(
-    Object.entries(navigation).map(([segment, schema]) => [segment, localizeBundles([{ ...schema, id: schema.id ?? segment }], messages)[0]])
+    Object.entries(navigation).map(([segment, schema]) => [segment, localizeBundle({ ...schema, id: schema.id ?? segment }, messages)])
   );
 });
 export const setNavigationSegmentAtom = atom(null, (_get, set, { segment, schema, pathname, shouldMerge }: SetSegmentPayload) => {

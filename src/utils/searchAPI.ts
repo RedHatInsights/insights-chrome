@@ -1,4 +1,4 @@
-import { invalidateLocalQueryCache, localQuery } from './localSearch';
+import { localQuery } from './localSearch';
 import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
 import type { ChromeSearchAPI, SearchDataType, SearchEntry } from '@redhat-cloud-services/types';
 import { asyncLocalOrama, insertSearchEntryAtom } from '../state/atoms/localSearchAtom';
@@ -12,8 +12,7 @@ export const searchAPI: ChromeSearchAPI = {
 
   async insert(data: SearchEntry): Promise<void> {
     try {
-      const db = await chromeStore.set(insertSearchEntryAtom, data);
-      if (db) invalidateLocalQueryCache(db);
+      await chromeStore.set(insertSearchEntryAtom, data);
     } catch (error) {
       console.warn('Insert not available:', error);
     }

@@ -1,6 +1,6 @@
 import { Orama, search } from '@orama/orama';
 import { ReleaseEnv, ResultItem, SearchDataType } from '@redhat-cloud-services/types/index.js';
-import { SearchPermissions, SearchPermissionsCache, entrySchema } from '../state/atoms/localSearchAtom';
+import { SearchPermissions, SearchPermissionsCache, SearchResultItem, entrySchema, getLocalQueryCache } from '../state/atoms/localSearchAtom';
 import { evaluateVisibility } from './isNavItemVisible';
 import { Match as FuzzySearchMatch, fuzzySearch, minimumDistanceMatches } from './levenshtein-search';
 import sanitizeHtml from 'sanitize-html';
@@ -15,10 +15,6 @@ const matchCache: {
   title: {},
   description: {},
 };
-
-// Locale rebuilds must not reuse result objects from an earlier index.
-const resultCaches = new WeakMap<Orama<typeof entrySchema>, Record<string, SearchResultItem[]>>();
-export const invalidateLocalQueryCache = (db: Orama<typeof entrySchema>) => resultCaches.delete(db);
 
 // merge overlapping marks into smaller sets
 // example: start: 1, end: 5, start: 3, end: 7 => start: 1, end: 7
@@ -120,7 +116,7 @@ async function checkResultPermissions(id: string, env: ReleaseEnv = ReleaseEnv.S
   return { hidden, failed };
 }
 
-export type SearchResultItem = ResultItem & { isExternal?: boolean };
+export type { SearchResultItem } from '../state/atoms/localSearchAtom';
 
 export const localQuery = async (
   db: Orama<typeof entrySchema>,
@@ -129,11 +125,7 @@ export const localQuery = async (
   mode: SearchDataType | string = 'services'
 ): Promise<SearchResultItem[]> => {
   try {
-    let resultCache = resultCaches.get(db);
-    if (!resultCache) {
-      resultCache = {};
-      resultCaches.set(db, resultCache);
-    }
+    const resultCache = getLocalQueryCache(db);
     const cacheKey = `${env}-${term}-${mode}`;
     let results: SearchResultItem[] | undefined = resultCache[cacheKey];
     if (results) {
