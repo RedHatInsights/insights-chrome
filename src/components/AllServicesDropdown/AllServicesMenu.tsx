@@ -10,6 +10,8 @@ import { Title } from '@patternfly/react-core/dist/dynamic/components/Title';
 import StarIcon from '@patternfly/react-icons/dist/dynamic/icons/star-icon';
 import { useAtomValue } from 'jotai';
 import classNames from 'classnames';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 import type { AllServicesSection } from '../AllServices/allServicesLinks';
 import FavoriteServicesGallery from '../FavoriteServices/ServicesGallery';
@@ -29,6 +31,7 @@ export type AllServicesMenuProps = {
 };
 
 const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedServices }: AllServicesMenuProps) => {
+  const intl = useIntl();
   const [activeTabKey, setActiveTabKey] = React.useState<string | number>(FAVORITE_TAB_ID);
   const [isExpanded, setIsExpanded] = React.useState<boolean>(false);
   const [selectedService, setSelectedService] = React.useState<AllServicesSection>(linkSections[0]);
@@ -81,7 +84,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
           <Panel variant="raised" isGlass className="pf-v6-u-p-0 chr-c-panel-services-nav" ref={panelRef}>
             <PanelMain>
               <Sidebar hasBorder>
-                <SidebarPanel backgroundVariant="secondary" tabIndex={0} role="region" aria-label="Service categories">
+                <SidebarPanel backgroundVariant="secondary" tabIndex={0} role="region" aria-label={intl.formatMessage(messages.serviceCategories)}>
                   <AllServicesTabs
                     activeTabKey={activeTabKey}
                     handleTabClick={handleTabClick}
@@ -90,7 +93,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                     linkSections={linkSections}
                     tabContentRef={tabContentRef}
                     onTabClick={onTabClick}
-                    activeTabTitle={activeTabKey === FAVORITE_TAB_ID ? 'Favorites' : selectedService.title}
+                    activeTabTitle={activeTabKey === FAVORITE_TAB_ID ? intl.formatMessage(messages.favoritesCategory) : selectedService.title}
                     setIsExpanded={setIsExpanded}
                   />
                 </SidebarPanel>
@@ -100,7 +103,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                       <Title headingLevel="h3">
                         {activeTabKey === FAVORITE_TAB_ID ? (
                           <>
-                            <StarIcon /> My Favorite services
+                            <StarIcon /> {intl.formatMessage(messages.myFavoriteServicesMenu)}
                           </>
                         ) : (
                           <>{selectedService.title}</>
@@ -108,7 +111,13 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                       </Title>
                     </SplitItem>
                     <SplitItem>
-                      <Button className="pf-v6-u-mr-sm" icon={<TimesIcon />} variant="plain" aria-label="Close menu" onClick={() => setIsOpen(!isOpen)} />
+                      <Button
+                        className="pf-v6-u-mr-sm"
+                        icon={<TimesIcon />}
+                        variant="plain"
+                        aria-label={intl.formatMessage(messages.closeServicesMenu)}
+                        onClick={() => setIsOpen(!isOpen)}
+                      />
                     </SplitItem>
                   </Split>
                   <Divider />
@@ -116,7 +125,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                     eventKey={activeTabKey}
                     id={TAB_CONTENT_ID}
                     ref={tabContentRef}
-                    aria-label={activeTabKey === FAVORITE_TAB_ID ? 'My Favorite services' : selectedService?.description}
+                    aria-label={activeTabKey === FAVORITE_TAB_ID ? intl.formatMessage(messages.myFavoriteServicesMenu) : selectedService?.description}
                   >
                     {activeTabKey === FAVORITE_TAB_ID ? (
                       <Fragment>

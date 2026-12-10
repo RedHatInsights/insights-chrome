@@ -11,10 +11,13 @@ import { FAVORITE_TAB_ID, TAB_CONTENT_ID } from './common';
 import type { AllServicesSection as AllServicesSectionType } from '../AllServices/allServicesLinks';
 import { Content, ContentVariants } from '@patternfly/react-core/dist/dynamic/components/Content';
 import { Link } from 'react-router-dom';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import './AllServicesTabs.scss';
 import PlatformServiceslinks from './PlatformServicesLinks';
 import LightwellServicesLink from './LightwellServicesLink';
 import { isPreviewAtom } from '../../state/atoms/releaseAtom';
+import { ITLess } from '../../utils/common';
 
 export type AllServicesTabsProps = {
   activeTabKey: string | number;
@@ -72,6 +75,7 @@ const AllServicesTabs = ({
   activeTabTitle,
   setIsExpanded,
 }: AllServicesTabsProps) => {
+  const intl = useIntl();
   return (
     <Tabs
       inset={{
@@ -92,28 +96,35 @@ const AllServicesTabs = ({
       ouiaId={'all-services-tabs'}
     >
       <Content className="pf-v6-u-pl-lg pf-v6-u-pr-0 pf-v6-u-pt-sm pf-v6-u-mb-md" component={ContentVariants.small}>
-        Platforms
+        {intl.formatMessage(messages.platformsCategory)}
       </Content>
       <PlatformServiceslinks />
-      <Divider className="pf-v6-u-mt-md" />
-      <Content className="pf-v6-u-pl-lg pf-v6-u-pr-0 pf-v6-u-pt-lg pf-v6-u-mb-md" component={ContentVariants.small}>
-        Lightwell
-      </Content>
-      <LightwellServicesLink />
+      {!ITLess() && (
+        <>
+          <Divider className="pf-v6-u-mt-md" />
+          <Content className="pf-v6-u-pl-lg pf-v6-u-pr-0 pf-v6-u-pt-lg pf-v6-u-mb-md" component={ContentVariants.small}>
+            {intl.formatMessage(messages.lightwellProductName)}
+          </Content>
+          <LightwellServicesLink />
+        </>
+      )}
       <>
         <Divider className="pf-v6-u-mt-md" />
         <Content className="pf-v6-u-pl-lg pf-v6-u-pr-0 pf-v6-u-pt-lg pf-v6-u-mb-sm pf-v6-u-pb-xs" component={ContentVariants.small}>
-          Services{' '}
-          <Link
-            to="/allservices"
-            className="pf-v6-u-font-size-xs pf-v6-u-p-md pf-v5-u-pl-sm chr-m-plain"
-            data-ouia-component-id="View all link"
-            onClick={() => {
-              setIsExpanded(false);
-            }}
-          >
-            View all services
-          </Link>
+          {intl.formatMessage(messages.servicesCategoryWithLink, {
+            AllServicesLink: (chunks) => (
+              <Link
+                to="/allservices"
+                className="pf-v6-u-font-size-xs pf-v6-u-p-md pf-v5-u-pl-sm chr-m-plain"
+                data-ouia-component-id="View all link"
+                onClick={() => {
+                  setIsExpanded(false);
+                }}
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
         </Content>
         <TabWrapper
           ouiaId="AllServices-favorites-Tab"
@@ -123,7 +134,7 @@ const AllServicesTabs = ({
           eventKey={FAVORITE_TAB_ID}
           title={
             <TabTitleText className="pf-v6-u-text-color-regular">
-              My Favorite services
+              {intl.formatMessage(messages.myFavoriteServicesMenu)}
               <Icon className="chr-c-icon-service-tab pf-v6-u-ml-sm" status="warning" isInline>
                 <StarIcon />
               </Icon>

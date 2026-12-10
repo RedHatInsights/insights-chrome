@@ -89,6 +89,7 @@ export const GlobalFilterDropdown: React.FunctionComponent<GlobalFilterDropdownP
    * We are unable to test it in any local development environment
    * */
   const hotjarEventEmitter = typeof window.hj === 'function' ? window.hj : () => undefined;
+  const trackBulkTagAction = () => hotjarEventEmitter('event', 'global_filter_bulk_action');
   const registeredWith = useAtomValue(globalFilterScopeAtom);
   const auth = useContext(ChromeAuthContext);
   const intl = useIntl();
@@ -125,7 +126,7 @@ export const GlobalFilterDropdown: React.FunctionComponent<GlobalFilterDropdownP
                 {chips.map(({ category, chips }, key) => (
                   <ChipGroup
                     key={key}
-                    categoryName={category}
+                    categoryName={category === 'Workloads' ? intl.formatMessage(messages.globalFilterWorkloads) : category}
                     className={classNames({
                       'chr-c-chip': category === 'Workloads',
                     })}
@@ -173,7 +174,7 @@ export const GlobalFilterDropdown: React.FunctionComponent<GlobalFilterDropdownP
                 search: filterTagsBy,
               });
             }
-            hotjarEventEmitter('event', 'global_filter_bulk_action');
+            trackBulkTagAction();
             setIsOpen(false);
           }}
           onApplyTags={(selected: CommonSelectedTag[]) => {
