@@ -18,7 +18,7 @@ import ChromeLink from '../ChromeLink';
 import SearchTitle from './SearchTitle';
 import SearchDescription from './SearchDescription';
 import { useAtomValue } from 'jotai';
-import { asyncLocalOrama } from '../../state/atoms/localSearchAtom';
+import { asyncLocalOrama, localSearchIndexRevisionAtom } from '../../state/atoms/localSearchAtom';
 import { localQuery } from '../../utils/localSearch';
 import { isPreviewAtom } from '../../state/atoms/releaseAtom';
 import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
@@ -55,6 +55,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
   const { ready, analytics } = useSegment();
   const blockCloseEvent = useRef(false);
   const asyncLocalOramaData = useAtomValue(asyncLocalOrama);
+  const indexRevision = useAtomValue(localSearchIndexRevisionAtom);
 
   const closeMenu = useCallback(() => {
     setIsOpen(false);
@@ -195,7 +196,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
     return () => {
       cancelled = true;
     };
-  }, [asyncLocalOramaData, searchValue, isPreview]);
+  }, [asyncLocalOramaData, indexRevision, searchValue, isPreview]);
 
   const handleChange: SearchInputProps['onChange'] = (_e, value) => {
     setSearchValue(value);

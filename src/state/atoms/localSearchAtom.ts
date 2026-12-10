@@ -251,15 +251,18 @@ export function insertEntry(db: Orama<typeof entrySchema>, entry: SearchEntry) {
 // This per-store registry is deliberately non-reactive. Remote inserts mutate
 // the live index; only future locale builds replay the retained entries.
 const registeredSearchEntriesAtom = atom(() => new Map<string, SearchEntry>());
-export const insertSearchEntryAtom = atom(null, async (get, _set, entry: SearchEntry) => {
+export const localSearchIndexRevisionAtom = atom(0);
+export const insertSearchEntryAtom = atom(null, async (get, set, entry: SearchEntry) => {
   const snapshot = { ...entry, altTitle: entry.altTitle?.slice() };
   const document = validateSearchEntry(snapshot);
   if (!document) return;
   const entries = get(registeredSearchEntriesAtom);
   if (!entries.has(snapshot.id)) entries.set(snapshot.id, snapshot);
   const db = await get(asyncLocalOrama);
-  if (!getByID(db, snapshot.id)) await insert(db, document);
+  if (getByID(db, snapshot.id)) return;
+  await insert(db, document);
   invalidateLocalQueryCache(db);
+  set(localSearchIndexRevisionAtom, (revision) => revision + 1);
 });
 
 export const asyncLocalOrama = atom(async (get) => {

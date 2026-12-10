@@ -1,8 +1,10 @@
 import React from 'react';
+import axios from 'axios';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { PrimitiveAtom, Provider, createStore } from 'jotai';
 import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
 import SearchInput from './SearchInput';
+import { insertSearchEntryAtom } from '../../state/atoms/localSearchAtom';
 import { SearchResultItem, localQuery } from '../../utils/localSearch';
 
 jest.mock('../../analytics/useSegment', () => ({ useSegment: () => ({ ready: false }) }));
@@ -14,11 +16,12 @@ jest.mock('../ChromeLink', () => ({
   __esModule: true,
   default: (props: React.ComponentProps<'a'>) => <a {...props} />,
 }));
-// Index contents have atom and browser coverage. Distinct tokens isolate the
-// component's query lifecycle without rebuilding Orama in these tests.
+// Distinct tokens isolate the query lifecycle tests. The insert test uses the
+// same live database as the real write atom.
 jest.mock('../../state/atoms/localSearchAtom', () => {
-  const { atom } = jest.requireActual('jotai');
-  return { asyncLocalOrama: atom({}) };
+  const { atom } = jest.requireActual<typeof import('jotai')>('jotai');
+  const actual = jest.requireActual<typeof import('../../state/atoms/localSearchAtom')>('../../state/atoms/localSearchAtom');
+  return { ...actual, asyncLocalOrama: atom({}) };
 });
 const { asyncLocalOrama: indexAtom } = jest.requireMock<{ asyncLocalOrama: PrimitiveAtom<object> }>('../../state/atoms/localSearchAtom');
 
@@ -26,9 +29,9 @@ const englishResult: SearchResultItem = { id: 'users', title: 'Users', descripti
 const frenchResult: SearchResultItem = { ...englishResult, title: 'Utilisateurs', description: 'Gérer les utilisateurs' };
 
 beforeEach(() => jest.mocked(localQuery).mockReset());
+afterEach(() => jest.restoreAllMocks());
 
-function mountSearch() {
-  const store = createStore();
+function mountSearch(store = createStore()) {
   const index = store.get(indexAtom);
   const view = render(
     <Provider store={store}>
@@ -68,6 +71,35 @@ it('reruns an open query for a new locale index and ignores the late previous-in
   expect(localQuery).toHaveBeenLastCalledWith(englishIndex, 'People', ReleaseEnv.STABLE, 'services');
   expect(localQuery).toHaveBeenCalledTimes(3);
   expect(screen.getByRole('menuitem', { name: /Users/ })).toHaveAttribute('href', englishResult.pathname);
+});
+
+it('shows a newly inserted service without changing the open query', async () => {
+  jest.spyOn(axios, 'get').mockImplementation(async (url) => ({
+    data: String(url).endsWith('/search-index-generated.json') ? [{ id: 'users', href: '/iam/users', title: 'Users' }] : [],
+  }));
+  const actual = jest.requireActual<typeof import('../../utils/localSearch')>('../../utils/localSearch');
+  jest.mocked(localQuery).mockImplementation(actual.localQuery);
+  const { asyncLocalOrama } = jest.requireActual<typeof import('../../state/atoms/localSearchAtom')>('../../state/atoms/localSearchAtom');
+  const store = createStore();
+  store.set(indexAtom, await store.get(asyncLocalOrama));
+  const { input } = mountSearch(store);
+  fireEvent.change(input, { target: { value: 'Users' } });
+  expect(await screen.findByRole('menuitem', { name: /Users/ })).toHaveAttribute('href', '/iam/users');
+
+  await act(() =>
+    store.set(insertSearchEntryAtom, {
+      id: 'external-users',
+      title: 'External Users',
+      description: 'Manage partner access',
+      pathname: '/iam/external-users',
+      uri: '/iam/external-users',
+      bundleTitle: 'IAM',
+      type: 'services',
+    })
+  );
+
+  expect(await screen.findByRole('menuitem', { name: /External Users/ })).toHaveAttribute('href', '/iam/external-users');
+  expect(input).toHaveValue('Users');
 });
 
 it('clears results without querying the empty term or allowing an obsolete query to repopulate them', async () => {

@@ -9,7 +9,7 @@ import { localQuery } from '../../utils/localSearch';
 import messages from '../../../testdata/feo-localization/messages.fr.json';
 import locales from '../../../testdata/feo-localization/locales.json';
 import { faker } from '@faker-js/faker';
-import { asyncLocalOrama, entrySchema, insertEntry, insertSearchEntryAtom, loadGeneratedSearchIndex } from './localSearchAtom';
+import { asyncLocalOrama, entrySchema, insertEntry, insertSearchEntryAtom, loadGeneratedSearchIndex, localSearchIndexRevisionAtom } from './localSearchAtom';
 import { CACHE_SCHEMA_VERSION } from '../../utils/cacheFetch';
 import { CONFIG_SOURCES, resetConfigCacheStatus } from '../../utils/configCacheStatus';
 
@@ -188,7 +188,9 @@ describe('localized search index', () => {
     entry.title = 'Later caller mutation';
     entry.altTitle.push('Later alias');
     // Duplicate IDs retain the first accepted record, not the caller's edits.
+    const revision = store.get(localSearchIndexRevisionAtom);
     await store.set(insertSearchEntryAtom, entry);
+    expect(store.get(localSearchIndexRevisionAtom)).toBe(revision);
     const assertRecords = (db: Orama<typeof entrySchema>) => {
       expect(getByID(db, 'remote-a')).toMatchObject({ title: 'Remote A', pathname: '/remote/a', altTitle: ['Alias A'] });
       expect(getByID(db, 'remote-b')).toMatchObject({ title: 'Remote B', pathname: '/remote/b', altTitle: ['Alias B'] });
@@ -213,8 +215,10 @@ describe('localized search index', () => {
       bundleTitle: 'Remote',
       type: 'services' as const,
     };
+    const revision = store.get(localSearchIndexRevisionAtom);
     await expect(store.set(insertSearchEntryAtom, entry)).rejects.toThrow('Search entry requires a nonempty string id and string pathname');
     expect(count(db)).toBe(before);
+    expect(store.get(localSearchIndexRevisionAtom)).toBe(revision);
   });
 
   it('inserts remote entries without rebuilding or suspending and retains them through locale changes', async () => {
@@ -235,6 +239,7 @@ describe('localized search index', () => {
       });
       expect(store.get(asyncLocalOrama)).toBe(initialPromise);
       expect(getByID(initialDB, `remote-${i}`)?.title).toBe(`Remote ${i}`);
+      expect(store.get(localSearchIndexRevisionAtom)).toBe(i + 1);
     }
     store.set(languageAtom, 'fr');
     await waitFor(() => expect(store.get(feoMessagesAtom)).toEqual(messages));
