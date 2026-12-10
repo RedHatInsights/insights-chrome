@@ -24,6 +24,8 @@ import { isPreviewAtom } from '../../state/atoms/releaseAtom';
 import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
 import type { SearchItem } from './SearchTypes';
 import SearchFeedback, { SearchFeedbackType } from './SearchFeedback';
+import { formatBundleTitle } from './bundleTitle';
+import { applySearchIconAnalytics, getSearchResultAnalyticsAttributes } from './searchAnalytics';
 
 export type SearchInputprops = {
   isExpanded?: boolean;
@@ -54,6 +56,8 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
   const isPreview = useAtomValue(isPreviewAtom);
   const { ready, analytics } = useSegment();
   const blockCloseEvent = useRef(false);
+  // incremented on every query/clear so replies from superseded requests are dropped
+  const requestId = useRef(0);
   const asyncLocalOramaData = useAtomValue(asyncLocalOrama);
 
   const closeMenu = useCallback(() => {
@@ -184,7 +188,12 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
   const handleChange: SearchInputProps['onChange'] = async (_e, value) => {
     setSearchValue(value);
     setIsFetching(true);
+    const id = ++requestId.current;
     const results = await localQuery(asyncLocalOramaData, value, isPreview ? ReleaseEnv.PREVIEW : ReleaseEnv.STABLE, 'services');
+    if (id !== requestId.current) {
+      // a newer query was issued or the input was cleared while this one was in flight
+      return;
+    }
     setSearchItems(results ?? []);
     if (isMounted.current) {
       setIsFetching(false);
@@ -196,18 +205,35 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
 
   const [isExpanded, setIsExpanded] = React.useState(false);
 
-  const onToggleExpand = (_event: React.SyntheticEvent<HTMLButtonElement>, isExpanded: boolean) => {
-    setIsExpanded(!isExpanded);
+  // Drops any in-flight reply and clears both the term and its results together,
+  // so results are never rendered (or tagged for analytics) without the query that produced them.
+  const resetSearch = () => {
+    requestId.current++;
+    setIsFetching(false);
     setSearchValue('');
+    setSearchItems([]);
   };
 
-  const willExpand = () => {
-    const expanded = isExpanded || searchValue !== '';
-    if (expanded !== isExpanded) {
-      setIsExpanded(expanded);
-    }
-    return expanded;
+  const onToggleExpand = (_event: React.SyntheticEvent<HTMLButtonElement>, isExpanded: boolean) => {
+    resetSearch();
+    setIsExpanded(!isExpanded);
   };
+
+  // single source of truth for both the PF expanded state and the search icon analytics tags
+  const isInputExpanded = isExpanded || searchValue !== '';
+
+  const willExpand = () => {
+    if (isInputExpanded !== isExpanded) {
+      setIsExpanded(isInputExpanded);
+    }
+    return isInputExpanded;
+  };
+
+  // Tag the search icon for the Red Hat-wide Site Search dashboard (RHCLOUD-52405).
+  // PF re-mounts the toggle when switching between collapsed and expanded layouts.
+  useEffect(() => {
+    applySearchIconAnalytics(containerRef.current, isInputExpanded);
+  }, [isInputExpanded]);
 
   const toggle = (
     <PFSearchInput
@@ -215,8 +241,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
       value={searchValue}
       onChange={handleChange}
       onClear={(ev) => {
-        setSearchValue('');
-        setSearchItems([]);
+        resetSearch();
         ev.stopPropagation();
         setIsOpen(false);
         onStateChange(false);
@@ -264,9 +289,9 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                       onKeyDown={onResultKeyDown}
                       key={item.id}
                       className="pf-v6-u-mb-xs"
-                      component={(props) => <ChromeLink {...props} href={item.pathname} />}
+                      component={(props) => <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchValue, item)} href={item.pathname} />}
                     >
-                      <SearchTitle title={item.title} bundleTitle={item.bundleTitle.replace(/(\[|\])/gm, '')} className="pf-v6-u-mb-xs" />
+                      <SearchTitle title={item.title} bundleTitle={formatBundleTitle(item.bundleTitle)} className="pf-v6-u-mb-xs" />
                       <SearchDescription description={item.description} />
                     </MenuItem>
                   ))}
@@ -279,9 +304,11 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                       onKeyDown={onResultKeyDown}
                       key={item.id}
                       className="pf-v6-u-mb-xs"
-                      component={(props) => <ChromeLink {...props} href={item.pathname} isExternal />}
+                      component={(props) => (
+                        <ChromeLink {...props} {...getSearchResultAnalyticsAttributes(searchValue, item)} href={item.pathname} isExternal />
+                      )}
                     >
-                      <SearchTitle title={item.title} bundleTitle={item.bundleTitle.replace(/(\[|\])/gm, '')} className="pf-v6-u-mb-xs" isExternal />
+                      <SearchTitle title={item.title} bundleTitle={formatBundleTitle(item.bundleTitle)} className="pf-v6-u-mb-xs" isExternal />
                       <SearchDescription description={item.description} />
                     </MenuItem>
                   ))}
