@@ -127,9 +127,9 @@ const LightwellNavigation = (): React.JSX.Element | null => {
     );
   }
 
-  // Hide when only one item remains (no tabs needed)
+  // No tabs needed, but keep the reserved band so the page below stays put.
   if (visibleItems.length <= 1) {
-    return null;
+    return <div className="chr-c-lightwell-nav-spacer" aria-hidden="true" />;
   }
 
   const activeNav = getActiveLightwellNav(pathname);

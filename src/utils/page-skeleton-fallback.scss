@@ -38,6 +38,10 @@
     margin-top: var(--pf-t--global--spacer--lg);
   }
 
+  &__header .pf-v6-c-skeleton {
+    max-inline-size: 100%;
+  }
+
   &__description {
     margin-top: var(--pf-t--global--spacer--lg);
   }
