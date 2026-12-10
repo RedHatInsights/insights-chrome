@@ -14,9 +14,13 @@ const keys = {
   tile: (tile: AllServicesLink) => (tile.frontendRef && tile.id ? `tile.${tile.frontendRef}.${tile.section}.${tile.group}.${tile.id}` : undefined),
 };
 
-export function overlayField(english: string, key: string | undefined, messages: FeoMessages): string {
+function getTranslation(key: string | undefined, messages: FeoMessages): string | undefined {
   const translated = key && Object.hasOwn(messages, key) ? messages[key] : undefined;
-  return typeof translated === 'string' && translated.trim() ? translated : english;
+  return typeof translated === 'string' && translated.trim() ? translated : undefined;
+}
+
+export function overlayField(english: string, key: string | undefined, messages: FeoMessages): string {
+  return getTranslation(key, messages) ?? english;
 }
 
 // Only text fields are eligible. Catalogs must never change routes or permissions.
@@ -40,10 +44,10 @@ export function localizeModuleTitle(title: string, id: string, messages: FeoMess
 }
 
 export function localizeNavItem(item: NavItem, messages: FeoMessages): NavItem {
-  const localized = overlayText(item, item.i18nKey, ['title', 'product'], messages);
+  const title = getTranslation(item.i18nKey ? `${item.i18nKey}.title` : undefined, messages);
   return {
-    ...localized,
-    ...(localized.title !== item.title ? { sourceTitle: item.sourceTitle ?? item.title } : {}),
+    ...overlayText(item, item.i18nKey, ['product'], messages),
+    ...(title !== undefined ? { title, sourceTitle: item.sourceTitle ?? item.title, ignoreCase: true } : {}),
     ...(item.navItems ? { navItems: item.navItems.map((child) => localizeNavItem(child, messages)) } : {}),
     ...(item.routes ? { routes: item.routes.map((child) => localizeNavItem(child, messages)) } : {}),
   };

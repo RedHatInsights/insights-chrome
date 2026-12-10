@@ -48,6 +48,7 @@ export type AnyNavItemPermission = { [K in keyof VisibilityFunctions]: NavItemPe
  */
 export type NavItem = {
   i18nKey?: string;
+  ignoreCase?: boolean;
   product?: string;
   routes?: NavItem[];
   id?: string;

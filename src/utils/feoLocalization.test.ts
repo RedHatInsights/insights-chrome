@@ -17,7 +17,7 @@ describe('FEO locale overlays (operator shared fixtures)', () => {
 
   it('overlays a standalone stamped nav item but leaves legacy items and English source unchanged', () => {
     const stamped = { title: 'Users', href: '/iam/users', i18nKey: 'nav.rbac.iam.user-access.users' };
-    expect(localizeNavItem(stamped, messages)).toEqual({ ...stamped, title: 'Utilisateurs', sourceTitle: 'Users' });
+    expect(localizeNavItem(stamped, messages)).toEqual({ ...stamped, title: 'Utilisateurs', sourceTitle: 'Users', ignoreCase: true });
     const legacy = { title: 'Users', href: '/legacy' };
     expect(localizeNavItem(legacy, messages)).toEqual(legacy);
     expect(stamped.title).toBe('Users');
@@ -43,7 +43,7 @@ describe('FEO locale overlays (operator shared fixtures)', () => {
     expect(localized[0].title).toBe('Gestion des identités et des accès');
     expect(localized[0].description).toBe(snapshot[0].description);
     expect(localized[0].navItems[0].title).toBe('Utilisateurs');
-    expect(localized[0].navItems.at(-1)).toEqual({ ...duplicate, title: 'Autres utilisateurs', sourceTitle: 'Users' });
+    expect(localized[0].navItems.at(-1)).toEqual({ ...duplicate, title: 'Autres utilisateurs', sourceTitle: 'Users', ignoreCase: true });
     expect(localized[0].navItems[1].routes?.[1]).toMatchObject({ title: 'Rôles', product: 'Accès Red Hat', href: '/iam/user-access/roles' });
     expect(localized[0].navItems[2].navItems?.[0].title).toBe('Préférences');
     expect(localized[0].navItems[3].title).toBe('Espaces de travail');
