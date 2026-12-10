@@ -1,11 +1,16 @@
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { MemoryRouter, MemoryRouterProps } from 'react-router-dom';
 
 import notEntitledData from '../../../src/components/NotEntitledModal/notEntitledData';
 import NotEntitledModal from '../../../src/components/NotEntitledModal';
 
 const Wrapper: React.FC<MemoryRouterProps> = ({ children, ...rest }) => {
-  return <MemoryRouter {...rest}>{children}</MemoryRouter>;
+  return (
+    <MemoryRouter {...rest}>
+      <IntlProvider locale="en">{children}</IntlProvider>
+    </MemoryRouter>
+  );
 };
 
 describe('NonEntitledModal', () => {
@@ -49,9 +54,9 @@ describe('NonEntitledModal', () => {
         <NotEntitledModal />
       </Wrapper>
     );
-    cy.contains(notEntitledData[0].title).should('exist');
+    cy.contains('Get started with Red Hat Ansible Automation Platform').should('exist');
     cy.get(`[aria-label="Close"]`).click();
-    cy.contains(notEntitledData[0].title).should('not.exist');
+    cy.contains('Get started with Red Hat Ansible Automation Platform').should('not.exist');
   });
 
   it('should clode modal if "Not now" button is clicked', () => {
@@ -60,8 +65,8 @@ describe('NonEntitledModal', () => {
         <NotEntitledModal />
       </Wrapper>
     );
-    cy.contains(notEntitledData[0].title).should('exist');
+    cy.contains('Get started with Red Hat Ansible Automation Platform').should('exist');
     cy.contains('Not now').click();
-    cy.contains(notEntitledData[0].title).should('not.exist');
+    cy.contains('Get started with Red Hat Ansible Automation Platform').should('not.exist');
   });
 });

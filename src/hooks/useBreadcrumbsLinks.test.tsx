@@ -8,8 +8,7 @@ import { navigationAtom } from '../state/atoms/navigationAtom';
 import { Navigation, RouteDefinition } from '../@types/types';
 
 jest.mock('./useBundle', () => ({
-  __esModule: true,
-  default: () => ({ bundleId: 'insights', bundleTitle: 'RHEL' }),
+  ...jest.requireActual('./useBundle'),
   getUrl: () => 'insights',
 }));
 

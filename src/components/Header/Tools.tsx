@@ -39,37 +39,49 @@ import type { SettingsGroupConfig, ToolbarConfig } from './Header';
 import { useOrgOptIn } from '../../hooks/useOrgOptIn';
 import './Tools.scss';
 
-const InternalButton = () => (
-  <Button
-    icon={<RedhatIcon />}
-    variant="control"
-    aria-label="Go to internal tools"
-    widget-type="InternalButton"
-    className="chr-c-toolbar__button-internal pf-v6-u-align-items-center"
-    href={`${document.baseURI}internal`}
-    component="a"
-  />
-);
+const InternalButton = () => {
+  const intl = useIntl();
+  return (
+    <Button
+      icon={<RedhatIcon />}
+      variant="control"
+      aria-label={intl.formatMessage(messages.goToInternalTools)}
+      widget-type="InternalButton"
+      className="chr-c-toolbar__button-internal pf-v6-u-align-items-center"
+      href={`${document.baseURI}internal`}
+      component="a"
+    />
+  );
+};
 
 type ExpandedSettingsButtonProps = {
   settingsMenuDropdownGroups: SettingsToggleDropdownGroup[];
 };
 
-const ExpandedSettingsButton = ({ settingsMenuDropdownGroups }: ExpandedSettingsButtonProps) => (
-  <Tooltip aria="none" aria-live="polite" content={'Settings'} flipBehavior={['bottom']} className="tooltip-inner-settings-cy">
-    <SettingsToggle
-      key="Settings menu"
-      icon={() => <CogIcon />}
-      id="SettingsMenu"
-      ariaLabel="Settings menu"
-      ouiaId="chrome-settings"
-      hasToggleIndicator={null}
-      widget-type="SettingsMenu"
-      dropdownItems={settingsMenuDropdownGroups}
-      className="tooltip-button-settings-cy"
-    />
-  </Tooltip>
-);
+const ExpandedSettingsButton = ({ settingsMenuDropdownGroups }: ExpandedSettingsButtonProps) => {
+  const intl = useIntl();
+  return (
+    <Tooltip
+      aria="none"
+      aria-live="polite"
+      content={intl.formatMessage(messages.settingsTooltip)}
+      flipBehavior={['bottom']}
+      className="tooltip-inner-settings-cy"
+    >
+      <SettingsToggle
+        key="Settings menu"
+        icon={() => <CogIcon />}
+        id="SettingsMenu"
+        ariaLabel={intl.formatMessage(messages.settingsMenuLabel)}
+        ouiaId="chrome-settings"
+        hasToggleIndicator={null}
+        widget-type="SettingsMenu"
+        dropdownItems={settingsMenuDropdownGroups}
+        className="tooltip-button-settings-cy"
+      />
+    </Tooltip>
+  );
+};
 
 type NotificationBellProps = {
   isNotificationDrawerExpanded: boolean;
@@ -103,9 +115,11 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
   const isOrgAdmin = user?.identity?.user?.is_org_admin;
   const settingsPath = isITLessEnv ? `/settings/my-user-access` : enableIntegrations ? `/settings/integrations` : '/settings/sources';
   const identityAndAccessManagmentPath = isOrgAdmin ? (workspacesEnabled ? '/iam/overview' : '/iam/user-access/overview') : '/iam/my-user-access';
-  const betaSwitcherTitle = `${isPreview ? intl.formatMessage(messages.stopUsing) : intl.formatMessage(messages.use)} ${intl.formatMessage(
-    messages.betaRelease
-  )}`;
+  const mobilePreviewMessage = isPreview ? messages.mobileStopUsingPreview : messages.mobileUsePreview;
+  // Keep the existing localized copy until the active catalog has the full sentence.
+  const betaSwitcherTitle = intl.messages?.[mobilePreviewMessage.id]
+    ? intl.formatMessage(mobilePreviewMessage)
+    : `${intl.formatMessage(isPreview ? messages.stopUsing : messages.use)} ${intl.formatMessage(messages.betaRelease)}`;
   const { themeMode, setLightMode, setDarkMode, setSystemMode } = useTheme();
   const { contrastMode, setDefaultContrast, setHighContrast, setSystemContrast } = useHighContrast();
   const schedulerDrawerEnabled = useFlag('console.chrome-scheduler_drawer');
@@ -163,7 +177,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
       items: [
         {
           ouiaId: 'PreviewSwitcher',
-          title: `${isPreview ? 'Exit' : 'Enable'} "Preview" mode`,
+          title: intl.formatMessage(isPreview ? messages.settingsExitPreview : messages.settingsEnablePreview),
           isDisabled: userConfigDegraded,
           onClick: () => togglePreviewWithCheck(),
         },
@@ -171,22 +185,22 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
     },
     {
       groupKey: 'showSettingsGroup' satisfies keyof SettingsGroupConfig,
-      title: 'Settings',
+      title: intl.formatMessage(messages.settingsTooltip),
       items: [
         {
           ouiaId: 'settings-menu-integrations',
           url: '/settings/integrations',
-          title: 'Integrations',
+          title: intl.formatMessage(messages.settingsIntegrations),
           isHidden: isITLessEnv,
         },
         {
           ouiaId: 'settings-menu-notifications',
           url: '/settings/notifications',
-          title: 'Notifications',
+          title: intl.formatMessage(messages.settingsNotifications),
         },
         {
           ouiaId: 'settings-menu-scheduler',
-          title: 'Scheduler',
+          title: intl.formatMessage(messages.settingsScheduler),
           isHidden: !schedulerDrawerEnabled,
           isSelected: schedulerDrawerActive,
           isLink: true,
@@ -200,15 +214,15 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
     },
     {
       groupKey: 'showIAM' satisfies keyof SettingsGroupConfig,
-      title: 'Identity and Access Management',
+      title: intl.formatMessage(messages.settingsIdentityAndAccessManagement),
       items: [
         {
           ouiaId: 'UserAccess',
           url: identityAndAccessManagmentPath,
-          title: isOrgAdmin ? (workspacesEnabled ? 'Access management' : 'User Access') : 'My User Access',
+          title: intl.formatMessage(isOrgAdmin ? (workspacesEnabled ? messages.settingsAccessManagement : messages.settingsUserAccess) : messages.myUserAccess),
           description: workspacesEnabled ? (
             <Label status="custom" color="teal" variant="outline" icon={<UsersIcon />} isCompact>
-              Workspaces model available
+              {intl.formatMessage(messages.workspacesModelAvailable)}
             </Label>
           ) : null,
           // Hide while opt-in status is loading for org admins to prevent
@@ -219,19 +233,19 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
         {
           ouiaId: 'settings-menu-identity-provider',
           url: '/iam/authentication-policy/identity-provider-integration',
-          title: 'Identity Provider Integration',
+          title: intl.formatMessage(messages.settingsIdentityProviderIntegration),
           isHidden: isITLessEnv,
         },
         {
           ouiaId: 'settings-menu-auth-factors',
           url: '/iam/authentication-policy/authentication-factors',
-          title: 'Authentication Factors',
+          title: intl.formatMessage(messages.settingsAuthenticationFactors),
           isHidden: isITLessEnv,
         },
         {
           ouiaId: 'settings-menu-service-accounts',
           url: '/iam/service-accounts',
-          title: 'Service Accounts',
+          title: intl.formatMessage(messages.settingsServiceAccounts),
           isHidden: isITLessEnv,
         },
       ],
@@ -435,7 +449,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
           ? [
               {
                 url: settingsPath,
-                title: 'Settings',
+                title: intl.formatMessage(messages.settingsTooltip),
                 target: '_self',
               },
             ]
@@ -471,7 +485,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
     const AIExperienceIcon = () => (
       <img
         src="/apps/frontend-assets/technology-icons/rh-ui-icon-ai-experience.svg"
-        alt="AI Experience"
+        alt={intl.formatMessage(messages.aiExperienceIconAlt)}
         className="pf-v6-c-icon pf-m-lg chr-c-ai-experience-icon"
       />
     );
@@ -489,12 +503,12 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
           icon={isPreview ? <AIExperienceIcon /> : <QuestionCircleIcon />}
           id="HelpPanelToggle"
           ouiaId="chrome-help-panel"
-          aria-label="Toggle help panel"
+          aria-label={intl.formatMessage(messages.toggleHelpPanel)}
           onClick={handleToggle}
           isExpanded={isHelpPanelOpen}
           className="chr-c-toolbar-toggle tooltip-button-help-cy chr-c-help-panel-toggle"
         >
-          Help
+          {intl.formatMessage(messages.headerHelp)}
         </MenuToggle>
       </Tooltip>
     );
@@ -502,13 +516,13 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
 
   /* QuestionMark icon that should be used for "help/support" things */
   const AboutButton = () => (
-    <Tooltip aria="none" aria-live="polite" content={'Help'} flipBehavior={['bottom']} className="tooltip-inner-help-cy">
+    <Tooltip aria="none" aria-live="polite" content={intl.formatMessage(messages.headerHelp)} flipBehavior={['bottom']} className="tooltip-inner-help-cy">
       <ToolbarToggle
         key="Help menu"
         icon={QuestionCircleIcon}
         id="HelpMenu"
         ouiaId="chrome-help"
-        ariaLabel="Help menu"
+        ariaLabel={intl.formatMessage(messages.helpMenuLabel)}
         hasToggleIndicator={null}
         dropdownItems={aboutMenuDropdownItems}
         className="tooltip-button-help-cy chr-c-help-toggle"
@@ -540,7 +554,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
       {isNotificationsEnabled && !toolbarConfig?.hideNotifications && <ScalprumComponent {...drawerBellProps} />}
       {isInternal && !ITLess() && (
         <ToolbarItem className="pf-v6-u-mr-0">
-          <Tooltip aria="none" aria-live="polite" content={'Internal'} flipBehavior={['bottom']}>
+          <Tooltip aria="none" aria-live="polite" content={intl.formatMessage(messages.internal)} flipBehavior={['bottom']}>
             <InternalButton />
           </Tooltip>
         </ToolbarItem>
@@ -561,7 +575,7 @@ const Tools = ({ toolbarConfig }: { toolbarConfig?: ToolbarConfig }) => {
       {/* Collapse tools and user dropdown to kebab on small screens  */}
 
       <ToolbarItem visibility={{ lg: 'hidden' }}>
-        <Tooltip aria="none" aria-live="polite" content={'More options'} flipBehavior={['bottom']}>
+        <Tooltip aria="none" aria-live="polite" content={intl.formatMessage(messages.headerMoreOptions)} flipBehavior={['bottom']}>
           <UserToggle
             userMenu={toolbarConfig?.userMenu}
             extraItems={mobileDropdownItems.map((action, key) => (

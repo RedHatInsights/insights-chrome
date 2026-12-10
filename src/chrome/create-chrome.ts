@@ -45,7 +45,7 @@ export type CreateChromeContextConfig = {
   addNavListener: (cb: NavListener) => number;
   deleteNavListener: (id: number) => void;
   addWsEventListener: AddChromeWsEventListener;
-  /** resolved console locale (language detection flow, spike) */
+  /** Resolved console locale exposed as `chrome.locale`: one of the supported catalog IDs, or `'en'` while the language-detection flag is off. */
   locale: string;
 };
 
