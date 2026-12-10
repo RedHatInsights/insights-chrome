@@ -117,6 +117,20 @@ export function filterAdobeAlloySentryEvent<T extends Sentry.Event>(event: T): T
 }
 
 /**
+ * Identifies the shell build independently of a federated app's release and records
+ * browser state at reporting time. Online/visibility are clues, not a diagnosis.
+ */
+export function addChromeSentryContext<T extends Sentry.Event>(event: T): T {
+  event.tags = {
+    ...event.tags,
+    'chrome.release': process.env.SENTRY_RELEASE || 'unknown',
+    'chrome.browser_online': navigator.onLine,
+    'chrome.page_visibility': document.visibilityState,
+  };
+  return event;
+}
+
+/**
  * Applies module-metadata or configured-app routing to a Sentry event.
  * Exported for testing.
  */
@@ -197,11 +211,6 @@ function initSentry() {
         project: 'remediations-rhel',
       },
       {
-        appName: 'tasks',
-        dsn: 'https://5b8c5a580090ff977052ac622b242057@o490301.ingest.us.sentry.io/4508683269570560',
-        project: 'tasks-rhel',
-      },
-      {
         appName: 'registration',
         dsn: 'https://95df6c65ea4016243ee2bcc2d45fcba8@o490301.ingest.us.sentry.io/4508683266686976',
         project: 'registration-assistant-rhel',
@@ -265,7 +274,7 @@ function initSentry() {
         return null;
       }
 
-      return applySentryEventRouting(event, appDetails, configuredApps);
+      return applySentryEventRouting(addChromeSentryContext(event), appDetails, configuredApps);
     },
   });
 }

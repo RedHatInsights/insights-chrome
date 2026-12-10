@@ -1,5 +1,6 @@
 import React, { PropsWithChildren } from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { IntlProvider } from 'react-intl';
 import { Provider, createStore, useSetAtom } from 'jotai';
 import { useHydrateAtoms } from 'jotai/utils';
 import BetaSwitcher from '../../../src/components/BetaSwitcher';
@@ -15,7 +16,9 @@ const HydrateAtoms = ({ initialValues, children }: PropsWithChildren<{ initialVa
 const TestProvider = ({ initialValues, children }: PropsWithChildren<{ initialValues: any }>) => (
   <MemoryRouter>
     <Provider>
-      <HydrateAtoms initialValues={initialValues}>{children}</HydrateAtoms>
+      <IntlProvider locale="en">
+        <HydrateAtoms initialValues={initialValues}>{children}</HydrateAtoms>
+      </IntlProvider>
     </Provider>
   </MemoryRouter>
 );

@@ -1,8 +1,8 @@
 import { useFlag } from '@unleash/proxy-client-react';
 import { useNavigate } from 'react-router-dom';
-import { useCallback, useContext, useEffect, useRef } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef } from 'react';
 import { useSegment } from './useSegment';
-import { isProd } from '../utils/common';
+import { ITLess, isProd } from '../utils/common';
 import { useAtomValue } from 'jotai';
 import { activeModuleAtom, activeModuleDefinitionReadAtom } from '../state/atoms/activeModuleAtom';
 import { chromeModulesAtom } from '../state/atoms/chromeModuleAtom';
@@ -11,14 +11,54 @@ import * as amplitude from '@amplitude/analytics-browser';
 import { autocapturePlugin } from '@amplitude/plugin-autocapture-browser';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import { getUrl } from '../hooks/useBundle';
+import { getAnalyticsUserId } from './getAnalyticsUserId';
+import type { ChromeUser } from '@redhat-cloud-services/types';
+
+type OidcUserIdentity = {
+  accountId?: string;
+  organizationId?: string;
+  type?: string;
+  username?: string;
+};
+
+const getOidcUserIdentity = (user: ChromeUser): OidcUserIdentity => ({
+  accountId: getAnalyticsUserId(user),
+  organizationId: user.identity.org_id,
+  type: user.identity.type,
+  username: user.identity.user?.username,
+});
+
+const isDifferentOidcUser = (previous: OidcUserIdentity | undefined, current: OidcUserIdentity) => {
+  if (!previous) {
+    return false;
+  }
+
+  // Use OIDC username, organization, and type when either account ID is missing.
+  if (previous.accountId && current.accountId) {
+    return previous.accountId !== current.accountId;
+  }
+
+  if (!previous.username || !current.username) {
+    return false;
+  }
+
+  return previous.username !== current.username || previous.organizationId !== current.organizationId || previous.type !== current.type;
+};
 
 function useAmplitude() {
   const amplitudeAdded = useRef(false);
+  const engagementBootedUserId = useRef<string>();
+  const engagementBootInProgress = useRef(false);
   const amplitudeSdkInitialized = useRef(false);
+  const amplitudeUserId = useRef<string | undefined>(undefined);
+  const amplitudeOidcUser = useRef<OidcUserIdentity>();
+  const amplitudeIdentityVersion = useRef(0);
   const configWarningLogged = useRef(false);
   const enableAmplitude = useFlag('platform.chrome.analytics.amplitude');
   const enableAmplitudeAutocapture = useFlag('platform.chrome.analytics.amplitude.autocapture');
   const { analytics, ready } = useSegment();
+  const analyticsRef = useRef(analytics);
+  const handlerAnalyticsRef = useRef<typeof analytics | null>(null);
   const navigate = useNavigate();
   const forwardHandlerRef = useRef<((event: string, properties: Record<string, unknown>) => void) | null>(null);
   const activeModuleDefinition = useAtomValue(activeModuleDefinitionReadAtom);
@@ -28,6 +68,11 @@ function useAmplitude() {
   const { user } = useContext(ChromeAuthContext);
   // Use stable scalar from user object to avoid effect re-runs on every render
   const userAccountNumber = user?.identity?.account_number;
+  const userAccountId = user ? getAnalyticsUserId(user) : undefined;
+
+  useLayoutEffect(() => {
+    analyticsRef.current = analytics;
+  }, [analytics]);
 
   // Chrome-level analytics config from FEO (fed-mods.json analytics section)
   const chromeAnalytics = chromeModules['chrome']?.analytics;
@@ -65,13 +110,13 @@ function useAmplitude() {
   }, [chromeModules, chromeAnalytics]);
 
   const detachAnalyticsHandlers = function () {
-    if (typeof analytics?.off === 'function') {
-      if (forwardHandlerRef.current) {
-        analytics.off('track', forwardHandlerRef.current);
-        analytics.off('page', forwardHandlerRef.current);
-        forwardHandlerRef.current = null;
-      }
+    const handlerAnalytics = handlerAnalyticsRef.current;
+    if (typeof handlerAnalytics?.off === 'function' && forwardHandlerRef.current) {
+      handlerAnalytics.off('track', forwardHandlerRef.current);
+      handlerAnalytics.off('page', forwardHandlerRef.current);
     }
+    forwardHandlerRef.current = null;
+    handlerAnalyticsRef.current = null;
   };
 
   // Build and send enriched user properties via identify()
@@ -130,11 +175,15 @@ function useAmplitude() {
       console.warn('No user properties to set for Amplitude autocapture');
     }
   }, [user, activeModule, isPreview]);
+  const sendIdentifyEventRef = useRef(sendIdentifyEvent);
+  useLayoutEffect(() => {
+    sendIdentifyEventRef.current = sendIdentifyEvent;
+  }, [sendIdentifyEvent]);
 
   // Initialize the Amplitude SDK once
   // useCallback with sendIdentifyEvent dep ensures we call the latest version
   const initializeAmplitudeAutocapture = useCallback(() => {
-    if (!enableAmplitudeAutocapture || amplitudeSdkInitialized.current || !ready || !user) {
+    if (!enableAmplitudeAutocapture || amplitudeSdkInitialized.current || !ready || !user || ITLess()) {
       return;
     }
 
@@ -147,81 +196,102 @@ function useAmplitude() {
     // Set flag immediately to prevent re-entrancy during async initialization
     amplitudeSdkInitialized.current = true;
 
-    analytics?.ready(() => {
-      analytics
-        .user()
-        .then((segmentUser) => {
-          try {
-            // Initialize Amplitude SDK with autocapture plugin
-            amplitude.add(autocapturePlugin());
-            const initPromise = amplitude.init(autocaptureKeyToUse, segmentUser.id() ?? undefined, {
-              deviceId: segmentUser.anonymousId() ?? undefined,
-              defaultTracking: {
-                sessions: true,
-                pageViews: true,
-                formInteractions: true,
-                fileDownloads: true,
-              },
-            });
+    try {
+      // Keep the account ID aligned with Segment, but let Amplitude manage its own device ID.
+      // Do not wait for Segment's global ready callback; unrelated integrations can block it.
+      amplitude.add(autocapturePlugin());
+      const analyticsUserId = getAnalyticsUserId(user);
+      amplitudeUserId.current = analyticsUserId;
+      amplitudeOidcUser.current = getOidcUserIdentity(user);
+      const identityVersion = amplitudeIdentityVersion.current;
+      const initPromise = amplitude.init(autocaptureKeyToUse, analyticsUserId, {
+        ...(analyticsUserId === undefined ? { identityStorage: 'none' as const } : {}),
+        defaultTracking: {
+          sessions: true,
+          pageViews: true,
+          formInteractions: true,
+          fileDownloads: true,
+        },
+      });
 
-            // Wait for init() to complete, then send initial identify()
-            initPromise?.promise
-              ?.then(() => {
-                sendIdentifyEvent();
-              })
-              .catch((error) => {
-                // Handle initialization promise rejection
-                amplitudeSdkInitialized.current = false;
-                console.error('Error during Amplitude SDK initialization promise', error);
-              });
-          } catch (error) {
-            amplitudeSdkInitialized.current = false;
-            console.error('Error initializing Amplitude SDK with autocapture', error);
+      // Wait for init() to complete, then send initial identify()
+      initPromise?.promise
+        ?.then(() => {
+          if (identityVersion === amplitudeIdentityVersion.current) {
+            sendIdentifyEventRef.current();
           }
         })
         .catch((error) => {
+          // Handle initialization promise rejection
           amplitudeSdkInitialized.current = false;
-          console.error('Error getting user for Amplitude autocapture', error);
+          console.error('Error during Amplitude SDK initialization promise', error);
         });
-    });
-  }, [enableAmplitudeAutocapture, ready, analytics, autocaptureKeyToUse, user, sendIdentifyEvent]);
+    } catch (error) {
+      amplitudeSdkInitialized.current = false;
+      console.error('Error initializing Amplitude SDK with autocapture', error);
+    }
+  }, [enableAmplitudeAutocapture, ready, autocaptureKeyToUse, user, sendIdentifyEvent]);
 
-  const initializeAmplitude = function () {
-    return analytics
-      ?.ready(() => {
-        return analytics.user().then((user) => {
-          // Note: by default amplitude will not allow calling boot multiple times unless you call shutdown first (logs warning to the console)
-          // However calling shutdown will cause any open guides/surveys to flicker
-          window.engagement?.boot({
-            user: {
-              user_id: user.id(),
-              device_id: user.anonymousId(),
-              user_properties: {},
-            },
-            integrations: [
-              {
-                track: (event: { event_type: string; event_properties: Record<string, unknown> }) => {
-                  analytics.track(event.event_type, event.event_properties);
-                },
+  const initializeAmplitude = useCallback(() => {
+    const engagement = window.engagement;
+    if (!enableAmplitude || !ready || !engagement?.boot || !userAccountId || engagementBootInProgress.current) {
+      return;
+    }
+
+    const setupEngagementHandlers = () => {
+      detachAnalyticsHandlers();
+      const handlerAnalytics = analyticsRef.current;
+      if (typeof handlerAnalytics?.on === 'function') {
+        const forwardHandler = (event: string, properties: Record<string, unknown>) => {
+          window.engagement?.forwardEvent({ event_type: event, event_properties: properties });
+        };
+        forwardHandlerRef.current = forwardHandler;
+        handlerAnalyticsRef.current = handlerAnalytics;
+        handlerAnalytics.on('track', forwardHandler);
+        handlerAnalytics.on('page', forwardHandler);
+      }
+      engagement.setRouter((newUrl: string) => {
+        navigate(newUrl);
+      });
+    };
+
+    // Segment's ready() waits for every destination plugin. A slow or stuck
+    // destination must not keep the Engagement SDK from booting. ChromeAuthContext
+    // supplies the same account ID Segment identifies, so boot does not need to
+    // wait for Segment to resolve its user or device ID.
+    if (engagementBootedUserId.current === userAccountId) {
+      setupEngagementHandlers();
+      return;
+    }
+
+    engagementBootInProgress.current = true;
+    Promise.resolve()
+      .then(() =>
+        engagement.boot({
+          user: {
+            user_id: userAccountId,
+            user_properties: {},
+          },
+          integrations: [
+            {
+              track: (event: { event_type: string; event_properties: Record<string, unknown> }) => {
+                analyticsRef.current?.track(event.event_type, event.event_properties);
               },
-            ],
-          });
-          detachAnalyticsHandlers();
-          const forwardHandler = (event: string, properties: Record<string, unknown>) => {
-            window.engagement?.forwardEvent({ event_type: event, event_properties: properties });
-          };
-          forwardHandlerRef.current = forwardHandler;
-          analytics.on('track', forwardHandler);
-          analytics.on('page', forwardHandler);
-          window.engagement?.setRouter((newUrl: string) => {
-            navigate(newUrl);
-          });
-        });
+            },
+          ],
+        })
+      )
+      .then(() => {
+        engagementBootedUserId.current = userAccountId;
+        setupEngagementHandlers();
       })
       .catch((error) => {
         console.error('Error initializing Amplitude', error);
+      })
+      .finally(() => {
+        engagementBootInProgress.current = false;
       });
-  };
+  }, [enableAmplitude, ready, analytics, navigate, userAccountId]);
 
   const addAmplitudeScript = function () {
     if (!enableAmplitude || !ready) {
@@ -260,7 +330,7 @@ function useAmplitude() {
     return () => {
       detachAnalyticsHandlers();
     };
-  }, [enableAmplitude, ready, navigate, analytics, keyToUse]);
+  }, [enableAmplitude, ready, navigate, analytics, keyToUse, userAccountId, initializeAmplitude]);
 
   // Initialize Amplitude autocapture SDK once
   useEffect(() => {
@@ -273,8 +343,24 @@ function useAmplitude() {
     if (!amplitudeSdkInitialized.current) {
       return;
     }
+    const currentOidcUser = user ? getOidcUserIdentity(user) : undefined;
+    const oidcUserChanged = currentOidcUser && isDifferentOidcUser(amplitudeOidcUser.current, currentOidcUser);
+    if (oidcUserChanged) {
+      amplitudeIdentityVersion.current += 1;
+      if (userAccountId === undefined) {
+        amplitude.reset();
+        amplitudeUserId.current = undefined;
+      }
+    }
+    if (currentOidcUser) {
+      amplitudeOidcUser.current = currentOidcUser;
+    }
+    if (userAccountId !== amplitudeUserId.current) {
+      amplitude.setUserId(userAccountId);
+      amplitudeUserId.current = userAccountId;
+    }
     sendIdentifyEvent();
-  }, [activeModule, isPreview, userAccountNumber, sendIdentifyEvent]);
+  }, [activeModule, isPreview, userAccountNumber, userAccountId, sendIdentifyEvent]);
 }
 
 export default useAmplitude;

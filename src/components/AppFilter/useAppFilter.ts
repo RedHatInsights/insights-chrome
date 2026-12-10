@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { MessageDescriptor, useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { BundleNavigation, ChromeModule, NavItem } from '../../@types/types';
 import { useAtomValue } from 'jotai';
 import { chromeModulesAtom } from '../../state/atoms/chromeModuleAtom';
@@ -70,11 +72,12 @@ type AppFilterState = {
   isOpen: boolean;
   filterValue: string;
   data: {
-    [key: string]: AppFilterBucket;
+    [key: string]: Omit<AppFilterBucket, 'title'> & { title: string | MessageDescriptor };
   };
 };
 
 const useAppFilter = () => {
+  const intl = useIntl();
   const [state, setState] = useState<AppFilterState>({
     isLoaded: false,
     isLoading: false,
@@ -83,12 +86,12 @@ const useAppFilter = () => {
     data: {
       'cost-management': {
         id: 'cost-management',
-        title: 'Cost Management',
+        title: messages.costManagementName,
         links: [],
       },
       subscriptions: {
         id: 'subscriptions',
-        title: 'Subscriptions',
+        title: messages.subscriptionsName,
         links: [],
       },
     },
@@ -182,7 +185,7 @@ const useAppFilter = () => {
     }));
   };
 
-  const filterApps = (data: { [key: string]: AppFilterBucket }, filterValue = '') =>
+  const filterApps = (data: Record<string, AppFilterBucket>, filterValue = '') =>
     Object.entries(data).reduce<{ [key: string]: AppFilterBucket }>((acc, [key, { links, ...rest }]) => {
       if (rest?.title?.toLowerCase().includes(filterValue.toLowerCase())) {
         return {
@@ -202,9 +205,16 @@ const useAppFilter = () => {
       };
     }, {});
 
-  const filteredApps = filterApps(state.data, state.filterValue);
+  const data = Object.fromEntries(
+    Object.entries(state.data).map(([id, bucket]) => [
+      id,
+      { ...bucket, title: typeof bucket.title === 'string' ? bucket.title : intl.formatMessage(bucket.title) },
+    ])
+  );
+  const filteredApps = filterApps(data, state.filterValue);
   return {
     ...state,
+    data,
     setIsOpen,
     setFilterValue,
     filteredApps: bundlesOrder

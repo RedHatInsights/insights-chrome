@@ -19,6 +19,12 @@ import LightwellNavigation from '../components/Navigation/LightwellNavigation';
 import { withHorizontalSubnav } from './layoutUtils';
 import './Lightwell.scss';
 
+const LIGHTWELL_EXPERIENCE_REMOTE = {
+  scope: 'lightwellExperience',
+  module: './RootApp',
+  appId: 'lightwellExperience',
+} as const;
+
 export type LightwellProps = {
   Footer?: React.ReactNode;
 };
@@ -42,7 +48,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
   }, [setLayoutBannerHidden, setLayoutLightwellHeader]);
 
   useEffect(() => {
-    setActiveModule('contentSources');
+    setActiveModule(LIGHTWELL_EXPERIENCE_REMOTE.scope);
     return () => {
       setActiveModule(undefined);
     };
@@ -109,9 +115,9 @@ const Lightwell = ({ Footer }: LightwellProps) => {
         </ToolbarGroup>
         <RedirectBanner />
         <ScalprumComponent
-          scope="contentSources"
-          module="./LightwellApp"
-          appId="contentSources"
+          scope={LIGHTWELL_EXPERIENCE_REMOTE.scope}
+          module={LIGHTWELL_EXPERIENCE_REMOTE.module}
+          appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
           ErrorComponent={<ErrorComponent />}
           fallback={LoadingFallback}
         />

@@ -37,10 +37,11 @@ test.describe('Authentication', () => {
     await userMenu.click();
 
     // Verify key menu items are present
-    await expect(page.getByText('Username')).toBeVisible();
-    await expect(page.getByText(/My (user )?access/i)).toBeVisible();
-    await expect(page.getByText('User preferences')).toBeVisible();
-    await expect(page.getByText('Log out')).toBeVisible();
+    const menu = page.locator('[data-ouia-component-id="chrome-user-menu"]');
+    await expect(menu.getByText('Username')).toBeVisible();
+    await expect(menu.getByText(/My (user )?access/i)).toBeVisible();
+    await expect(menu.getByText('User preferences')).toBeVisible();
+    await expect(menu.getByText('Log out')).toBeVisible();
   });
 
   test('should maintain authenticated state across page navigation', async ({ page }) => {

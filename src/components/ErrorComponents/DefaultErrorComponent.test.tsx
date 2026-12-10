@@ -4,9 +4,12 @@ import { IntlProvider } from 'react-intl';
 import { Provider, createStore } from 'jotai';
 import * as Sentry from '@sentry/react';
 import DefaultErrorComponent from './DefaultErrorComponent';
+import ErrorBoundary from './ErrorBoundary';
 import { activeModuleAtom } from '../../state/atoms/activeModuleAtom';
 import { chunkLoadErrorRefreshKey } from '../../utils/common';
 import { _testHooks } from '../../utils/chunkLoadErrorUtils';
+
+jest.unmock('react-intl');
 
 // Mock Sentry
 jest.mock('@sentry/react', () => ({
@@ -78,6 +81,10 @@ describe('DefaultErrorComponent', () => {
 
       await waitFor(() => {
         expect(Sentry.captureException).toHaveBeenCalledWith(error, {
+          tags: {
+            'chrome.operation': 'error_fallback',
+            'chrome.error_surface': 'module',
+          },
           contexts: {
             react: { componentStack },
           },
@@ -87,6 +94,38 @@ describe('DefaultErrorComponent', () => {
           },
         });
       });
+    });
+
+    it('identifies the global shell fallback separately from module fallbacks', async () => {
+      const error = new TypeError('NetworkError when attempting to fetch resource.');
+      const BrokenComponent = () => {
+        throw error;
+      };
+      const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+
+      try {
+        renderWithProviders(
+          <ErrorBoundary>
+            <BrokenComponent />
+          </ErrorBoundary>
+        );
+
+        await waitFor(() => {
+          expect(Sentry.captureException).toHaveBeenCalledWith(
+            error,
+            expect.objectContaining({
+              tags: {
+                'chrome.operation': 'error_fallback',
+                'chrome.error_surface': 'shell',
+              },
+              contexts: { react: { componentStack: expect.any(String) } },
+            })
+          );
+        });
+        expect(screen.getByText('Something went wrong', { exact: false })).toBeInTheDocument();
+      } finally {
+        consoleError.mockRestore();
+      }
     });
 
     it('reports string errors to Sentry with a Something went wrong prefix', async () => {
@@ -100,6 +139,10 @@ describe('DefaultErrorComponent', () => {
             message: 'Something went wrong: Cannot destructure property future of useContext as it is null',
           }),
           {
+            tags: {
+              'chrome.operation': 'error_fallback',
+              'chrome.error_surface': 'module',
+            },
             contexts: {
               react: { componentStack: undefined },
             },
@@ -151,6 +194,33 @@ describe('DefaultErrorComponent', () => {
   });
 
   describe('renders error page', () => {
+    it('renders the complete error guidance with support and status links', () => {
+      renderWithProviders(<DefaultErrorComponent error={new Error('test error')} />);
+
+      const supportLink = screen.getByRole('link', { name: 'Red Hat support' });
+      expect(supportLink.closest('p')).toHaveTextContent(
+        'There was a problem processing the request. Try reloading the page. If the problem persists, contact Red Hat support or check our Status page for known outages.'
+      );
+      expect(supportLink).toHaveAttribute('href', 'https://access.redhat.com/support');
+      expect(screen.getByRole('link', { name: 'Status page' })).toHaveAttribute('href', 'https://status.redhat.com/');
+    });
+
+    it('renders translated link tags in the order specified by the message', () => {
+      const translatedMessage = '<StatusLink>Check service status</StatusLink> first; then contact <SupportLink>Red Hat support</SupportLink> if needed.';
+      render(
+        <IntlProvider locale="fr" messages={{ problemProcessingRequestWithSupportAndStatusLinks: translatedMessage }}>
+          <Provider>
+            <DefaultErrorComponent error={new Error('test error')} />
+          </Provider>
+        </IntlProvider>
+      );
+
+      const links = screen.getAllByRole('link').filter((link) => link.getAttribute('href') !== '/');
+      expect(links.map((link) => link.textContent)).toEqual(['Check service status', 'Red Hat support']);
+      expect(links[0]).toHaveAttribute('href', 'https://status.redhat.com/');
+      expect(links[1]).toHaveAttribute('href', 'https://access.redhat.com/support');
+    });
+
     it('renders Something went wrong message', () => {
       renderWithProviders(<DefaultErrorComponent error={new Error('test error')} />);
       expect(screen.getByText('Something went wrong', { exact: false })).toBeInTheDocument();

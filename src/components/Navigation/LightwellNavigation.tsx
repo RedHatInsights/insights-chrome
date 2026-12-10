@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { MessageDescriptor, useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Nav, NavItem, NavList } from '@patternfly/react-core/dist/dynamic/components/Nav';
 import { useLocation } from 'react-router-dom';
 import ChromeLink, { LinkWrapperProps } from '../ChromeLink/ChromeLink';
@@ -9,16 +11,22 @@ import { NavItemPermission } from '../../@types/types';
 const CONTENT_SOURCES_FEATURES_URL = '/api/content-sources/v1.0/features/';
 
 interface LightwellNavItemConfig {
-  label: string;
+  label: MessageDescriptor;
+  telemetryId: string;
   path: string;
   permissions?: NavItemPermission<'apiRequest'>[];
+  /**
+   * When true, the item is visible if ANY of its permissions pass (OR).
+   * Otherwise all permissions must pass (AND, the default).
+   */
+  requireAny?: boolean;
 }
 
 /**
  * Create an apiRequest permission entry for the content-sources features API.
  * The accessor path extracts the `accessible` boolean from the response.
  */
-const featuresPermission = (accessor: string): LightwellNavItemConfig['permissions'] => [
+const featuresPermission = (accessor: string): NavItemPermission<'apiRequest'>[] => [
   { method: 'apiRequest', args: [{ url: CONTENT_SOURCES_FEATURES_URL, accessor }] },
 ];
 
@@ -30,11 +38,19 @@ const featuresPermission = (accessor: string): LightwellNavItemConfig['permissio
  * | Repositories   | lightwell       | lightwell.accessible         |
  * | Lens           | lightwelllens   | lightwelllens.accessible     |
  * | Beacon         | lightwellbeacon | lightwellbeacon.accessible   |
+ * | Submissions    | lightwellclearinghouse / lightwellclearinghouseread (OR) |
  */
 const NAV_ITEMS: LightwellNavItemConfig[] = [
-  { label: 'Repositories', path: LIGHTWELL_PATH, permissions: featuresPermission('lightwell.accessible') },
-  { label: 'Lens', path: `${LIGHTWELL_PATH}/lens`, permissions: featuresPermission('lightwelllens.accessible') },
-  { label: 'Beacon', path: `${LIGHTWELL_PATH}/beacon`, permissions: featuresPermission('lightwellbeacon.accessible') },
+  { label: messages.lightwellRepositories, telemetryId: 'Repositories', path: LIGHTWELL_PATH, permissions: featuresPermission('lightwell.accessible') },
+  { label: messages.lightwellLens, telemetryId: 'Lens', path: `${LIGHTWELL_PATH}/lens`, permissions: featuresPermission('lightwelllens.accessible') },
+  { label: messages.lightwellBeacon, telemetryId: 'Beacon', path: `${LIGHTWELL_PATH}/beacon`, permissions: featuresPermission('lightwellbeacon.accessible') },
+  {
+    label: messages.lightwellSubmissions,
+    telemetryId: 'Submissions',
+    path: `${LIGHTWELL_PATH}/submissions`,
+    permissions: [...featuresPermission('lightwellclearinghouse.accessible'), ...featuresPermission('lightwellclearinghouseread.accessible')],
+    requireAny: true,
+  },
 ];
 
 /**
@@ -44,6 +60,7 @@ const NAV_ITEMS: LightwellNavItemConfig[] = [
 const getActiveLightwellNav = (pathname: string): string => {
   if (pathname === `${LIGHTWELL_PATH}/lens` || pathname.startsWith(`${LIGHTWELL_PATH}/lens/`)) return `${LIGHTWELL_PATH}/lens`;
   if (pathname === `${LIGHTWELL_PATH}/beacon` || pathname.startsWith(`${LIGHTWELL_PATH}/beacon/`)) return `${LIGHTWELL_PATH}/beacon`;
+  if (pathname === `${LIGHTWELL_PATH}/submissions` || pathname.startsWith(`${LIGHTWELL_PATH}/submissions/`)) return `${LIGHTWELL_PATH}/submissions`;
   return LIGHTWELL_PATH;
 };
 
@@ -54,6 +71,7 @@ const getActiveLightwellNav = (pathname: string): string => {
  * extract the `accessible` boolean.
  */
 const LightwellNavigation = (): React.JSX.Element | null => {
+  const intl = useIntl();
   const { pathname } = useLocation();
   const [visibleItems, setVisibleItems] = useState<LightwellNavItemConfig[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -68,7 +86,12 @@ const LightwellNavigation = (): React.JSX.Element | null => {
             return { item, visible: true };
           }
           try {
-            const visible = await isNavItemVisible(item.permissions, { source: 'lightwell', itemId: item.label });
+            const context = { source: 'lightwell' as const, itemId: item.telemetryId };
+            // For OR checks require an explicit `true`, otherwise a missing accessor
+            // (undefined) would count as visible and bypass the other denied permission.
+            const visible = item.requireAny
+              ? (await Promise.all(item.permissions.map((permission) => isNavItemVisible(permission, { ...context, requireExplicitTrue: true })))).some(Boolean)
+              : await isNavItemVisible(item.permissions, context);
             return { item, visible };
           } catch {
             return { item, visible: false };
@@ -97,11 +120,11 @@ const LightwellNavigation = (): React.JSX.Element | null => {
   const activeNav = getActiveLightwellNav(pathname);
 
   return (
-    <Nav variant="horizontal-subnav" aria-label="Lightwell navigation">
+    <Nav variant="horizontal-subnav" aria-label={intl.formatMessage(messages.lightwellNavigationLabel)}>
       <NavList>
         {visibleItems.map(({ label, path }) => (
           <NavItem key={path} isActive={activeNav === path} to={path} component={(props: LinkWrapperProps) => <ChromeLink {...props} href={path} />}>
-            {label}
+            {intl.formatMessage(label)}
           </NavItem>
         ))}
       </NavList>

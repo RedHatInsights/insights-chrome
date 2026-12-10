@@ -32,6 +32,7 @@ export type DefaultErrorComponentProps = {
     loginRedirect: () => Promise<void>;
   };
   onReset?: () => void;
+  errorBoundary?: 'shell' | 'module';
 };
 
 const DefaultErrorComponent = (props: DefaultErrorComponentProps) => {
@@ -43,6 +44,10 @@ const DefaultErrorComponent = (props: DefaultErrorComponentProps) => {
     const sentryId =
       props.error != null
         ? Sentry.captureException(props.error instanceof Error ? props.error : new Error(`Something went wrong: ${getErrorMessage(props.error)}`), {
+            tags: {
+              'chrome.operation': 'error_fallback',
+              'chrome.error_surface': props.errorBoundary ?? 'module',
+            },
             contexts: {
               react: { componentStack: props.errorInfo?.componentStack },
             },
@@ -73,7 +78,7 @@ const DefaultErrorComponent = (props: DefaultErrorComponentProps) => {
         chunkLoadErrorUtils.reloadPage();
       }
     }
-  }, [props.error, props.errorInfo, activeModule]);
+  }, [props.error, props.errorInfo, props.errorBoundary, activeModule]);
 
   // second level of error capture if xhr/fetch interceptor fails
   const gatewayError =
@@ -100,19 +105,22 @@ const DefaultErrorComponent = (props: DefaultErrorComponentProps) => {
       >
         <EmptyStateBody>
           <p className="chr-c-error-component__text">
-            {intl.formatMessage(messages.problemProcessingRequest)}{' '}
-            <a target="_blank" href="https://access.redhat.com/support" rel="noreferrer">
-              {intl.formatMessage(messages.redHatSupport)}
-            </a>{' '}
-            {intl.formatMessage(messages.checkOur)}{' '}
-            <a href="https://status.redhat.com/" target="_blank" rel="noreferrer">
-              {intl.formatMessage(messages.statusPage)}
-            </a>{' '}
-            {intl.formatMessage(messages.knownOutages)}
+            {intl.formatMessage(messages.problemProcessingRequestWithSupportAndStatusLinks, {
+              SupportLink: (chunks) => (
+                <a target="_blank" href="https://access.redhat.com/support" rel="noreferrer">
+                  {chunks}
+                </a>
+              ),
+              StatusLink: (chunks) => (
+                <a href="https://status.redhat.com/" target="_blank" rel="noreferrer">
+                  {chunks}
+                </a>
+              ),
+            })}
           </p>
           <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'column' }}>
             <FlexItem>
-              <ExpandableSection toggleTextExpanded="Show less" toggleTextCollapsed="Show more">
+              <ExpandableSection toggleTextExpanded={intl.formatMessage(messages.showLess)} toggleTextCollapsed={intl.formatMessage(messages.showMore)}>
                 <Content>
                   {typeof props?.error === 'string' && (
                     <Content component="p" className="error-text">

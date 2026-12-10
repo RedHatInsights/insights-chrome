@@ -1,4 +1,6 @@
 import React, { Dispatch, SetStateAction } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 import { useLoadModule, useRemoteHook } from '@scalprum/react-core';
 import { useFlag } from '@unleash/proxy-client-react';
@@ -21,6 +23,7 @@ type VirtualAssistantState = {
 };
 
 const EmptySearchVALink = () => {
+  const intl = useIntl();
   const { hookResult: useVirtualAssistant, loading } = useRemoteHook<[VirtualAssistantState, Dispatch<SetStateAction<VirtualAssistantState>>]>({
     scope: 'virtualAssistant',
     module: './state/globalState',
@@ -40,28 +43,32 @@ const EmptySearchVALink = () => {
 
   return (
     <Content component="p" className="pf-v6-u-text-color-subtle">
-      Try searching Hybrid Cloud help or start a conversation with our{' '}
-      <button
-        type="button"
-        onClick={() => {
-          if (setState) {
-            setState({
-              isOpen: true,
-              currentModel: Models.VA,
-              message: '',
-            });
-          }
-        }}
-        disabled={loading || !setState}
-        className="pf-v6-c-button pf-m-link pf-m-inline"
-      >
-        Virtual Assistant.
-      </button>
+      {intl.formatMessage(messages.emptySearchHelpWithAssistant, {
+        AssistantButton: (chunks) => (
+          <button
+            type="button"
+            onClick={() => {
+              if (setState) {
+                setState({
+                  isOpen: true,
+                  currentModel: Models.VA,
+                  message: '',
+                });
+              }
+            }}
+            disabled={loading || !setState}
+            className="pf-v6-c-button pf-m-link pf-m-inline"
+          >
+            {chunks}
+          </button>
+        ),
+      })}
     </Content>
   );
 };
 
 const EmptySearchState = () => {
+  const intl = useIntl();
   const isVAEnabled = useFlag('platform.va.environment.enabled');
   const isChatbotTabEnabled = useFlag('platform.chrome.help-panel_chatbot');
 
@@ -69,7 +76,7 @@ const EmptySearchState = () => {
     <EmptyState
       titleText={
         <Title headingLevel="h2" size="lg" className="pf-v6-u-mb-sm">
-          No results found
+          {intl.formatMessage(messages.noResultsFound)}
         </Title>
       }
       icon={SearchIcon}
@@ -79,13 +86,13 @@ const EmptySearchState = () => {
       <EmptyStateBody>
         <Content>
           <Content component="p" className="pf-v6-u-text-color-subtle pf-v6-u-mb-0">
-            No results match your criteria.
+            {intl.formatMessage(messages.emptySearchNoMatch)}
           </Content>
           {isVAEnabled && !isChatbotTabEnabled ? (
             <EmptySearchVALink />
           ) : (
             <Content component="p" className="pf-v6-u-text-color-subtle">
-              Try searching Hybrid Cloud help for more information.
+              {intl.formatMessage(messages.emptySearchHelp)}
             </Content>
           )}
         </Content>
