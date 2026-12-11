@@ -25,7 +25,7 @@ permissions: {}
 jobs:
   validate:
     name: Validate catalogs
-    uses: RedHatInsights/i18n-tooling/.github/workflows/i18n-validate.yml@47516182fcae7788c324addc2299fbd7007d8fb7
+    uses: RedHatInsights/i18n-tooling/.github/workflows/i18n-validate.yml@c2e7bbe8edf100ee819dca04a923ad263ba19df9
     with:
       node-version: '24'
       package-manager: npm
