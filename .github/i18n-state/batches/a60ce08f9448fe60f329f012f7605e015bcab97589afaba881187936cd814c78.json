@@ -253,7 +253,10 @@
       "phase": "pending"
     },
     "zh_cn": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "5353b1fab5bbde4d332e4626ec9d28fdf6c63064"
+      ]
     }
   },
   "importAsyncRequestId": "1933422961"
