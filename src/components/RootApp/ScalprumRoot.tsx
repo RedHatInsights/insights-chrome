@@ -12,6 +12,7 @@ import FavoritedServices from '../../layouts/FavoritedServices';
 import historyListener from '../../utils/historyListener';
 import SegmentContext from '../../analytics/SegmentContext';
 import LoadingFallback from '../../utils/loading-fallback';
+import { getShellLoadingFallback } from '../../utils/app-loading-fallbacks';
 import { FlagTagsFilter } from '../../@types/types';
 import { createChromeContext } from '../../chrome/create-chrome';
 import Navigation from '../Navigation';
@@ -19,7 +20,7 @@ import ChromeFooter from '../Footer/Footer';
 import updateSharedScope from '../../chrome/update-shared-scope';
 import useBundleVisitDetection from '../../hooks/useBundleVisitDetection';
 import chromeApiWrapper from './chromeApiWrapper';
-import { ITLess, LIGHTWELL_PATH } from '../../utils/common';
+import { ITLess, LIGHTWELL_BUNDLE_ID, LIGHTWELL_PATH } from '../../utils/common';
 import { lazyWithRetry } from '../../utils/chunkLoadErrorUtils';
 import InternalChromeContext from '../../utils/internalChromeContext';
 import useChromeServiceEvents from '../../hooks/useChromeServiceEvents';
@@ -105,7 +106,7 @@ const ScalprumRoot = memo(
               <Route
                 path={`${LIGHTWELL_PATH}/*`}
                 element={
-                  <Suspense fallback={LoadingFallback}>
+                  <Suspense fallback={getShellLoadingFallback(LIGHTWELL_BUNDLE_ID)}>
                     <Lightwell />
                   </Suspense>
                 }

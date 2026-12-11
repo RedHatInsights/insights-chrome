@@ -743,6 +743,10 @@
     "defaultMessage": "Submissions",
     "description": "Navigation tab for the Lightwell submissions list."
   },
+  "loadingPage": {
+    "defaultMessage": "Loading page",
+    "description": "Accessible status label shown while a page skeleton loads."
+  },
   "loadingWorkspaceSelector": {
     "defaultMessage": "Loading workspace selector",
     "description": "Screen-reader text for the placeholder shown while the workspace selector loads."

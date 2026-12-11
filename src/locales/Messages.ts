@@ -1894,4 +1894,9 @@ export default defineMessages({
     description: 'Group heading above the best matching console pages in global search. {count} is the number of results shown in this group.',
     defaultMessage: 'Top {count, number} results',
   },
+  loadingPage: {
+    id: 'loadingPage',
+    description: 'Accessible status label shown while a page skeleton loads.',
+    defaultMessage: 'Loading page',
+  },
 });

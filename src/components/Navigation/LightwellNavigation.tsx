@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { MessageDescriptor, useIntl } from 'react-intl';
 import messages from '../../locales/Messages';
 import { Nav, NavItem, NavList } from '@patternfly/react-core/dist/dynamic/components/Nav';
+import { Skeleton } from '@patternfly/react-core/dist/dynamic/components/Skeleton';
 import { useLocation } from 'react-router-dom';
 import ChromeLink, { LinkWrapperProps } from '../ChromeLink/ChromeLink';
 import { LIGHTWELL_PATH } from '../../utils/common';
 import { isNavItemVisible } from '../../utils/isNavItemVisible';
 import { NavItemPermission } from '../../@types/types';
+import './LightwellNavigation.scss';
 
 const CONTENT_SOURCES_FEATURES_URL = '/api/content-sources/v1.0/features/';
 
@@ -112,9 +114,22 @@ const LightwellNavigation = (): React.JSX.Element | null => {
     };
   }, []);
 
-  // Hide while loading permissions and when only one item remains (no tabs needed)
-  if (isLoading || visibleItems.length <= 1) {
-    return null;
+  // Reserve the subnav's height while permissions resolve so the page below
+  // doesn't jump when the tabs appear.
+  if (isLoading) {
+    return (
+      <div className="chr-c-lightwell-nav-loading" role="status" aria-label={intl.formatMessage(messages.lightwellNavigationLabel)}>
+        <Skeleton width="110px" height="16px" />
+        <Skeleton width="62px" height="16px" />
+        <Skeleton width="72px" height="16px" />
+        <Skeleton width="96px" height="16px" />
+      </div>
+    );
+  }
+
+  // No tabs needed, but keep the reserved band so the page below stays put.
+  if (visibleItems.length <= 1) {
+    return <div className="chr-c-lightwell-nav-spacer" aria-hidden="true" />;
   }
 
   const activeNav = getActiveLightwellNav(pathname);
