@@ -47,11 +47,16 @@ export type AnyNavItemPermission = { [K in keyof VisibilityFunctions]: NavItemPe
  * TODO: Move to the component once it is migrated to TS
  */
 export type NavItem = {
+  i18nKey?: string;
+  ignoreCase?: boolean;
+  product?: string;
+  routes?: NavItem[];
   id?: string;
   filterable?: boolean;
   isExternal?: boolean;
   isFedramp?: boolean;
   title?: string;
+  sourceTitle?: string;
   appId?: string;
   groupId?: string;
   expandable?: boolean;
