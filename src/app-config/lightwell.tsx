@@ -32,6 +32,9 @@ const lightwellConfig: AppConfig = {
       </>
     ),
     content: (pathname: string) => (isRepositoriesRoute(pathname) ? <PageSkeletonFallback {...LIGHTWELL_PAGE_SKELETON} /> : LoadingFallback),
+    // The app owns the page skeleton; the config above stays as the fallback for
+    // older app deployments and while the module chunk loads.
+    contentModule: { scope: 'lightwellExperience', module: './LoadingFallback' },
   },
   page: {
     isPlain: true,

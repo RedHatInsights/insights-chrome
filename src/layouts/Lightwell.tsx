@@ -7,7 +7,7 @@ import { useAtom, useSetAtom } from 'jotai';
 import { useFlag } from '@unleash/proxy-client-react';
 import { Header } from '../components/Header/Header';
 import RedirectBanner from '../components/Stratosphere/RedirectBanner';
-import { getContentLoadingFallback } from '../utils/app-loading-fallbacks';
+import AppContentFallback from '../utils/app-content-fallback';
 import ErrorComponent from '../components/ErrorComponents/DefaultErrorComponent';
 import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
@@ -119,7 +119,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
           module={LIGHTWELL_EXPERIENCE_REMOTE.module}
           appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
           ErrorComponent={<ErrorComponent />}
-          fallback={getContentLoadingFallback()}
+          fallback={<AppContentFallback />}
         />
       </Page>
       {Footer}
