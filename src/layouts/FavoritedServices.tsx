@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../locales/Messages';
 
 import { Masthead } from '@patternfly/react-core/dist/dynamic/components/Masthead';
 import { Page, PageSection } from '@patternfly/react-core/dist/dynamic/components/Page';
@@ -19,7 +21,9 @@ export type FavoritedServicesProps = {
 };
 
 const FavoritedServices = ({ Footer }: FavoritedServicesProps) => {
-  updateDocumentTitle('Favorited Services', true);
+  const intl = useIntl();
+  const title = intl.formatMessage(messages.favoritedServicesTitle);
+  updateDocumentTitle(title, true);
   const favoritedServices = useFavoritedServices();
   return (
     <div id="chrome-app-render-root">
@@ -36,7 +40,7 @@ const FavoritedServices = ({ Footer }: FavoritedServicesProps) => {
         <PageSection hasBodyWrapper={false} className="pf-v6-u-px-2xl-on-md pf-v6-m-fill">
           <Stack className="pf-v6-u-background-color-100">
             <StackItem className="pf-v6-u-pb-md">
-              <Title headingLevel="h2">Favorited Services</Title>
+              <Title headingLevel="h2">{title}</Title>
             </StackItem>
             {favoritedServices.length === 0 ? (
               <EmptyState />

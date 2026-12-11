@@ -6,12 +6,17 @@ import { User } from 'oidc-client-ts';
 import localforage from 'localforage';
 import { IntlProvider } from 'react-intl';
 import { BroadcastChannel } from 'broadcast-channel';
-import { useFlag } from '@unleash/proxy-client-react';
+import { UnleashClient, useFlag } from '@unleash/proxy-client-react';
 import ChromeAuthContext, { ChromeAuthContextValue } from '../../../src/auth/ChromeAuthContext';
 import chromeStore from '../../../src/state/chromeStore';
 import { degradedStateAtom } from '../../../src/state/atoms/degradedStateAtom';
 import { DEGRADED_HEADERS, healthyPaid, healthyUnsubscribed } from '../../../src/auth/entitlementsContract.fixture';
-import { ENTITLEMENTS_FALLBACK_FLAG, ENTITLEMENTS_TIMEOUT_MS, getEntitlementsCacheKey } from '../../../src/auth/entitlementsConstants';
+import {
+  ENTITLEMENTS_FALLBACK_FLAG,
+  ENTITLEMENTS_SERVICES_PATH,
+  ENTITLEMENTS_TIMEOUT_MS,
+  getEntitlementsCacheKey,
+} from '../../../src/auth/entitlementsConstants';
 import FeatureFlagsProvider from '../../../src/components/FeatureFlags/FeatureFlagsProvider';
 import DegradedStateBanner from '../../../src/components/DegradedStateBanner/DegradedStateBanner';
 import { getFeatureFlagsClient } from '../../../src/components/FeatureFlags/featureFlagsClient';
@@ -64,7 +69,11 @@ const ChildComponent = () => {
 };
 
 const Wrapper: React.FC<React.PropsWithChildren> = ({ children }) => {
-  return <JotaiProvider>{children}</JotaiProvider>;
+  return (
+    <JotaiProvider>
+      <IntlProvider locale="en">{children}</IntlProvider>
+    </JotaiProvider>
+  );
 };
 
 describe('ODIC Secured', () => {
@@ -295,6 +304,30 @@ describe('OIDCSecured entitlements outage', () => {
   };
   const cache = localforage.createInstance({ name: 'chrome-config-cache', driver: localforage.INDEXEDDB });
   const key = `v1:${getEntitlementsCacheKey(entitledUser.profile.org_id)}`;
+  const assertCacheEntry = (cacheKey: string, assertEntry: (entry: unknown) => void) => {
+    const timeout = Cypress.config('defaultCommandTimeout');
+    const pollInterval = 25;
+    // Give the polling timeout a chance to report the cache key before cy.then times out.
+    cy.then({ timeout: timeout + pollInterval }, () => {
+      let finished = false;
+      const poll = async () => {
+        while (!finished) {
+          const entry = await cache.getItem(cacheKey);
+          try {
+            assertEntry(entry);
+            return;
+          } catch {
+            await Cypress.Promise.delay(pollInterval);
+          }
+        }
+      };
+      return Cypress.Promise.resolve(poll())
+        .timeout(timeout, `Timed out after ${timeout}ms waiting for the assertion on IndexedDB cache entry "${cacheKey}" to pass`)
+        .finally(() => {
+          finished = true;
+        });
+    });
+  };
   const banner = '[data-ouia-component-id="DegradedStateBanner"]';
   let mountedAuth: AuthContextProps;
   let rerenderShell: (component: React.ReactElement) => void;
@@ -320,14 +353,14 @@ describe('OIDCSecured entitlements outage', () => {
   const renderShell = (auth: AuthContextProps) => (
     <AuthContext.Provider value={auth}>
       <JotaiProvider store={chromeStore}>
-        <OIDCSecured ssoUrl="" microFrontendConfig={{}}>
-          <FeatureFlagsProvider>
-            <IntlProvider locale="en">
+        <IntlProvider locale="en">
+          <OIDCSecured ssoUrl="" microFrontendConfig={{}}>
+            <FeatureFlagsProvider>
               <EntitlementsChild />
               <DegradedStateBanner />
-            </IntlProvider>
-          </FeatureFlagsProvider>
-        </OIDCSecured>
+            </FeatureFlagsProvider>
+          </OIDCSecured>
+        </IntlProvider>
       </JotaiProvider>
     </AuthContext.Provider>
   );
@@ -447,9 +480,7 @@ describe('OIDCSecured entitlements outage', () => {
     mountShell();
     assertMap(healthyPaid);
     cy.wait('@healthyEntitlements');
-    cy.then(() => cache.getItem(key))
-      .should('have.property', 'data')
-      .and('deep.equal', healthyPaid);
+    assertCacheEntry(key, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
     cy.then(() => cache.getItem<{ cachedAt: number }>(key)).then((entry) => {
       expect(entry!.cachedAt).to.be.a('number').and.at.most(Date.now());
       expect(cache.driver()).to.equal(localforage.INDEXEDDB);
@@ -464,9 +495,7 @@ describe('OIDCSecured entitlements outage', () => {
     });
     mountShell();
     assertMap(healthyPaid);
-    cy.then(() => cache.getItem(key))
-      .should('have.property', 'data')
-      .and('deep.equal', healthyPaid);
+    assertCacheEntry(key, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
     cy.then(() => {
       failing = true;
     });
@@ -503,9 +532,7 @@ describe('OIDCSecured entitlements outage', () => {
     cy.intercept('GET', '**/api/entitlements/v1/services**', { statusCode: 200, body: healthyPaid });
     mountShell();
     assertMap(healthyPaid);
-    cy.then(() => cache.getItem(key))
-      .should('have.property', 'data')
-      .and('deep.equal', healthyPaid);
+    assertCacheEntry(key, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
     cy.then(() => cache.setItem('v1:entitlements-services', { data: healthyPaid, cachedAt: Date.now() }));
     cy.intercept('GET', '**/api/entitlements/v1/services**', { statusCode: 503, body: {} });
     refreshShell('org-B');
@@ -564,22 +591,24 @@ describe('OIDCSecured entitlements outage', () => {
     cy.wait(2500);
     cy.then(() => expect(requests, "org A's single attempt plus org B's own request").to.equal(2));
     cy.then(() => cache.getItem(key)).should('be.null');
-    cy.then(() => cache.getItem(`v1:${getEntitlementsCacheKey('org-B')}`))
-      .should('have.property', 'data')
-      .and('deep.equal', healthyPaid);
+    assertCacheEntry(`v1:${getEntitlementsCacheKey('org-B')}`, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
   });
 
   it('takes the bounded path for a saved-preview user when the rollout targets preview', () => {
+    const userId = Cypress.currentTest.title;
     const order: string[] = [];
-    const flagUrls: string[] = [];
+    const identityFlagUrls: string[] = [];
     mockUserConfig(true);
     cy.intercept('GET', USER_CONFIG_PATH, (req) => {
       order.push('userConfig');
       req.reply({ statusCode: 200, body: { data: { uiPreview: true, uiPreviewSeen: true } } });
     });
     cy.intercept('GET', '**/api/featureflags/v0*', (req) => {
-      order.push('featureFlags');
-      flagUrls.push(req.url);
+      // Clients left by earlier tests may refresh. Only track requests for the user under test.
+      if (new URL(req.url).searchParams.get('userId') === userId) {
+        order.push('featureFlags');
+        identityFlagUrls.push(req.url);
+      }
       const toggle = (name: string, enabled: boolean) => ({ name, enabled, variant: { name: 'disabled', enabled: false }, impressionData: false });
       // Simulates an Unleash constraint `platform.chrome.ui.preview=true` on the fallback rollout.
       req.reply({
@@ -603,10 +632,8 @@ describe('OIDCSecured entitlements outage', () => {
         'one shared user config request'
       ).to.have.length(1);
       // The React provider reuses the bootstrap client instead of starting a second one for preview.
-      // Scoped to this identity: clients left by earlier tests in this spec may also refresh.
-      const identityUrls = flagUrls.filter((url) => new URL(url).searchParams.get('userId') === Cypress.currentTest.title);
-      expect(identityUrls, 'feature flag requests for this identity').to.have.length(1);
-      expect(requestsPreview(identityUrls[0])).to.equal(true);
+      expect(identityFlagUrls, 'feature flag requests for this identity').to.have.length(1);
+      expect(requestsPreview(identityFlagUrls[0])).to.equal(true);
     });
   });
 
@@ -638,13 +665,11 @@ describe('OIDCSecured entitlements outage', () => {
       cy.intercept('GET', '**/api/entitlements/v1/services**', { statusCode: 200, body: healthyPaid });
       mountShell();
       assertMap(healthyPaid);
-      cy.then(() => cache.getItem(key))
-        .should('have.property', 'data')
-        .and('deep.equal', healthyPaid);
+      assertCacheEntry(key, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
       cy.then(() => cy.spy(mountedAuth, method === 'logout' ? 'signoutRedirect' : 'revokeTokens').as('oidcLogout'));
       cy.contains('button', new RegExp(`^${method}$`)).click();
       cy.get('@oidcLogout').should('have.been.calledOnce');
-      cy.then(() => cache.getItem(key)).should('be.null');
+      assertCacheEntry(key, (entry) => expect(entry).to.be.null);
       cy.then(() => cache.getItem('v1:sso-config')).should('deep.equal', configEnvelope);
     });
   }
@@ -660,7 +685,7 @@ describe('OIDCSecured entitlements outage', () => {
       await remote.close();
     });
     cy.get('@nestedLogout').should('have.been.calledOnce');
-    cy.then(() => cache.getItem(key)).should('be.null');
+    assertCacheEntry(key, (entry) => expect(entry).to.be.null);
   });
 
   it('retains the warm entitlement key on legacy logout', () => {
@@ -718,23 +743,39 @@ describe('OIDCSecured entitlements outage', () => {
       variant: { name: 'disabled', enabled: false },
       impressionData: false,
     }));
-    cy.then(() => localStorage.setItem(`unleash:repository:${entitledUser.profile.org_id}:${Cypress.currentTest.title}:repo`, JSON.stringify(toggles)));
+    const userId = Cypress.currentTest.title;
+    cy.then(() => localStorage.setItem(`unleash:repository:${entitledUser.profile.org_id}:${userId}:repo`, JSON.stringify(toggles)));
     let flagStarted = 0;
     let entitlementsStarted = 0;
+    let flagRequested = false;
+    cy.then(() => {
+      // Bootstrap arms its deadline after start(), before Unleash finishes initialization and dispatches the GET.
+      const start = UnleashClient.prototype.start;
+      cy.stub(UnleashClient.prototype, 'start').callsFake(function (this: UnleashClient) {
+        if (this.getContext().userId === userId) flagStarted ||= performance.now();
+        return start.call(this);
+      });
+
+      // Mark the phase change in the browser, not when the Cypress proxy reports the request.
+      const open = XMLHttpRequest.prototype.open;
+      cy.stub(XMLHttpRequest.prototype, 'open').callsFake(function (this: XMLHttpRequest, method: string, url: string | URL, ...args: unknown[]) {
+        if (method === 'GET' && new URL(url, location.href).pathname === ENTITLEMENTS_SERVICES_PATH) entitlementsStarted ||= performance.now();
+        return Reflect.apply(open, this, [method, url, ...args]);
+      });
+    });
     cy.intercept('GET', '**/api/featureflags/v0*', (req) => {
-      flagStarted = Date.now();
+      flagRequested ||= new URL(req.url).searchParams.get('userId') === userId;
       req.reply({ delay: ENTITLEMENTS_TIMEOUT_MS + 2000, statusCode: 200, body: { toggles } });
     });
-    cy.intercept('GET', '**/api/entitlements/v1/services**', (req) => {
-      entitlementsStarted = Date.now();
-      req.reply({ delay: ENTITLEMENTS_TIMEOUT_MS + 2000, statusCode: 200, body: healthyPaid });
-    });
+    cy.intercept('GET', '**/api/entitlements/v1/services**', { delay: ENTITLEMENTS_TIMEOUT_MS + 2000, statusCode: 200, body: healthyPaid });
     mountShell(true, false);
     cy.contains(CHILD_TEXT, { timeout: 2 * ENTITLEMENTS_TIMEOUT_MS + 3000 }).should('exist');
     assertMap(healthyUnsubscribed);
     cy.then(() => {
+      expect(flagRequested, 'feature flag request for the current user').to.equal(true);
+      expect(flagStarted, 'Unleash start time').to.be.greaterThan(0);
       expect(entitlementsStarted - flagStarted, 'flag lookup phase (ms)').to.be.within(4500, 6500);
-      expect(Date.now() - entitlementsStarted, 'entitlement deadline phase (ms)').to.be.within(4500, 6500);
+      expect(performance.now() - entitlementsStarted, 'entitlement deadline phase (ms)').to.be.within(4500, 6500);
     });
     cy.get(banner).should('contain.text', 'Entitlements');
     cy.then(() => cache.getItem(key)).should('be.null');
@@ -744,18 +785,14 @@ describe('OIDCSecured entitlements outage', () => {
     cy.intercept('GET', '**/api/entitlements/v1/services**', { statusCode: 200, body: healthyPaid });
     mountShell();
     assertMap(healthyPaid);
-    cy.then(() => cache.getItem(key))
-      .should('have.property', 'data')
-      .and('deep.equal', healthyPaid);
+    assertCacheEntry(key, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
     mockFlags(false);
     cy.then(() => getUnleashClient().updateToggles());
     cy.intercept('GET', '**/api/entitlements/v1/services**', { statusCode: 503, body: {} });
     refreshShell();
     assertMap({});
     cy.get(banner).should('not.exist');
-    cy.then(() => cache.getItem(key))
-      .should('have.property', 'data')
-      .and('deep.equal', healthyPaid);
+    assertCacheEntry(key, (entry) => expect(entry).to.have.property('data').and.deep.equal(healthyPaid));
   });
 
   it('keeps fallback active while the independent degraded-banner toggle is disabled', () => {

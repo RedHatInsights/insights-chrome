@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import classNames from 'classnames';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Bullseye } from '@patternfly/react-core/dist/dynamic/layouts/Bullseye';
 import { Switch } from '@patternfly/react-core/dist/dynamic/components/Switch';
 import { Content, ContentVariants } from '@patternfly/react-core/dist/dynamic/components/Content';
@@ -16,11 +18,13 @@ import {
 import BetaInfoModal from './BetaInfoModal';
 import { userConfigAtom } from '../../state/atoms/userConfigAtom';
 import { degradedStateAtom } from '../../state/atoms/degradedStateAtom';
+import { ITLess } from '../../utils/common';
 import BetaSwitcherDropdown from './BetaSwitcherDropdown';
 
 import './BetaSwitcher.scss';
 
 const BetaSwitcher = () => {
+  const intl = useIntl();
   const [hideBanner, setHideBanner] = useAtom(hidePreviewBannerAtom);
   const layoutHidden = useAtomValue(layoutBannerHiddenAtom);
   const [isPreview, setIsPreview] = useAtom(isPreviewAtom);
@@ -45,12 +49,13 @@ const BetaSwitcher = () => {
     setUserPreviewSeen();
   };
 
-  if (hideBanner || layoutHidden) {
-    return null;
-  }
+  const betaInfoModal = !uiPreviewSeen ? <BetaInfoModal isOpen={isBetaModalOpen} toggleOpen={setIsBetaModalOpen} onAccept={handleBetaAccept} /> : null;
 
-  const currentMode = isPreview ? 'Preview' : 'production';
-  const changeModeContent = isPreview ? 'return to production, turn off' : 'see new pre-production features, turn on';
+  if (hideBanner || layoutHidden) {
+    // ITLess never shows the bar, but the settings menu's "Enable Preview mode" still opens this modal
+    // for first-time users (togglePreviewWithCheckAtom), so keep it mounted there. Other hidden cases are unchanged.
+    return ITLess() ? betaInfoModal : null;
+  }
 
   return (
     <div>
@@ -66,11 +71,12 @@ const BetaSwitcher = () => {
               id="preview-toggle"
               label={
                 <Content className="pf-v6-u-text-color-inverse" component={ContentVariants.small}>
-                  You&apos;re in Hybrid Cloud Console {currentMode} mode.{' '}
-                  <div className="pf-v6-u-display-none pf-v6-u-display-inline-on-md"> To {changeModeContent} Preview mode</div>
+                  {intl.formatMessage(isPreview ? messages.previewModeBanner : messages.productionModeBanner, {
+                    WideScreen: (chunks) => <div className="pf-v6-u-display-none pf-v6-u-display-inline-on-md">{chunks}</div>,
+                  })}
                 </Content>
               }
-              aria-label="preview-toggle"
+              aria-label={intl.formatMessage(messages.previewToggle)}
               isChecked={isPreview}
               isDisabled={userConfigDegraded}
               onChange={(_e, checked) => togglePreviewWithCheck(checked)}
@@ -84,7 +90,7 @@ const BetaSwitcher = () => {
           </SplitItem>
         ) : null}
       </Split>
-      {!uiPreviewSeen ? <BetaInfoModal isOpen={isBetaModalOpen} toggleOpen={setIsBetaModalOpen} onAccept={handleBetaAccept} /> : null}
+      {betaInfoModal}
     </div>
   );
 };

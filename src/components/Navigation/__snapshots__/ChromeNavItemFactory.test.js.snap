@@ -15,7 +15,11 @@ exports[`ChromeNavItemFactory should render chrome expandable nav item 1`] = `
         class="pf-v6-c-nav__link"
         id="test-id"
       >
-        bar
+        <span
+          class="pf-v6-c-nav__link-text"
+        >
+          bar
+        </span>
         <span
           class="pf-v6-c-nav__toggle"
         >

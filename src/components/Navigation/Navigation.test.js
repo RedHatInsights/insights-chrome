@@ -1,10 +1,14 @@
 import React from 'react';
 import { Provider as JotaiProvider } from 'jotai';
 import { MemoryRouter } from 'react-router-dom';
-import { act, render } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 import { useHydrateAtoms } from 'jotai/utils';
 import Navigation from './';
 import { isPreviewAtom } from '../../state/atoms/releaseAtom';
+import englishMessages from '../../locales/en.json';
+
+jest.unmock('react-intl');
 
 jest.mock('@unleash/proxy-client-react', () => {
   const actual = jest.requireActual('@unleash/proxy-client-react');
@@ -22,11 +26,13 @@ const HydrateAtoms = ({ initialValues, children }) => {
   return children;
 };
 
-const NavContextWrapper = ({ initialValues, children, initialEntries = ['/insights/dashboard'] }) => (
+const NavContextWrapper = ({ initialValues, children, initialEntries = ['/insights/dashboard'], locale = 'en', messages = englishMessages }) => (
   <MemoryRouter initialEntries={initialEntries}>
-    <JotaiProvider>
-      <HydrateAtoms initialValues={initialValues}>{children}</HydrateAtoms>
-    </JotaiProvider>
+    <IntlProvider locale={locale} messages={messages}>
+      <JotaiProvider>
+        <HydrateAtoms initialValues={initialValues}>{children}</HydrateAtoms>
+      </JotaiProvider>
+    </IntlProvider>
   </MemoryRouter>
 );
 
@@ -59,5 +65,21 @@ describe('ChromeNavItem', () => {
     expect(container.querySelectorAll('.chr-c-app-switcher--loading')).toHaveLength(0);
     expect(container.querySelectorAll('.chr-c-app-title')).toHaveLength(1);
     expect(container.querySelector('.chr-c-app-title').textContent).toEqual(navTitle);
+  });
+
+  test('keeps the Quickstarts OUIA ID when the link title is translated', () => {
+    localStorage.setItem('chrome:experimental:quickstarts', 'true');
+    try {
+      render(
+        <NavContextWrapper initialValues={defaultAtomValues} locale="fr" messages={{ ...englishMessages, quickstartsNavigationTitle: 'Guides de démarrage' }}>
+          <Navigation loaded schema={{ navItems: [], sortedLinks: [], title: navTitle }} />
+        </NavContextWrapper>
+      );
+
+      const link = screen.getByRole('link', { name: 'Guides de démarrage' });
+      expect(link.closest('li')).toHaveAttribute('data-ouia-component-id', 'Quickstarts');
+    } finally {
+      localStorage.removeItem('chrome:experimental:quickstarts');
+    }
   });
 });

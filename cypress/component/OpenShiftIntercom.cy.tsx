@@ -1,4 +1,5 @@
 import React from 'react';
+import { IntlProvider } from 'react-intl';
 import { ScalprumProvider } from '@scalprum/react-core';
 import { FlagProvider } from '@unleash/proxy-client-react';
 import OpenShiftIntercomModule, { OpenShiftIntercomModuleProps } from '../../src/components/OpenShiftIntercom/OpenShiftIntercomModule';
@@ -24,7 +25,7 @@ const mockUnleashConfig = {
 const TestWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <FlagProvider config={mockUnleashConfig}>
     <ScalprumProvider config={{}} api={{}}>
-      {children}
+      <IntlProvider locale="en">{children}</IntlProvider>
     </ScalprumProvider>
   </FlagProvider>
 );

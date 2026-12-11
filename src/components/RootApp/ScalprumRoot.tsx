@@ -197,7 +197,7 @@ const ChromeApiRoot = ({ config }: ChromeApiRootProps) => {
       addNavListener,
       deleteNavListener,
       addWsEventListener,
-      language,
+      locale: language,
     });
   }, [isPreview, chromeAuth.token, chromeAuth.refreshToken, language]);
 

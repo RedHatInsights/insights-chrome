@@ -1,4 +1,6 @@
 import React, { Fragment, Suspense, memo, useContext, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { useFlag } from '@unleash/proxy-client-react';
 import { useAtomValue } from 'jotai';
 import Tools from './Tools';
@@ -69,6 +71,7 @@ const MemoizedHeader = memo(
     email: string;
     isInternal?: boolean;
   }) => {
+    const intl = useIntl();
     const search = new URLSearchParams(window.location.search).keys().next().value ?? '';
     const isActivationPath = activationRequestURLs.includes(search);
     const { md } = useWindowWidth();
@@ -101,7 +104,7 @@ const MemoizedHeader = memo(
             </MastheadLogo>
             {isLightwellHeader ? (
               <ChromeLink href="/lightwell" className="chr-c-masthead__lightwell-title pf-v6-u-font-size-xl pf-v6-u-mt-xs chr-m-plain">
-                Lightwell
+                {intl.formatMessage(messages.lightwellProductName)}
               </ChromeLink>
             ) : (
               !(!md && searchOpen) && <AllServicesDropdown />

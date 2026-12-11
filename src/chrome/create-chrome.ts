@@ -45,8 +45,8 @@ export type CreateChromeContextConfig = {
   addNavListener: (cb: NavListener) => number;
   deleteNavListener: (id: number) => void;
   addWsEventListener: AddChromeWsEventListener;
-  /** resolved console language (language detection flow, spike) */
-  language: string;
+  /** Resolved console locale exposed as `chrome.locale`: one of the supported catalog IDs, or `'en'` while the language-detection flag is off. */
+  locale: string;
 };
 
 export const createChromeContext = ({
@@ -61,7 +61,7 @@ export const createChromeContext = ({
   addNavListener,
   deleteNavListener,
   addWsEventListener,
-  language,
+  locale,
 }: CreateChromeContextConfig): ChromeAPI => {
   const fetchPermissions = createFetchPermissionsWatcher(chromeAuth.getUser);
   const visibilityFunctions = getVisibilityFunctions();
@@ -156,7 +156,7 @@ export const createChromeContext = ({
 
   const isITLessEnv = ITLess();
 
-  const api: ChromeAPI & { language: string } = {
+  const api: ChromeAPI & { locale: string } = {
     ...actions,
     addWsEventListener,
     auth: {
@@ -214,7 +214,7 @@ export const createChromeContext = ({
     },
     isBeta: () => isPreview,
     isChrome2: true,
-    language,
+    locale,
     enable: debugFunctions,
     isDemo: () => Boolean(Cookies.get('cs_demo')),
     isPenTest: () => Boolean(Cookies.get('x-rh-insights-pentest')),
