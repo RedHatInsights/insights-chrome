@@ -29,10 +29,11 @@ type FeatureFlagToggle = { name?: string; enabled?: boolean; impressionData?: bo
 async function stubAmplitudeEnvironment(page: Page) {
   await clearCachedFeatureFlags(page);
 
-  // Global setup disables analytics; re-enable it for this test.
+  // Clear global setup's analytics disables and opt in on the local-dev host.
   await page.addInitScript(() => {
     localStorage.removeItem('chrome:analytics:disable');
     localStorage.removeItem('chrome:segment:disable');
+    localStorage.setItem('chrome:analytics:local-dev', 'true');
   });
 
   let chromeAnalyticsConfigIntercepted = false;
@@ -162,6 +163,8 @@ test.describe('Amplitude Autocapture - Enriched User Properties', () => {
 
   test('should not send Amplitude requests when feature flag is disabled', async ({ page }) => {
     await clearCachedFeatureFlags(page);
+    // Exercise the feature flag, not the local-dev hostname guard.
+    await page.addInitScript(() => localStorage.setItem('chrome:analytics:local-dev', 'true'));
 
     // Intercept Unleash feature flags and DISABLE Amplitude autocapture
     await page.route('**/api/featureflags/v0**', async (route) => {

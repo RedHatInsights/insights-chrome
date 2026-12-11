@@ -36,10 +36,11 @@ test.describe('Segment Group Traits - organization_name', () => {
   test('should include organization_name in group traits sent to the connections endpoint', async ({ page }) => {
     await clearCachedFeatureFlags(page);
 
-    // Re-enable analytics — global setup disables them for other tests
+    // Clear global setup's analytics disables and opt in on the local-dev host.
     await page.addInitScript(() => {
       localStorage.removeItem('chrome:analytics:disable');
       localStorage.removeItem('chrome:segment:disable');
+      localStorage.setItem('chrome:analytics:local-dev', 'true');
     });
 
     // Collect all Segment API requests hitting the connections endpoint.
@@ -67,9 +68,10 @@ test.describe('Segment Group Traits - organization_name', () => {
             });
           }
         }
+        await route.fulfill({ status: 200, json: { success: true } });
+        return;
       }
 
-      // Let the request continue so the SDK doesn't stall
       await route.continue();
     });
 
