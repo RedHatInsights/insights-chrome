@@ -9,9 +9,15 @@ describe('app loading fallbacks', () => {
 
     expect(config?.page).toEqual({ isPlain: true, className: 'chr-c-page--lightwell' });
     expect(config?.loading?.shell).toBeTruthy();
-    expect(config?.loading?.content).toBeTruthy();
     expect(getShellLoadingFallback(LIGHTWELL_BUNDLE_ID)).toBe(config?.loading?.shell);
-    expect(getContentLoadingFallback(LIGHTWELL_BUNDLE_ID)).toBe(config?.loading?.content);
+    expect(typeof config?.loading?.content).toBe('function');
+  });
+
+  it('uses the table skeleton only on the repositories route', () => {
+    expect(getContentLoadingFallback(LIGHTWELL_BUNDLE_ID, '/lightwell')).not.toBe(LoadingFallback);
+    expect(getContentLoadingFallback(LIGHTWELL_BUNDLE_ID, '/lightwell/')).not.toBe(LoadingFallback);
+    expect(getContentLoadingFallback(LIGHTWELL_BUNDLE_ID, '/lightwell/beacon')).toBe(LoadingFallback);
+    expect(getContentLoadingFallback(LIGHTWELL_BUNDLE_ID, '/lightwell/lens/report')).toBe(LoadingFallback);
   });
 
   it('keeps the generic spinner for bundles without config', () => {

@@ -6,14 +6,6 @@
   --chr-page-skeleton-row-height: 38px;
   --chr-page-skeleton-header-row-height: 38px;
 
-  &__subnav {
-    display: flex;
-    align-items: center;
-    gap: var(--pf-t--global--spacer--xl);
-    min-height: 45px;
-    padding-inline: var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--2xl);
-  }
-
   &__breadcrumbs {
     display: flex;
     align-items: center;
@@ -33,7 +25,6 @@
     padding: var(--chr-page-skeleton-header-padding) var(--chr-page-skeleton-header-padding-inline);
   }
 
-  &__subnav + &__header,
   &__breadcrumbs + &__header {
     margin-top: var(--pf-t--global--spacer--lg);
   }

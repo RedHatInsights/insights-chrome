@@ -12,8 +12,6 @@ export type PageSkeletonFallbackProps = {
   rows?: number;
   /** CSS grid track sizes, one entry per table column. */
   columns?: string[];
-  /** Reserve the horizontal subnav band (matches the console subnav height). */
-  subnav?: boolean;
   breadcrumbs?: boolean;
   /** Minimum height of the header block (title, description, action). */
   headerHeight?: number;
@@ -32,15 +30,15 @@ export type PageSkeletonFallbackProps = {
 };
 
 /**
- * Generic page-shaped loading skeleton for app routes: an optional subnav and
- * breadcrumb placeholder, a title/description/action header, and a table card.
- * Bundles opt in through `app-loading-fallbacks` and can pass their own
- * dimensions so the hand-off to the app's own skeleton is seamless.
+ * Generic page-shaped loading skeleton for app routes: an optional breadcrumb
+ * placeholder, a title/description/action header, and a table card. Bundles opt
+ * in through `app-loading-fallbacks` and can pass their own dimensions so the
+ * hand-off to the app's own skeleton is seamless. Shell-level chrome (subnav)
+ * is rendered by chrome itself, not here.
  */
 const PageSkeletonFallback = ({
   rows = 6,
   columns = DEFAULT_COLUMNS,
-  subnav = false,
   breadcrumbs = false,
   headerHeight,
   headerPadding,
@@ -64,21 +62,13 @@ const PageSkeletonFallback = ({
 
   return (
     <div className="chr-c-page-skeleton-fallback" style={style} role="status" aria-label={loadingLabel} data-ouia-component-id="app-loading-skeleton">
-      {subnav && (
-        <div className="chr-c-page-skeleton-fallback__subnav">
-          <Skeleton width="110px" height="16px" />
-          <Skeleton width="62px" height="16px" />
-          <Skeleton width="72px" height="16px" />
-          <Skeleton width="96px" height="16px" />
-        </div>
-      )}
       {breadcrumbs && (
         <div className="chr-c-page-skeleton-fallback__breadcrumbs">
           <Skeleton width="220px" height="16px" />
         </div>
       )}
       <div className="chr-c-page-skeleton-fallback__header">
-        <Skeleton width="240px" height="36px" screenreaderText={loadingLabel} />
+        <Skeleton width="240px" height="36px" />
         <Skeleton className="chr-c-page-skeleton-fallback__description" width="228px" height="24px" />
         <Skeleton className="chr-c-page-skeleton-fallback__description" width="158px" height="24px" />
         <Skeleton className="chr-c-page-skeleton-fallback__action" width="150px" height="37px" />

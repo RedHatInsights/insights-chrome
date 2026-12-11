@@ -10,9 +10,10 @@
   flex: 1;
   min-height: 0;
   height: auto;
-  grid-template-areas: 'header' 'subnav' 'main';
+  // The subnav renders inside `page__main`, not as a page-grid row.
+  grid-template-areas: 'header' 'main';
   grid-template-columns: 1fr;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
 
   --pf-v6-c-page--masthead--main-container--GridArea: main;
   --pf-v6-c-page__main-container--GridArea: main;
@@ -72,11 +73,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--pf-t--global--spacer--lg);
-  }
-
-  .pf-v6-c-page__main-section {
-    margin: 0;
-    padding: 0;
   }
 
   // No search field in the Lightwell masthead, so the All services toggle does not

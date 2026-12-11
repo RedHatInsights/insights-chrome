@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
 
+/** Content fallback, optionally chosen per route by pathname. */
+export type AppContentFallback = ReactNode | ((pathname: string) => ReactNode);
+
 export type AppLoadingConfig = {
   /** Fallback shown by the shell before the app's layout mounts. */
   shell?: ReactNode;
   /** Fallback shown inside the app's layout, aligned with its content. */
-  content?: ReactNode;
+  content?: AppContentFallback;
 };
 
 export type AppPageConfig = {

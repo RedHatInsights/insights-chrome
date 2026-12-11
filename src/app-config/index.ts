@@ -10,4 +10,4 @@ const APP_CONFIGS: AppConfig[] = [lightwellConfig];
 export const getAppConfig = (bundle: string | undefined): AppConfig | undefined =>
   bundle ? APP_CONFIGS.find((config) => config.bundleId === bundle) : undefined;
 
-export type { AppConfig, AppLoadingConfig, AppPageConfig } from './types';
+export type { AppConfig, AppContentFallback, AppLoadingConfig, AppPageConfig } from './types';
