@@ -9,28 +9,29 @@ import ServiceIcon, { FavorableIcons } from '../FavoriteServices/ServiceIcon';
 import { Split, SplitItem } from '@patternfly/react-core/dist/dynamic/layouts/Split';
 
 type AllServicesBundleProps = Omit<BundleNavigation, 'navItems'> & { navItems: (NavItem & { ouiaId?: string })[] };
+type BundleLink = React.ComponentProps<typeof AllServicesLink> & Pick<NavItem, 'sourceTitle'>;
 
 const AllServicesBundle = ({ id, title, description, navItems }: AllServicesBundleProps) => {
-  const items = navItems.flatMap<React.ComponentProps<typeof AllServicesLink>>(({ href, title, navItems: childNavItems, id, isExternal, ouiaId }) => {
+  const items = navItems.flatMap<BundleLink>(({ href, title, sourceTitle, navItems: childNavItems, isExternal, ouiaId }) => {
     return childNavItems
-      ? childNavItems.flatMap(({ navItems: nestedNavItems, title: childTitle, href: subHref, id: subId, isExternal }) => {
+      ? childNavItems.flatMap(({ navItems: nestedNavItems, title: childTitle, sourceTitle: childSourceTitle, href: subHref, isExternal }) => {
           return nestedNavItems
-            ? nestedNavItems.map(({ href: childHref, id: nestedId, title: nestedTitle, isExternal }) => ({
+            ? nestedNavItems.map(({ href: childHref, title: nestedTitle, sourceTitle: nestedSourceTitle, isExternal }) => ({
                 title: nestedTitle,
+                sourceTitle: nestedSourceTitle,
                 href: childHref,
-                id: nestedId,
                 bundleTitle: title,
                 sectionTitle: childTitle,
                 isExternal: isExternal,
               }))
-            : { href: subHref, title: childTitle, id: subId, bundleTitle: title, isExternal };
+            : { href: subHref, title: childTitle, sourceTitle: childSourceTitle, bundleTitle: title, isExternal };
         })
-      : { href, title, id, isExternal, ouiaId };
+      : { href, title, sourceTitle, isExternal, ouiaId };
   });
 
-  const itemOverview = items.find((item) => item.title === 'Overview');
-  const itemLearningResources = items.find((item) => item.title === 'Learning Resources');
-  const itemDashboard = items.find((item) => item.title === 'Dashboard');
+  const itemOverview = items.find((item) => (item.sourceTitle ?? item.title) === 'Overview');
+  const itemLearningResources = items.find((item) => (item.sourceTitle ?? item.title) === 'Learning Resources');
+  const itemDashboard = items.find((item) => (item.sourceTitle ?? item.title) === 'Dashboard');
 
   const bundleIcon = useMemo(() => {
     switch (id) {
