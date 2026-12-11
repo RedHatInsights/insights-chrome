@@ -247,7 +247,10 @@
       "phase": "pending"
     },
     "ja": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "883ef4e2568cdb40fc6b790466f5415d400fe29f"
+      ]
     },
     "ko": {
       "phase": "pending"
