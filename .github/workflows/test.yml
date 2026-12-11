@@ -14,12 +14,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Node setup
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       # npm ci always reinstalls node_modules from scratch, so only cache the Cypress binary download
-      - uses: actions/cache@v5
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cypress-cache
         with:
           path: |
@@ -35,13 +35,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Node setup
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       - run: npm ci
       - run: npm run test -- --coverage
-      - uses: codecov/codecov-action@v6
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: ./coverage/clover.xml
   # lint
@@ -52,7 +52,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Node setup
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
@@ -68,12 +68,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Node setup
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
       # npm ci always reinstalls node_modules from scratch, so only cache the Cypress binary download
-      - uses: actions/cache@v5
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cypress-cache
         with:
           path: |
@@ -81,7 +81,7 @@ jobs:
             .cypress-cache
           key: install-cache-${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
       - run: npm ci
-      - uses: cypress-io/github-action@v6
+      - uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
         with:
           component: true
           install: false
@@ -94,7 +94,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Node setup
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
