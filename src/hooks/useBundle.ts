@@ -1,5 +1,9 @@
+import { useAtomValue } from 'jotai';
+import { useIntl } from 'react-intl';
 import type { IntlShape, MessageDescriptor } from 'react-intl';
 import messages from '../locales/Messages';
+import { feoMessagesAtom } from '../state/atoms/feoLocaleAtom';
+import { FeoMessages, localizeBundleTitle } from '../utils/feoLocalization';
 
 export const isAnsible = (sections: string[]) => (sections.includes('ansible') && sections.includes('insights') ? 1 : 0);
 
@@ -31,7 +35,7 @@ const bundleTitleMessages: Record<string, MessageDescriptor & { defaultMessage: 
   support: messages.supportBundleName,
 };
 
-// Chrome API and local search continue to use the canonical English titles.
+// Canonical English titles for the Chrome API and local search.
 export const bundleMapping: Record<string, string> = Object.fromEntries(
   Object.entries(bundleTitleMessages).map(([id, message]) => [id, message.defaultMessage])
 );
@@ -42,9 +46,24 @@ export function getBundleDisplayTitle(bundleId: string, formatMessage: IntlShape
   }
 }
 
-const useBundle = () => {
+/**
+ * Bundle id and title for the current URL, localized with the given FEO
+ * messages (English without them). Plain function, not a hook: it backs
+ * chrome.getBundleData() and chrome.updateDocumentTitle(), which tenant apps
+ * call from effects and callbacks outside a render.
+ */
+export function getBundleData(feoMessages: FeoMessages = {}) {
   const bundleId = getUrl('bundle');
-  return { bundleId, bundleTitle: bundleMapping[bundleId] || bundleId };
+  const bundleTitle = localizeBundleTitle(bundleMapping[bundleId] || bundleId, bundleId, feoMessages);
+  return { bundleId, bundleTitle };
+}
+
+const useBundle = () => {
+  const { formatMessage } = useIntl();
+  const feoMessages = useAtomValue(feoMessagesAtom);
+  const bundleId = getUrl('bundle');
+  const displayTitle = getBundleDisplayTitle(bundleId, formatMessage) ?? bundleId;
+  return { bundleId, bundleTitle: localizeBundleTitle(displayTitle, bundleId, feoMessages) };
 };
 
 export default useBundle;

@@ -6,7 +6,7 @@ const filterNavItemsByTitle = (items: NavItem[], search: string): NavItem[] => {
 
   return items
     .map((item) => {
-      const matches = item.title?.toLowerCase().includes(lowerSearch);
+      const matches = item.title?.toLowerCase().includes(lowerSearch) || item.sourceTitle?.toLowerCase().includes(lowerSearch);
 
       if (matches) {
         return item;
