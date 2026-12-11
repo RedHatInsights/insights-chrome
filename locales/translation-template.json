@@ -60,8 +60,8 @@
     "description": "Introductory help on the All Services page. Keep the empty StarIcon tag where the icon should appear in the sentence."
   },
   "allServicesLoadError": {
-    "defaultMessage": "Error",
-    "description": "Fallback text replacing the All Services page when the service catalog cannot be loaded."
+    "defaultMessage": "Some services could not be loaded. Try refreshing the page.",
+    "description": "Inline warning shown above the All Services catalog when service tiles fail to load."
   },
   "allServicesMenuToggle": {
     "defaultMessage": "All services",

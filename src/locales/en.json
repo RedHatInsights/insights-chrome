@@ -14,7 +14,7 @@
   "aiExperienceIconAlt": "AI Experience",
   "allServicesClearFilters": "Clear all filters",
   "allServicesFavoriteInstructions": "Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ( <StarIcon></StarIcon> ) to add it to your favorites.",
-  "allServicesLoadError": "Error",
+  "allServicesLoadError": "Some services could not be loaded. Try refreshing the page.",
   "allServicesMenuToggle": "All services",
   "allServicesNoMatch": "No results match the filter criteria. Clear all filters and try again.",
   "allServicesTitle": "All Services",

@@ -9,6 +9,7 @@ import { SearchInput } from '@patternfly/react-core/dist/dynamic/components/Sear
 import { Spinner } from '@patternfly/react-core/dist/dynamic/components/Spinner';
 import { Content } from '@patternfly/react-core/dist/dynamic/components/Content';
 import { Title } from '@patternfly/react-core/dist/dynamic/components/Title';
+import { Alert, AlertVariant } from '@patternfly/react-core/dist/dynamic/components/Alert';
 import FilterIcon from '@patternfly/react-icons/dist/dynamic/icons/filter-icon';
 import StarIcon from '@patternfly/react-icons/dist/dynamic/icons/star-icon';
 import { Header } from '../components/Header/Header';
@@ -116,10 +117,6 @@ const AllServices = ({ Footer }: AllServicesProps) => {
     }
   }, [filterValue, originalBundles]);
 
-  if (error) {
-    return <div>{intl.formatMessage(Messages.allServicesLoadError)}</div>;
-  }
-
   const sections = linkSections;
 
   return (
@@ -139,6 +136,7 @@ const AllServices = ({ Footer }: AllServicesProps) => {
         })}
       >
         <RedirectBanner />
+        {error && <Alert variant={AlertVariant.warning} title={intl.formatMessage(Messages.allServicesLoadError)} isInline />}
         {!ready ? (
           <Bullseye>
             <Spinner size="xl" />
