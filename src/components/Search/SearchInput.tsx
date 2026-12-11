@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import classNames from 'classnames';
 import debounce from 'lodash/debounce';
 import { Bullseye } from '@patternfly/react-core/dist/dynamic/layouts/Bullseye';
@@ -16,7 +18,7 @@ import ChromeLink from '../ChromeLink';
 import SearchTitle from './SearchTitle';
 import SearchDescription from './SearchDescription';
 import { useAtomValue } from 'jotai';
-import { asyncLocalOrama } from '../../state/atoms/localSearchAtom';
+import { asyncLocalOrama, localSearchIndexRevisionAtom } from '../../state/atoms/localSearchAtom';
 import { localQuery } from '../../utils/localSearch';
 import { isPreviewAtom } from '../../state/atoms/releaseAtom';
 import { ReleaseEnv } from '@redhat-cloud-services/types/index.js';
@@ -43,6 +45,7 @@ type SearchInputListener = {
 };
 
 const SearchInput = ({ onStateChange }: SearchInputListener) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [currentFeedbackType, setcurrentFeedbackType] = useState<SearchFeedbackType>();
@@ -52,6 +55,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
   const { ready, analytics } = useSegment();
   const blockCloseEvent = useRef(false);
   const asyncLocalOramaData = useAtomValue(asyncLocalOrama);
+  const indexRevision = useAtomValue(localSearchIndexRevisionAtom);
 
   const closeMenu = useCallback(() => {
     setIsOpen(false);
@@ -69,7 +73,6 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
 
   const debouncedTrack = useCallback(analytics ? debounce(analytics.track, 1000) : () => null, [analytics]);
 
-  const isMounted = useRef(false);
   const toggleRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -158,14 +161,12 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
   };
 
   useEffect(() => {
-    isMounted.current = true;
     // make sure the menu does not overflow the screen and creates extra space bellow the main content
     window.addEventListener('resize', handleWindowResize);
     // calculate initial max height
     handleWindowResize();
     return () => {
       window.removeEventListener('resize', handleWindowResize);
-      isMounted.current = false;
     };
   }, [isOpen, menuRef, resultCount]);
 
@@ -178,14 +179,27 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
     };
   }, [isOpen, menuRef]);
 
-  const handleChange: SearchInputProps['onChange'] = async (_e, value) => {
-    setSearchValue(value);
-    setIsFetching(true);
-    const results = await localQuery(asyncLocalOramaData, value, isPreview ? ReleaseEnv.PREVIEW : ReleaseEnv.STABLE, 'services');
-    setSearchItems(results ?? []);
-    if (isMounted.current) {
+  useEffect(() => {
+    let cancelled = false;
+    if (!searchValue) {
+      setSearchItems([]);
       setIsFetching(false);
+      return;
     }
+    setIsFetching(true);
+    localQuery(asyncLocalOramaData, searchValue, isPreview ? ReleaseEnv.PREVIEW : ReleaseEnv.STABLE, 'services').then((results) => {
+      if (!cancelled) {
+        setSearchItems(results);
+        setIsFetching(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [asyncLocalOramaData, indexRevision, searchValue, isPreview]);
+
+  const handleChange: SearchInputProps['onChange'] = (_e, value) => {
+    setSearchValue(value);
     if (ready && analytics) {
       debouncedTrack('chrome.search-query', { query: value });
     }
@@ -208,7 +222,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
 
   const toggle = (
     <PFSearchInput
-      placeholder="Search for services"
+      placeholder={intl.formatMessage(messages.searchForServices)}
       value={searchValue}
       onChange={handleChange}
       onClear={(ev) => {
@@ -222,7 +236,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
         expandableInput: {
           isExpanded: willExpand(),
           onToggleExpand,
-          toggleAriaLabel: 'Expandable search input toggle',
+          toggleAriaLabel: intl.formatMessage(messages.expandableServiceSearchToggle),
         },
       }}
       onClick={onInputClick}
@@ -255,7 +269,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
           ) : (
             <>
               {internalItems.length > 0 && (
-                <MenuGroup label={`Top ${internalItems.length} results`}>
+                <MenuGroup label={intl.formatMessage(messages.searchTopResults, { count: internalItems.length })}>
                   {internalItems.map((item) => (
                     <MenuItem
                       onKeyDown={onResultKeyDown}
@@ -270,7 +284,7 @@ const SearchInput = ({ onStateChange }: SearchInputListener) => {
                 </MenuGroup>
               )}
               {externalItems.length > 0 && (
-                <MenuGroup label="External resources">
+                <MenuGroup label={intl.formatMessage(messages.searchExternalResources)}>
                   {externalItems.map((item) => (
                     <MenuItem
                       onKeyDown={onResultKeyDown}

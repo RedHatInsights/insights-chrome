@@ -330,6 +330,14 @@ spec:
             done'
             echo "Dev server is ready! Running tests."
 
+            # Temporary diagnostic: let Akamai correlate the observed source IP.
+            STAGE_CONFIG_URL=https://console.stage.redhat.com/api/chrome-service/v1/static/fed-modules-generated.json
+            printf 'Stage egress probe: %s %s\n' "$(date -u +%FT%TZ)" "$STAGE_CONFIG_URL"
+            if ! (set -o pipefail; curl -q --noproxy '*' --max-time 10 --silent --dump-header - --output /dev/null "$STAGE_CONFIG_URL" |
+              awk 'tolower($0) ~ /^(http\/|x-rh-edge-(reference-id|request-id|cache-status):)/ { sub(/\r$/, ""); print }'); then
+              echo 'Stage egress probe could not complete; continuing with Playwright.'
+            fi
+
             echo "Running Playwright e2e tests"
             E2E_USER="$CHROME_ACCOUNT" E2E_PASSWORD="$CHROME_PASSWORD" npx playwright test --add-reporter=list
             echo "Tests finished. Killing dev server (PID: $DEV_SERVER_PID)..."

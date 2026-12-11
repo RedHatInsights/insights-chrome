@@ -19,14 +19,14 @@ export type BetaInfoModalProps = {
 const BetaInfoModal = ({ isOpen, onClick, onCancel, menuItemClicked }: BetaInfoModalProps) => {
   const intl = useIntl();
   return (
-    <Modal aria-label="Beta info modal" isOpen={isOpen} onClose={onCancel} variant={ModalVariant.medium}>
+    <Modal aria-label={intl.formatMessage(messages.betaInfoModalLabel)} isOpen={isOpen} onClose={onCancel} variant={ModalVariant.medium}>
       <Bullseye>
         <div className="pf-v6-u-m-md pf-v6-u-text-align-center">
           <Icon size="xl" iconSize="xl" status="info" className="pf-v6-u-m-md">
             <InfoCircleIcon />
           </Icon>
           <Content>
-            <Content component="h2">{`${menuItemClicked} is only available in our Preview Environment`}</Content>
+            <Content component="h2">{intl.formatMessage(messages.previewOnlyFeatureTitle, { feature: String(menuItemClicked) })}</Content>
             <Content component="p">{intl.formatMessage(messages.tryThisFeatureInBeta)}</Content>
             <Content component="p">{intl.formatMessage(messages.afterBetaUse)}</Content>
           </Content>

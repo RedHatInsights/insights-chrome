@@ -7,14 +7,11 @@ import { moduleRoutesAtom } from '../state/atoms/chromeModuleAtom';
 import { navigationAtom } from '../state/atoms/navigationAtom';
 import { Navigation, RouteDefinition } from '../@types/types';
 
-jest.mock('./useBundle', () => ({
-  __esModule: true,
-  default: () => ({ bundleId: 'insights', bundleTitle: 'RHEL' }),
-  getUrl: () => 'insights',
-}));
-
 describe('useBreadcrumbsLinks', () => {
+  afterEach(() => jsdomReset());
+
   const createWrapper = (pathname: string, routes: RouteDefinition[] = [], navigation: { [key: string]: Navigation } = {}) => {
+    jsdomReconfigure({ url: `https://localhost${pathname}` });
     const store = createStore();
     store.set(moduleRoutesAtom, routes);
     store.set(navigationAtom, navigation);
