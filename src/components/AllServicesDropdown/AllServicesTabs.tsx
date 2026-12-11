@@ -7,7 +7,7 @@ import { Tab, TabProps, TabTitleText, Tabs, TabsProps } from '@patternfly/react-
 import AngleRightIcon from '@patternfly/react-icons/dist/dynamic/icons/angle-right-icon';
 import StarIcon from '@patternfly/react-icons/dist/dynamic/icons/star-icon';
 
-import { FAVORITE_TAB_ID, TAB_CONTENT_ID } from './common';
+import { FAVORITE_TAB_ID, TAB_CONTENT_ID, getServiceTabKey } from './common';
 import type { AllServicesSection as AllServicesSectionType } from '../AllServices/allServicesLinks';
 import { Content, ContentVariants } from '@patternfly/react-core/dist/dynamic/components/Content';
 import { Link } from 'react-router-dom';
@@ -26,7 +26,7 @@ export type AllServicesTabsProps = {
   onToggle: TabsProps['onToggle'];
   linkSections: AllServicesSectionType[];
   tabContentRef: React.RefObject<HTMLElement>;
-  onTabClick: (section: AllServicesSectionType, index: number | string) => void;
+  onTabClick: (tabKey: string | number) => void;
   activeTabTitle: string;
   setIsExpanded: (isExpanded: boolean) => void;
 };
@@ -147,7 +147,7 @@ const AllServicesTabs = ({
         />
         {/* The tabs children type is busted and does not accept array. Hence the fragment wrapper */}
         {linkSections.map((section, index) => {
-          const eventKey = `${index}-${section.id}`;
+          const eventKey = getServiceTabKey(section, index);
           return (
             <TabWrapper
               ouiaId={`AllServices-${section.id}-Tab`}
@@ -163,7 +163,7 @@ const AllServicesTabs = ({
               }
               tabContentId={TAB_CONTENT_ID}
               tabContentRef={tabContentRef}
-              onClick={() => onTabClick(section, eventKey)}
+              onClick={() => onTabClick(eventKey)}
             />
           );
         })}
