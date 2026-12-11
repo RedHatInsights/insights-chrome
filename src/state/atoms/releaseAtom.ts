@@ -6,7 +6,7 @@ import { SearchPermissionsCache } from './localSearchAtom';
 import { WritableAtom, atom } from 'jotai';
 import { userConfigAtom } from './userConfigAtom';
 import { ChromeUserConfig } from '../../utils/initUserConfig';
-import { LIGHTWELL_BUNDLE_ID } from '../../utils/common';
+import { ITLess, LIGHTWELL_BUNDLE_ID } from '../../utils/common';
 import { getUrl } from '../../hooks/useBundle';
 
 const isLightwellBundle = getUrl('bundle') === LIGHTWELL_BUNDLE_ID;
@@ -105,12 +105,22 @@ export const hidePreviewBannerAtom = atomWithToggle(initialHidePreviewBanner, as
   }
 });
 
+const layoutBannerHiddenRequestAtom = atom(isLightwellBundle);
+
 /**
  * Atom for layouts to signal that the preview banner should be hidden.
  * Initialized from the active bundle ID so the banner never renders on Lightwell routes,
  * even before any component mounts.
+ * The banner is never shown in ITLess (FedRAMP) environments, so this always reads true there, even
+ * after a layout writes false (Lightwell does on unmount). ITLess() is evaluated on read, not at module load.
  */
-export const layoutBannerHiddenAtom = atom(isLightwellBundle);
+export const layoutBannerHiddenAtom = atom(
+  (get) => {
+    const hiddenByLayout = get(layoutBannerHiddenRequestAtom);
+    return ITLess() || hiddenByLayout;
+  },
+  (get, set, hidden: boolean) => set(layoutBannerHiddenRequestAtom, hidden)
+);
 
 /**
  * Atom for layouts to signal that the glass theme should be force-enabled.
