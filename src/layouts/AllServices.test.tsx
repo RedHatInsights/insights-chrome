@@ -17,7 +17,7 @@ jest.mock('../components/Stratosphere/RedirectBanner', () => ({
 
 jest.mock('../components/AllServices/AllServicesSection', () => ({
   __esModule: true,
-  default: () => <div data-testid="mock-all-services-section">AllServicesSection</div>,
+  default: ({ title }: { title: string }) => <div data-testid="mock-all-services-section">{title}</div>,
 }));
 
 jest.unmock('react-intl');
@@ -38,7 +38,7 @@ jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: (flagName: string) => mockUseFlag(flagName),
 }));
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider, createStore } from 'jotai';
@@ -47,7 +47,7 @@ import { drawerPanelContentAtom } from '../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
 import InternalChromeContext from '../utils/internalChromeContext';
-import { visibleBundlesAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
+import { visibleBundlesAtom, visibleServiceTilesAtom, visibleServiceTilesErrorAtom, visibleServiceTilesReadyAtom } from '../state/atoms/visibleBundlesAtom';
 import englishMessages from '../locales/en.json';
 
 const mockUser = {
@@ -92,6 +92,7 @@ const renderAllServices = (flagOverrides: Record<string, boolean> = {}, store = 
   const flags = { ...defaultFlags, ...flagOverrides };
   mockUseFlag.mockImplementation((name: string) => flags[name] ?? false);
 
+  store.set(visibleServiceTilesAtom, [{ title: 'Available services', links: [{ title: 'Available service', href: '/available-service' }] }]);
   store.set(visibleServiceTilesReadyAtom, true);
 
   return {
@@ -138,6 +139,18 @@ describe('AllServices - redesigned search', () => {
 describe('AllServices - Drawer Wiring', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  it('keeps the page and available catalog content when a service tile error arrives after mount', () => {
+    const { store } = renderAllServices();
+
+    expect(screen.getByRole('heading', { name: 'All Services' })).toBeTruthy();
+    expect(screen.getByText('Available services')).toBeTruthy();
+
+    expect(() => act(() => store.set(visibleServiceTilesErrorAtom, true))).not.toThrow();
+    expect(screen.getByRole('heading', { name: 'All Services' })).toBeTruthy();
+    expect(screen.getByText('Available services')).toBeTruthy();
+    expect(screen.getByText(englishMessages.allServicesLoadError)).toBeTruthy();
   });
 
   describe('Component renders without crashing', () => {
