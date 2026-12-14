@@ -42,7 +42,7 @@ const ChromeNavItem = ({
     if (active) {
       markActiveProduct(product);
     }
-  }, [active]);
+  }, [active, markActiveProduct, product]);
 
   if (isHidden) {
     return null;
