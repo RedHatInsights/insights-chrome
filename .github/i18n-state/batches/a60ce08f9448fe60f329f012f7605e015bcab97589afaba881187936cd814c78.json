@@ -260,7 +260,9 @@
       "toolingCommitSha": "883ef4e2568cdb40fc6b790466f5415d400fe29f",
       "pullRequestAssignees": [
         "platex-rehor-bot"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ko": {
       "phase": "pending"
