@@ -276,10 +276,18 @@
       "pullRequestMerged": true
     },
     "ko": {
-      "phase": "exporting",
+      "phase": "pr-created",
       "toolingCommitShas": [
         "45d24b3003830b0bc9f64a61bc95a4f408022397"
-      ]
+      ],
+      "validationErrors": [],
+      "validationWarnings": [],
+      "pullRequestBodyDigest": "f8c358d2b016e6ddad6f3ded5942cf3e1d930ad9d3180f77147977631652710c",
+      "pullRequestUrl": "https://github.com/RedHatInsights/insights-chrome/pull/3847",
+      "pullRequestBranch": "i18n/phrase-a60ce08f9448fe60-ko",
+      "pullRequestBatchKey": "a60ce08f9448fe60f329f012f7605e015bcab97589afaba881187936cd814c78",
+      "pullRequestAssigneesPending": true,
+      "toolingCommitSha": "45d24b3003830b0bc9f64a61bc95a4f408022397"
     },
     "zh_cn": {
       "phase": "pr-created",
