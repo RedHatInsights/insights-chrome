@@ -47,6 +47,7 @@ import usePf5Styles from '../../hooks/usePf5Styles';
 import { delegatedHelpTopicsAPI, delegatedQuickstartsAPI } from '../../state/atoms/delegatedChromeQuickstarts';
 import { preloadBreadcrumbStore } from '../../chrome/breadcrumbStoreBridge';
 import { preloadDarkModeStore } from '../../chrome/darkModeStoreBridge';
+import StandaloneFullscreenHost from '../Routes/StandaloneFullscreenHost';
 
 const ProductSelection = lazyWithRetry(() => import('../Stratosphere/ProductSelection'));
 const Lightwell = lazyWithRetry(() => import('../../layouts/Lightwell'));
@@ -69,6 +70,7 @@ const ScalprumRoot = memo(
       <ChromeProvider>
         <QuickstartsRuntimeMount>
           <div className="chr-c-shell">
+            <StandaloneFullscreenHost />
             <BetaSwitcher />
             <DegradedStateBanner />
             <LanguageNotifier />

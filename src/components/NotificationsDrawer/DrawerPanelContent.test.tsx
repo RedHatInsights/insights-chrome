@@ -4,12 +4,15 @@ import { Provider, createStore } from 'jotai';
 import DrawerPanel from './DrawerPanelContent';
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDrawerAtom';
+import { useRemoteHook } from '@scalprum/react-core';
+import { useFlag } from '@unleash/proxy-client-react';
 
 const ThrowingComponent = () => {
   throw new Error('Module runtime error');
 };
 
 jest.mock('@scalprum/react-core', () => ({
+  useRemoteHook: jest.fn(() => ({ hookResult: null })),
   ScalprumComponent: (props: Record<string, unknown>) => {
     if (props.scope === 'throwing-module') {
       return <ThrowingComponent />;
@@ -17,6 +20,9 @@ jest.mock('@scalprum/react-core', () => ({
     return <div data-testid="scalprum-content" data-scope={props.scope} data-error-component={props.ErrorComponent ? 'present' : 'absent'} />;
   },
 }));
+
+jest.mock('@unleash/proxy-client-react', () => ({ useFlag: jest.fn(() => false) }));
+jest.mock('../../utils/common', () => ({ ...jest.requireActual('../../utils/common'), ITLess: () => false }));
 
 jest.mock('@redhat-cloud-services/frontend-components/Spinner', () => ({
   __esModule: true,
@@ -35,6 +41,31 @@ describe('DrawerPanelContent', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.mocked(useFlag).mockReturnValue(false);
+    jest.mocked(useRemoteHook).mockReturnValue({ hookResult: null } as ReturnType<typeof useRemoteHook>);
+  });
+
+  it('keeps the drawer closed while a standalone launch suppresses a previously mounted Help panel', () => {
+    jest.mocked(useFlag).mockReturnValue(true);
+    const store = createStore();
+    store.set(drawerPanelContentAtom, { scope: 'learningResources', module: './HelpPanel' });
+    const view = () => (
+      <Provider store={store}>
+        <DrawerPanel toggleDrawer={toggleDrawer} />
+      </Provider>
+    );
+    const { queryByTestId, rerender } = render(view());
+    expect(queryByTestId('scalprum-content')).toBeInTheDocument();
+    jest.mocked(useRemoteHook).mockReturnValue({ hookResult: 'standalone' } as ReturnType<typeof useRemoteHook>);
+    rerender(view());
+    expect(queryByTestId('scalprum-content')).not.toBeInTheDocument();
+    expect(store.get(notificationDrawerExpandedAtom)).toBe(false);
+    jest.mocked(useRemoteHook).mockReturnValue({ hookResult: null } as ReturnType<typeof useRemoteHook>);
+    rerender(view());
+    expect(queryByTestId('scalprum-content')).toBeInTheDocument();
+    act(() => store.set(notificationDrawerExpandedAtom, true));
+    expect(queryByTestId('scalprum-content')).toBeInTheDocument();
+    expect(store.get(notificationDrawerExpandedAtom)).toBe(true);
   });
 
   it('should render null when no drawer content is set', () => {

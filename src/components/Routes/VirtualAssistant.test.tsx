@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
 import { useHydrateAtoms } from 'jotai/utils';
 import * as unleashReact from '@unleash/proxy-client-react';
+import { useRemoteHook } from '@scalprum/react-core';
 import VirtualAssistant from './VirtualAssistant';
 import { virtualAssistantShowAssistantAtom } from '../../state/atoms/virtualAssistantAtom';
 
@@ -15,6 +16,7 @@ const mockScalprumComponent = jest.fn();
 
 // Mock Scalprum components since they won't work in unit tests
 jest.mock('@scalprum/react-core', () => ({
+  useRemoteHook: jest.fn(() => ({ hookResult: null })),
   ScalprumComponent: (props: Record<string, unknown>) => {
     mockScalprumComponent(props);
     return <div data-testid="scalprum-component-virtualAssistant-AstroVirtualAssistant">Mock Virtual Assistant Component</div>;
@@ -65,12 +67,29 @@ describe('VirtualAssistant', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockScalprumComponent.mockClear();
+    jest.mocked(useRemoteHook).mockReturnValue({ hookResult: null } as ReturnType<typeof useRemoteHook>);
     Object.keys(mockFlagValues).forEach((k) => delete mockFlagValues[k]);
     setFlagMock({ 'platform.va.environment.enabled': false, 'platform.chrome.help-panel_chatbot': false });
     useFlags.mockReturnValue([]);
   });
 
   describe('feature flag gating', () => {
+    it('hides the legacy assistant during standalone fullscreen and restores it after dismissal', () => {
+      setFlagMock({ 'platform.va.environment.enabled': true, 'platform.chrome.help-panel_chatbot': false });
+      const view = () => (
+        <TestWrapper initialValues={[]}>
+          <VirtualAssistant />
+        </TestWrapper>
+      );
+      const { rerender } = render(view());
+      expect(screen.getByTestId('scalprum-component-virtualAssistant-AstroVirtualAssistant')).toBeInTheDocument();
+      jest.mocked(useRemoteHook).mockReturnValue({ hookResult: 'standalone' } as ReturnType<typeof useRemoteHook>);
+      rerender(view());
+      expect(screen.queryByTestId('scalprum-component-virtualAssistant-AstroVirtualAssistant')).not.toBeInTheDocument();
+      jest.mocked(useRemoteHook).mockReturnValue({ hookResult: null } as ReturnType<typeof useRemoteHook>);
+      rerender(view());
+      expect(screen.getByTestId('scalprum-component-virtualAssistant-AstroVirtualAssistant')).toBeInTheDocument();
+    });
     it('should return null when platform.va.environment.enabled flag is disabled', () => {
       setFlagMock({ 'platform.va.environment.enabled': false, 'platform.chrome.help-panel_chatbot': false });
       const atomValues = [[virtualAssistantShowAssistantAtom, false]];

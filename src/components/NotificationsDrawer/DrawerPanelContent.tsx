@@ -11,6 +11,9 @@ import { ScalprumComponent } from '@scalprum/react-core';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDrawerAtom';
+import { useFlag } from '@unleash/proxy-client-react';
+import { HideDuringStandalone } from '../Routes/StandaloneFullscreenHost';
+import { ITLess } from '../../utils/common';
 
 import './DrawerPanelContent.scss';
 
@@ -62,6 +65,8 @@ const DrawerPanelBase = (props: DrawerPanelProps) => {
   const drawerContent = useAtomValue(drawerPanelContentAtom);
   const isExpanded = useAtomValue(notificationDrawerExpandedAtom);
   const setIsExpanded = useSetAtom(notificationDrawerExpandedAtom);
+  const isVAEnabled = useFlag('platform.va.environment.enabled');
+  const isChatbotTabEnabled = useFlag('platform.chrome.help-panel_chatbot');
 
   // Safety net: if drawer is expanded but no content is set (e.g. after page
   // reload resets atoms), close the drawer to prevent a stuck empty state.
@@ -76,11 +81,19 @@ const DrawerPanelBase = (props: DrawerPanelProps) => {
   }
 
   const isNotification = drawerContent.scope === 'notifications';
-  const content = (
+  const remoteContent = (
     <DrawerErrorBoundary key={`${drawerContent.scope}:${drawerContent.module}`}>
       <ScalprumComponent {...drawerContent} {...props} fallback={<Spinner centered />} ErrorComponent={<DrawerErrorFallback />} />
     </DrawerErrorBoundary>
   );
+  // A previously opened Help panel can remain mounted while its drawer is closed.
+  // Do not mount its chatbot alongside a direct fullscreen launch.
+  const content =
+    drawerContent.scope === 'learningResources' && isVAEnabled && isChatbotTabEnabled && !ITLess() ? (
+      <HideDuringStandalone enabled={!isExpanded}>{remoteContent}</HideDuringStandalone>
+    ) : (
+      remoteContent
+    );
 
   // Only wrap notification content in NotificationDrawer — other drawer modules
   // (e.g. scheduler) have different layout needs and should not inherit
