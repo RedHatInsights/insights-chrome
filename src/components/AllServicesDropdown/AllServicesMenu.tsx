@@ -18,7 +18,7 @@ import FavoriteServicesGallery from '../FavoriteServices/ServicesGallery';
 import AllServicesTabs from './AllServicesTabs';
 import AllServicesGallery from './AllServicesGallery';
 import { ServiceTileProps } from '../FavoriteServices/ServiceTile';
-import { AllServicesDropdownContext, FAVORITE_TAB_ID, TAB_CONTENT_ID } from './common';
+import { AllServicesDropdownContext, FAVORITE_TAB_ID, TAB_CONTENT_ID, getServiceTabKey } from './common';
 import { hidePreviewBannerAtom, layoutBannerHiddenAtom } from '../../state/atoms/releaseAtom';
 import TimesIcon from '@patternfly/react-icons/dist/dynamic/icons/times-icon';
 
@@ -34,7 +34,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
   const intl = useIntl();
   const [activeTabKey, setActiveTabKey] = React.useState<string | number>(FAVORITE_TAB_ID);
   const [isExpanded, setIsExpanded] = React.useState<boolean>(false);
-  const [selectedService, setSelectedService] = React.useState<AllServicesSection>(linkSections[0]);
+  const selectedService = linkSections.find((section, index) => getServiceTabKey(section, index) === activeTabKey) ?? linkSections[0];
   const hideBanner = useAtomValue(hidePreviewBannerAtom);
   const layoutHidden = useAtomValue(layoutBannerHiddenAtom);
 
@@ -49,9 +49,8 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
     }
   };
 
-  const onTabClick = (section: AllServicesSection, index: number | string) => {
-    setSelectedService(section);
-    setActiveTabKey(index);
+  const onTabClick = (tabKey: string | number) => {
+    setActiveTabKey(tabKey);
     setIsExpanded(false);
   };
 
@@ -93,7 +92,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                     linkSections={linkSections}
                     tabContentRef={tabContentRef}
                     onTabClick={onTabClick}
-                    activeTabTitle={activeTabKey === FAVORITE_TAB_ID ? intl.formatMessage(messages.favoritesCategory) : selectedService.title}
+                    activeTabTitle={activeTabKey === FAVORITE_TAB_ID ? intl.formatMessage(messages.favoritesCategory) : (selectedService?.title ?? '')}
                     setIsExpanded={setIsExpanded}
                   />
                 </SidebarPanel>
@@ -106,7 +105,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                             <StarIcon /> {intl.formatMessage(messages.myFavoriteServicesMenu)}
                           </>
                         ) : (
-                          <>{selectedService.title}</>
+                          selectedService?.title
                         )}
                       </Title>
                     </SplitItem>
@@ -132,7 +131,7 @@ const AllServicesMenu = ({ setIsOpen, isOpen, menuRef, linkSections, favoritedSe
                         <FavoriteServicesGallery favoritedServices={favoritedServices} />
                       </Fragment>
                     ) : (
-                      <AllServicesGallery selectedService={selectedService} />
+                      selectedService && <AllServicesGallery selectedService={selectedService} />
                     )}
                   </TabContent>
                 </SidebarContent>

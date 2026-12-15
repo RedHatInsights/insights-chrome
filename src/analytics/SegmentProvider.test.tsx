@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useContext, useLayoutEffect } from 'react';
 import { render, waitFor } from '@testing-library/react';
 import axios from 'axios';
-import { emailDomain } from './SegmentProvider';
+import { AnalyticsBrowser } from '@segment/analytics-next';
+import SegmentProvider, { emailDomain } from './SegmentProvider';
+import SegmentContext from './SegmentContext';
 import usePageEvent, { type PageEventInitialization, getPageEventOptions } from './usePageEvent';
 import getOrganization from '../auth/OIDCConnector/getOrganization';
 import ChromeAuthContext from '../auth/ChromeAuthContext';
@@ -18,6 +20,7 @@ const mockReplacementGroup = jest.fn();
 const mockReplacementPage = jest.fn();
 const mockIntercomGet = axios.get as jest.Mock;
 const mockFlags = new Set<string>();
+let mockUseRealAnalytics = false;
 let mockActiveModule = 'test-app';
 let mockPathname = '/insights/dashboard';
 let mockSearch = '';
@@ -27,21 +30,31 @@ jest.mock('@unleash/proxy-client-react', () => ({
   useFlag: (flag: string) => mockFlags.has(flag),
 }));
 
-jest.mock('@segment/analytics-next', () => ({
-  AnalyticsBrowser: Object.assign(
-    jest.fn().mockImplementation(() => ({
-      identify: mockIdentify,
-      group: mockGroup,
-      page: mockPage,
-      instance: { settings: {} },
-      load(this: { instance: { settings: Record<string, unknown> } }, { writeKey }: { writeKey: string }, options: Record<string, unknown>) {
-        mockInitialLoad({ writeKey }, options);
-        this.instance.settings.writeKey = writeKey;
-      },
-    })),
-    { load: (...args: unknown[]) => mockLoad(...args) }
-  ),
-}));
+jest.mock('@segment/analytics-next', () => {
+  const actual = jest.requireActual<typeof import('@segment/analytics-next')>('@segment/analytics-next');
+  return {
+    ...actual,
+    AnalyticsBrowser: Object.assign(
+      jest.fn().mockImplementation(() => {
+        if (mockUseRealAnalytics) {
+          return new actual.AnalyticsBrowser();
+        }
+        return {
+          identify: mockIdentify,
+          group: mockGroup,
+          page: mockPage,
+          ready: jest.fn(),
+          instance: { settings: {} },
+          load(this: { instance: { settings: Record<string, unknown> } }, { writeKey }: { writeKey: string }, options: Record<string, unknown>) {
+            mockInitialLoad({ writeKey }, options);
+            this.instance.settings.writeKey = writeKey;
+          },
+        };
+      }),
+      { load: (...args: unknown[]) => mockLoad(...args) }
+    ),
+  };
+});
 
 jest.mock('../utils/common', () => ({
   ITLess: jest.fn(() => false),
@@ -59,17 +72,6 @@ jest.mock('react-router-dom', () => ({
 
 jest.mock('axios', () => ({
   get: jest.fn(),
-}));
-
-jest.mock('./SegmentContext', () => ({
-  __esModule: true,
-  default: {
-    Provider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  },
-}));
-
-jest.mock('./resetIntegrations', () => ({
-  resetIntegrations: jest.fn(),
 }));
 
 jest.mock('../hooks/useBundle', () => ({
@@ -166,6 +168,7 @@ describe('SegmentProvider', () => {
       identify: mockReplacementIdentify,
       group: mockReplacementGroup,
       page: mockReplacementPage,
+      ready: jest.fn(),
       instance: undefined,
     });
     mockFlags.clear();
@@ -174,6 +177,115 @@ describe('SegmentProvider', () => {
     mockSearch = '';
     mockWaitForRenderedThemeInitialization.mockResolvedValue(undefined);
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    jsdomReset();
+  });
+
+  describe('on a blocked local-dev host', () => {
+    beforeEach(() => {
+      jsdomReconfigure({ url: 'https://stage.foo.redhat.com' });
+      mockUseRealAnalytics = true;
+    });
+
+    afterEach(() => {
+      mockUseRealAnalytics = false;
+      delete (window as Partial<Window>).Intercom;
+    });
+
+    it('settles track before Segment would load', async () => {
+      mockActiveModule = '';
+      const settled = jest.fn();
+      const Consumer = () => {
+        const { analytics } = useContext(SegmentContext);
+        useLayoutEffect(() => {
+          void analytics!.track('Before module activation').then(settled);
+        }, [analytics]);
+        return null;
+      };
+
+      render(
+        <SegmentProvider>
+          <Consumer />
+        </SegmentProvider>
+      );
+
+      await waitFor(() => expect(settled).toHaveBeenCalledTimes(1));
+      expect(AnalyticsBrowser).not.toHaveBeenCalled();
+    });
+
+    it('runs ready callbacks at the load point, including integration teardown', async () => {
+      const ready = jest.fn();
+      const intercom = jest.fn();
+      window.Intercom = intercom;
+      const Consumer = () => {
+        const { analytics } = useContext(SegmentContext);
+        useLayoutEffect(() => {
+          void analytics!.ready(ready);
+        }, [analytics]);
+        return null;
+      };
+
+      render(
+        <SegmentProvider>
+          <Consumer />
+        </SegmentProvider>
+      );
+
+      await waitFor(() => {
+        expect({ ready: ready.mock.calls.length, intercom: intercom.mock.calls }).toEqual({ ready: 1, intercom: [['shutdown']] });
+      });
+      expect(window.Intercom).toBeUndefined();
+      expect(AnalyticsBrowser).not.toHaveBeenCalled();
+    });
+
+    it('keeps children mounted and Segment blocked when opting in during a rerender', () => {
+      // Keep the SDK mocked if the rerender unexpectedly enables Segment.
+      mockUseRealAnalytics = false;
+      const mounted = jest.fn();
+      const Child = () => {
+        useLayoutEffect(() => {
+          mounted();
+        }, []);
+        return null;
+      };
+      const view = render(
+        <SegmentProvider>
+          <Child />
+        </SegmentProvider>
+      );
+
+      localStorage.setItem('chrome:analytics:local-dev', 'true');
+      view.rerender(
+        <SegmentProvider>
+          <Child />
+        </SegmentProvider>
+      );
+
+      expect(mounted).toHaveBeenCalledTimes(1);
+      expect(AnalyticsBrowser).not.toHaveBeenCalled();
+    });
+  });
+
+  it.each([
+    { hostname: 'console.redhat.com', optIn: false },
+    { hostname: 'stage.foo.redhat.com', optIn: true },
+  ])('loads Segment on $hostname (opt-in=$optIn)', async ({ hostname, optIn }) => {
+    jsdomReconfigure({ url: `https://${hostname}` });
+    if (optIn) {
+      localStorage.setItem('chrome:analytics:local-dev', 'true');
+    }
+    const { default: SegmentProvider } = await import('./SegmentProvider');
+    const view = render(<SegmentProvider />);
+    await waitFor(() => expect(mockIdentify).toHaveBeenCalled());
+    expect(mockInitialLoad).toHaveBeenCalledTimes(1);
+
+    mockActiveModule = 'acs';
+    view.rerender(<SegmentProvider />);
+    await waitFor(() => expect(mockReplacementIdentify).toHaveBeenCalled());
+    expect(mockLoad).toHaveBeenCalledTimes(1);
   });
 
   it('disables the Pendo destination for initial and replacement Segment loads', async () => {
