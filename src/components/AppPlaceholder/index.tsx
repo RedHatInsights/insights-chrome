@@ -8,7 +8,6 @@ import ChromeFooter from '../Footer/Footer';
 import Logo from '../Header/Logo';
 import NavLoader from '../Navigation/Loader';
 import { getUrl } from '../../hooks/useBundle';
-import { getAppConfig } from '../../app-config';
 import { LIGHTWELL_BUNDLE_ID } from '../../utils/common';
 import LoadingFallback from '../../utils/loading-fallback';
 
@@ -16,15 +15,13 @@ import LoadingFallback from '../../utils/loading-fallback';
 const AppPlaceholder = () => {
   const bundle = getUrl('bundle');
   const hideNavLoader = [undefined, '', 'landing', 'allservices', 'favoritedservices', 'learning-resources', LIGHTWELL_BUNDLE_ID].includes(bundle);
-  const hideFooter = bundle === LIGHTWELL_BUNDLE_ID;
-  const appConfig = getAppConfig(bundle);
-  const pageClassName = ['chr-c-page', appConfig?.page?.className].filter(Boolean).join(' ');
+  const isLightwell = bundle === LIGHTWELL_BUNDLE_ID;
 
   return (
     <MemoryRouter>
       <Page
-        className={pageClassName}
-        isPlain={appConfig?.page?.isPlain ?? false}
+        className="chr-c-page"
+        isPlain={isLightwell}
         masthead={
           <Masthead className="chr-c-masthead">
             <MastheadMain className="pf-v6-u-pl-lg">
@@ -48,7 +45,7 @@ const AppPlaceholder = () => {
       >
         <div className="chr-render">
           {LoadingFallback}
-          {!hideFooter && <ChromeFooter />}
+          {!isLightwell && <ChromeFooter />}
         </div>
       </Page>
     </MemoryRouter>

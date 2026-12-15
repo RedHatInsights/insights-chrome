@@ -1,6 +1,3 @@
-// Imported eagerly from src/styles/eager.ts so the layout is styled on first paint
-// (the layout itself is lazy). Scoped to Lightwell classes, so other apps are unaffected.
-
 #chrome-app-render-root.chr-m-footer-after-page {
   display: flex;
   flex-direction: column;

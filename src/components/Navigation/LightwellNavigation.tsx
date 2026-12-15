@@ -114,13 +114,12 @@ const LightwellNavigation = (): React.JSX.Element | null => {
     };
   }, []);
 
-  // Reserve the subnav's height while permissions resolve so the page below
-  // doesn't jump when the tabs appear.
+  // Keep the subnav band reserved while loading and when no tabs are needed,
+  // so the page below doesn't move.
   if (isLoading) {
     return <LightwellNavSkeleton />;
   }
 
-  // No tabs needed, but keep the reserved band so the page below stays put.
   if (visibleItems.length <= 1) {
     return <div className="chr-c-lightwell-nav-spacer" aria-hidden="true" />;
   }
