@@ -27,10 +27,7 @@ test.describe('Favorite Services (E2E User Flow)', () => {
   });
 
   test('should favorite on the page and unfavorite from the header dropdown', async ({ page }) => {
-    test.skip(
-      true,
-      'Flaky in CI while the Groups favorite is missing from the rendered page button; tracked in RHCLOUD-54060.'
-    );
+    test.skip(true, 'Flaky in CI while the Groups favorite is missing from the rendered page button; tracked in RHCLOUD-54060.');
     test.slow();
     const serviceToTest = 'Groups';
     const pathname = '/iam/user-access/groups';
