@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import messages from '../../locales/Messages';
 
@@ -61,27 +61,13 @@ export type DrawerPanelProps = {
   toggleDrawer: () => void;
 };
 
-const StandaloneObserver = ({ onChange }: { onChange: (standalone: boolean) => void }) => {
+const StandaloneAwareHelpPanel = ({ children, enabled }: { children: React.ReactNode; enabled: boolean }) => {
   const { hookResult: origin } = useRemoteHook<'panel' | 'standalone' | null>({
     scope: 'virtualAssistant',
     module: './state/globalState',
     importName: 'useFullscreenOrigin',
   });
-  useEffect(() => {
-    onChange(origin === 'standalone');
-    return () => onChange(false);
-  }, [origin, onChange]);
-  return null;
-};
-
-const StandaloneAwareHelpPanel = ({ children, enabled }: { children: React.ReactNode; enabled: boolean }) => {
-  const [standalone, setStandalone] = useState(false);
-  return (
-    <div className={classNames('learningResources', { 'learningResources--standalone': enabled && standalone })}>
-      {enabled && <StandaloneObserver onChange={setStandalone} />}
-      {children}
-    </div>
-  );
+  return <div className={classNames('learningResources', { 'learningResources--standalone': enabled && origin === 'standalone' })}>{children}</div>;
 };
 
 const DrawerPanelBase = (props: DrawerPanelProps) => {

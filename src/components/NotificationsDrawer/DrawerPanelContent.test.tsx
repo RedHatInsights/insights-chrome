@@ -11,6 +11,22 @@ const ThrowingComponent = () => {
   throw new Error('Module runtime error');
 };
 
+const mockHelpCommit = jest.fn();
+const MockHelpPanel = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    mockHelpCommit(!!ref.current?.closest('.learningResources--standalone'));
+  });
+  return (
+    <div data-testid="scalprum-content" ref={ref}>
+      <input aria-label="Help search" />
+      <input aria-label="Filter" type="checkbox" />
+      <button onClick={toggleDrawer}>Close Help</button>
+      <div className="virtualAssistant">Embedded assistant</div>
+    </div>
+  );
+};
+
 jest.mock('@scalprum/react-core', () => ({
   useRemoteHook: jest.fn(() => ({ hookResult: null })),
   ScalprumComponent: (props: Record<string, unknown>) => {
@@ -18,14 +34,7 @@ jest.mock('@scalprum/react-core', () => ({
       return <ThrowingComponent />;
     }
     if (props.scope === 'learningResources') {
-      return (
-        <div data-testid="scalprum-content">
-          <input aria-label="Help search" />
-          <input aria-label="Filter" type="checkbox" />
-          <button onClick={props.toggleDrawer as () => void}>Close Help</button>
-          <div className="virtualAssistant">Embedded assistant</div>
-        </div>
-      );
+      return <MockHelpPanel toggleDrawer={props.toggleDrawer as () => void} />;
     }
     return <div data-testid="scalprum-content" data-scope={props.scope} data-error-component={props.ErrorComponent ? 'present' : 'absent'} />;
   },
@@ -69,17 +78,47 @@ describe('DrawerPanelContent', () => {
     fireEvent.change(getByLabelText('Help search'), { target: { value: 'network' } });
     fireEvent.click(getByLabelText('Filter'));
     fireEvent.click(getByRole('button', { name: 'Close Help' }));
+    const helpPanel = getByTestId('scalprum-content');
+    mockHelpCommit.mockClear();
     jest.mocked(useRemoteHook).mockReturnValue({ hookResult: 'standalone' } as ReturnType<typeof useRemoteHook>);
     rerender(view());
+    expect(mockHelpCommit.mock.calls.map(([hidden]) => hidden)).toEqual([true]);
+    expect(getByTestId('scalprum-content')).toBe(helpPanel);
     expect(getByTestId('scalprum-content').closest('.learningResources--standalone')).toBeInTheDocument();
     expect(store.get(notificationDrawerExpandedAtom)).toBe(false);
     jest.mocked(useRemoteHook).mockReturnValue({ hookResult: null } as ReturnType<typeof useRemoteHook>);
+    mockHelpCommit.mockClear();
     rerender(view());
+    expect(mockHelpCommit.mock.calls.map(([hidden]) => hidden)).toEqual([false]);
+    expect(getByTestId('scalprum-content')).toBe(helpPanel);
     expect(getByTestId('scalprum-content').closest('.learningResources--standalone')).not.toBeInTheDocument();
     act(() => store.set(notificationDrawerExpandedAtom, true));
     expect(getByLabelText('Help search')).toHaveValue('network');
     expect(getByLabelText('Filter')).toBeChecked();
     expect(store.get(notificationDrawerExpandedAtom)).toBe(true);
+  });
+
+  it('keeps Help mounted and visible when the assistant gate changes', () => {
+    jest.mocked(useFlag).mockReturnValue(true);
+    jest.mocked(useRemoteHook).mockReturnValue({ hookResult: 'standalone' } as ReturnType<typeof useRemoteHook>);
+    const store = createStore();
+    store.set(drawerPanelContentAtom, { scope: 'learningResources', module: './HelpPanel' });
+    const view = () => (
+      <Provider store={store}>
+        <DrawerPanel toggleDrawer={toggleDrawer} />
+      </Provider>
+    );
+    const { getByLabelText, getByTestId, rerender } = render(view());
+    const panel = getByTestId('scalprum-content');
+    fireEvent.change(getByLabelText('Help search'), { target: { value: 'network' } });
+    expect(panel.closest('.learningResources--standalone')).toBeInTheDocument();
+
+    jest.mocked(useFlag).mockReturnValue(false);
+    mockHelpCommit.mockClear();
+    rerender(view());
+    expect(mockHelpCommit.mock.calls.map(([hidden]) => hidden)).toEqual([false]);
+    expect(getByTestId('scalprum-content')).toBe(panel);
+    expect(getByLabelText('Help search')).toHaveValue('network');
   });
 
   it('should render null when no drawer content is set', () => {
