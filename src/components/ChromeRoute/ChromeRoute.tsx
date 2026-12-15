@@ -1,6 +1,7 @@
 import { ScalprumComponent } from '@scalprum/react-core';
 import React, { memo, useEffect, useState } from 'react';
-import LoadingFallback from '../../utils/loading-fallback';
+import { useModuleReady } from '../LoadingIndicators/useModuleReady';
+import { activeModuleRouteAtom } from '../../state/atoms/moduleLoadingAtom';
 import ErrorComponent from '../ErrorComponents/DefaultErrorComponent';
 import classNames from 'classnames';
 import GatewayErrorComponent from '../ErrorComponents/GatewayErrorComponent';
@@ -34,6 +35,15 @@ const ChromeRoute = memo(
     const [isHidden, setIsHidden] = useState<boolean | null>(null);
     const currentActiveModule = useAtomValue(activeModuleAtom);
     const setActiveModule = useSetAtom(activeModuleAtom);
+    const setActiveModuleRoute = useSetAtom(activeModuleRouteAtom);
+    const permissionsResolved = !Array.isArray(permissions) || isHidden !== null;
+
+    useModuleReady(scope, module, permissionsResolved);
+
+    useEffect(() => {
+      setActiveModuleRoute(scope);
+      return () => setActiveModuleRoute(null);
+    }, [scope, setActiveModuleRoute]);
 
     async function checkPermissions(permissions: NavItemPermission[]) {
       try {
@@ -101,7 +111,7 @@ const ChromeRoute = memo(
     }
 
     if (isHidden === null && Array.isArray(permissions)) {
-      return LoadingFallback;
+      return null;
     }
 
     if (isHidden) {
@@ -115,8 +125,7 @@ const ChromeRoute = memo(
           // TODO: fix in scalprum. The async loader is no triggered when module/scope changes. We had to abuse the key
           key={`${path}-${isPreview}`}
           ErrorComponent={<ErrorComponent />}
-          fallback={LoadingFallback}
-          // LoadingFallback={() => LoadingFallback}
+          fallback={null}
           scope={scope}
           module={module}
           appId={scope}

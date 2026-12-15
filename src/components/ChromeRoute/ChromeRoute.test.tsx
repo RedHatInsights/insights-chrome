@@ -8,6 +8,7 @@ import ChromeRoute from './ChromeRoute';
 
 jest.mock('@scalprum/react-core', () => ({
   ScalprumComponent: () => <div data-testid="remote-module" />,
+  useLoadModule: () => [() => null],
 }));
 
 jest.mock('../ErrorComponents/DefaultErrorComponent', () => {

@@ -1,0 +1,46 @@
+.chr-c-loading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+
+  &--running,
+  &--done {
+    opacity: 1;
+  }
+
+  &__bar {
+    height: 100%;
+    width: 0;
+    background-color: var(--pf-t--global--color--brand--default, #0066cc);
+  }
+
+  &--running &__bar {
+    width: 80%;
+    transition: width 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &--done &__bar {
+    width: 100%;
+    opacity: 0;
+    transition:
+      width 150ms ease-out,
+      opacity 150ms ease 100ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chr-c-loading-progress,
+  .chr-c-loading-progress__bar {
+    transition: none;
+  }
+
+  .chr-c-loading-progress--running .chr-c-loading-progress__bar {
+    width: 100%;
+    opacity: 0.5;
+  }
+}

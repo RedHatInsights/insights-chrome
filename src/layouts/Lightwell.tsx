@@ -7,7 +7,8 @@ import { useAtom, useSetAtom } from 'jotai';
 import { useFlag } from '@unleash/proxy-client-react';
 import { Header } from '../components/Header/Header';
 import RedirectBanner from '../components/Stratosphere/RedirectBanner';
-import AppContentFallback from '../utils/app-content-fallback';
+import { useModuleReady } from '../components/LoadingIndicators/useModuleReady';
+import { activeModuleRouteAtom } from '../state/atoms/moduleLoadingAtom';
 import ErrorComponent from '../components/ErrorComponents/DefaultErrorComponent';
 import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
@@ -16,6 +17,7 @@ import DrawerPanel from '../components/NotificationsDrawer/DrawerPanelContent';
 import useLightwellRouteSetup from '../hooks/useLightwellRouteSetup';
 import Breadcrumbs from '../components/Breadcrumbs/Breadcrumbs';
 import LightwellNavigation from '../components/Navigation/LightwellNavigation';
+import './Lightwell.scss';
 
 const LIGHTWELL_EXPERIENCE_REMOTE = {
   scope: 'lightwellExperience',
@@ -35,6 +37,9 @@ const Lightwell = ({ Footer }: LightwellProps) => {
   const setLayoutBannerHidden = useSetAtom(layoutBannerHiddenAtom);
   const setLayoutLightwellHeader = useSetAtom(layoutLightwellHeaderAtom);
   const setActiveModule = useSetAtom(activeModuleAtom);
+  const setActiveModuleRoute = useSetAtom(activeModuleRouteAtom);
+
+  useModuleReady(LIGHTWELL_EXPERIENCE_REMOTE.scope, LIGHTWELL_EXPERIENCE_REMOTE.module);
 
   useLayoutEffect(() => {
     setLayoutBannerHidden(true);
@@ -47,10 +52,12 @@ const Lightwell = ({ Footer }: LightwellProps) => {
 
   useEffect(() => {
     setActiveModule(LIGHTWELL_EXPERIENCE_REMOTE.scope);
+    setActiveModuleRoute(LIGHTWELL_EXPERIENCE_REMOTE.scope);
     return () => {
       setActiveModule(undefined);
+      setActiveModuleRoute(null);
     };
-  }, [setActiveModule]);
+  }, [setActiveModule, setActiveModuleRoute]);
 
   const isNotificationsEnabled = useFlag('platform.chrome.notifications-drawer');
   const isHelpPanelEnabled = useFlag('platform.chrome.help-panel');
@@ -107,20 +114,22 @@ const Lightwell = ({ Footer }: LightwellProps) => {
           isNotificationDrawerExpanded: isNotificationsDrawerExpanded,
         })}
       >
-        <div className="chr-c-page-subnav">
-          <LightwellNavigation />
+        <div className="chr-c-page-loading-region">
+          <div className="chr-c-page-subnav">
+            <LightwellNavigation />
+          </div>
+          <ToolbarGroup className="chr-c-breadcrumbs__group">
+            <Breadcrumbs />
+          </ToolbarGroup>
+          <RedirectBanner />
+          <ScalprumComponent
+            scope={LIGHTWELL_EXPERIENCE_REMOTE.scope}
+            module={LIGHTWELL_EXPERIENCE_REMOTE.module}
+            appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
+            ErrorComponent={<ErrorComponent />}
+            fallback={null}
+          />
         </div>
-        <ToolbarGroup className="chr-c-breadcrumbs__group">
-          <Breadcrumbs />
-        </ToolbarGroup>
-        <RedirectBanner />
-        <ScalprumComponent
-          scope={LIGHTWELL_EXPERIENCE_REMOTE.scope}
-          module={LIGHTWELL_EXPERIENCE_REMOTE.module}
-          appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
-          ErrorComponent={<ErrorComponent />}
-          fallback={<AppContentFallback />}
-        />
       </Page>
       {Footer}
     </div>

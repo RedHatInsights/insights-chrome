@@ -1,0 +1,46 @@
+.chr-c-page-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--pf-t--global--background--color--primary--default, #fff) 14%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  backdrop-filter: blur(10px) saturate(1.05);
+  opacity: 1;
+  transition: opacity 320ms ease-out;
+  will-change: opacity;
+
+  &--done {
+    opacity: 0;
+  }
+
+  // Keep the spinner legible over the blurred artwork.
+  .pf-v6-c-spinner {
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--pf-t--global--background--color--primary--default, #fff) 80%, transparent));
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .chr-c-page-loading-overlay {
+    background: color-mix(in srgb, var(--pf-t--global--background--color--primary--default, #fff) 72%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chr-c-page-loading-overlay {
+    transition: none;
+  }
+
+  .chr-c-page-loading-overlay .pf-v6-c-spinner,
+  .chr-c-page-loading-overlay .pf-v6-c-spinner__path {
+    animation: none;
+  }
+
+  .chr-c-page-loading-overlay .pf-v6-c-spinner__path {
+    stroke-dasharray: 283;
+    stroke-dashoffset: 100;
+  }
+}
