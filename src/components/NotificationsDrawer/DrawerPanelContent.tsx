@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import messages from '../../locales/Messages';
 
@@ -7,12 +7,11 @@ import { EmptyState, EmptyStateBody } from '@patternfly/react-core/dist/dynamic/
 import Spinner from '@redhat-cloud-services/frontend-components/Spinner';
 import classNames from 'classnames';
 
-import { ScalprumComponent } from '@scalprum/react-core';
+import { ScalprumComponent, useRemoteHook } from '@scalprum/react-core';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDrawerAtom';
 import { useFlag } from '@unleash/proxy-client-react';
-import { HideDuringStandalone } from '../Routes/StandaloneFullscreenHost';
 import { ITLess } from '../../utils/common';
 
 import './DrawerPanelContent.scss';
@@ -61,6 +60,30 @@ export type DrawerPanelProps = {
   panelRef: React.Ref<unknown>;
   toggleDrawer: () => void;
 };
+
+const StandaloneObserver = ({ onChange }: { onChange: (standalone: boolean) => void }) => {
+  const { hookResult: origin } = useRemoteHook<'panel' | 'standalone' | null>({
+    scope: 'virtualAssistant',
+    module: './state/globalState',
+    importName: 'useFullscreenOrigin',
+  });
+  useEffect(() => {
+    onChange(origin === 'standalone');
+    return () => onChange(false);
+  }, [origin, onChange]);
+  return null;
+};
+
+const StandaloneAwareHelpPanel = ({ children, enabled }: { children: React.ReactNode; enabled: boolean }) => {
+  const [standalone, setStandalone] = useState(false);
+  return (
+    <div className={classNames('learningResources', { 'learningResources--standalone': enabled && standalone })}>
+      {enabled && <StandaloneObserver onChange={setStandalone} />}
+      {children}
+    </div>
+  );
+};
+
 const DrawerPanelBase = (props: DrawerPanelProps) => {
   const drawerContent = useAtomValue(drawerPanelContentAtom);
   const isExpanded = useAtomValue(notificationDrawerExpandedAtom);
@@ -86,29 +109,28 @@ const DrawerPanelBase = (props: DrawerPanelProps) => {
       <ScalprumComponent {...drawerContent} {...props} fallback={<Spinner centered />} ErrorComponent={<DrawerErrorFallback />} />
     </DrawerErrorBoundary>
   );
-  // A previously opened Help panel can remain mounted while its drawer is closed.
-  // Do not mount its chatbot alongside a direct fullscreen launch.
-  const content =
-    drawerContent.scope === 'learningResources' && isVAEnabled && isChatbotTabEnabled && !ITLess() ? (
-      <HideDuringStandalone enabled={!isExpanded}>{remoteContent}</HideDuringStandalone>
-    ) : (
-      remoteContent
-    );
-
   // Only wrap notification content in NotificationDrawer — other drawer modules
   // (e.g. scheduler) have different layout needs and should not inherit
   // notification-specific PF styles (padding, max-width).
   if (isNotification) {
     return (
       <NotificationDrawer className={classNames('pf-v5-c-notification-drawer', drawerContent.scope)} ref={props.panelRef}>
-        {content}
+        {remoteContent}
       </NotificationDrawer>
+    );
+  }
+
+  if (drawerContent.scope === 'learningResources') {
+    return (
+      <div className={drawerContent.scope} ref={props.panelRef as React.Ref<HTMLDivElement>}>
+        <StandaloneAwareHelpPanel enabled={isVAEnabled && isChatbotTabEnabled && !ITLess()}>{remoteContent}</StandaloneAwareHelpPanel>
+      </div>
     );
   }
 
   return (
     <div className={drawerContent.scope} ref={props.panelRef as React.Ref<HTMLDivElement>}>
-      {content}
+      {remoteContent}
     </div>
   );
 };
