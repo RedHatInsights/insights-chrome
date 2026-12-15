@@ -1362,8 +1362,8 @@ export default defineMessages({
   },
   allServicesLoadError: {
     id: 'allServicesLoadError',
-    description: 'Fallback text replacing the All Services page when the service catalog cannot be loaded.',
-    defaultMessage: 'Error',
+    description: 'Inline warning shown above the All Services catalog when service tiles fail to load.',
+    defaultMessage: 'Some services could not be loaded. Try refreshing the page.',
   },
   allServicesTitle: {
     id: 'allServicesTitle',
