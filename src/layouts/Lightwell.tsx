@@ -7,8 +7,7 @@ import { useAtom, useSetAtom } from 'jotai';
 import { useFlag } from '@unleash/proxy-client-react';
 import { Header } from '../components/Header/Header';
 import RedirectBanner from '../components/Stratosphere/RedirectBanner';
-import { useModuleReady } from '../components/LoadingIndicators/useModuleReady';
-import { activeModuleRouteAtom } from '../state/atoms/moduleLoadingAtom';
+import LoadingFallback from '../utils/loading-fallback';
 import ErrorComponent from '../components/ErrorComponents/DefaultErrorComponent';
 import { activeModuleAtom } from '../state/atoms/activeModuleAtom';
 import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawerAtom';
@@ -37,9 +36,6 @@ const Lightwell = ({ Footer }: LightwellProps) => {
   const setLayoutBannerHidden = useSetAtom(layoutBannerHiddenAtom);
   const setLayoutLightwellHeader = useSetAtom(layoutLightwellHeaderAtom);
   const setActiveModule = useSetAtom(activeModuleAtom);
-  const setActiveModuleRoute = useSetAtom(activeModuleRouteAtom);
-
-  useModuleReady(LIGHTWELL_EXPERIENCE_REMOTE.scope, LIGHTWELL_EXPERIENCE_REMOTE.module);
 
   useLayoutEffect(() => {
     setLayoutBannerHidden(true);
@@ -52,12 +48,10 @@ const Lightwell = ({ Footer }: LightwellProps) => {
 
   useEffect(() => {
     setActiveModule(LIGHTWELL_EXPERIENCE_REMOTE.scope);
-    setActiveModuleRoute(LIGHTWELL_EXPERIENCE_REMOTE.scope);
     return () => {
       setActiveModule(undefined);
-      setActiveModuleRoute(null);
     };
-  }, [setActiveModule, setActiveModuleRoute]);
+  }, [setActiveModule]);
 
   const isNotificationsEnabled = useFlag('platform.chrome.notifications-drawer');
   const isHelpPanelEnabled = useFlag('platform.chrome.help-panel');
@@ -126,7 +120,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
           module={LIGHTWELL_EXPERIENCE_REMOTE.module}
           appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
           ErrorComponent={<ErrorComponent />}
-          fallback={null}
+          fallback={LoadingFallback}
         />
       </Page>
       {Footer}

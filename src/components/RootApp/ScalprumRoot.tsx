@@ -11,6 +11,7 @@ import AllServices from '../../layouts/AllServices';
 import FavoritedServices from '../../layouts/FavoritedServices';
 import historyListener from '../../utils/historyListener';
 import SegmentContext from '../../analytics/SegmentContext';
+import LoadingFallback from '../../utils/loading-fallback';
 import { FlagTagsFilter } from '../../@types/types';
 import { createChromeContext } from '../../chrome/create-chrome';
 import Navigation from '../Navigation';
@@ -76,7 +77,7 @@ const ScalprumRoot = memo(
               <Route
                 path="/connect/products"
                 element={
-                  <Suspense fallback={null}>
+                  <Suspense fallback={LoadingFallback}>
                     <ProductSelection />
                   </Suspense>
                 }
@@ -84,7 +85,7 @@ const ScalprumRoot = memo(
               <Route
                 path="/allservices"
                 element={
-                  <Suspense fallback={null}>
+                  <Suspense fallback={LoadingFallback}>
                     <AllServices Footer={<ChromeFooter />} />
                   </Suspense>
                 }
@@ -93,7 +94,7 @@ const ScalprumRoot = memo(
                 <Route
                   path="/favoritedservices"
                   element={
-                    <Suspense fallback={null}>
+                    <Suspense fallback={LoadingFallback}>
                       <FavoritedServices Footer={<ChromeFooter />} />
                     </Suspense>
                   }
@@ -104,7 +105,7 @@ const ScalprumRoot = memo(
               <Route
                 path={`${LIGHTWELL_PATH}/*`}
                 element={
-                  <Suspense fallback={null}>
+                  <Suspense fallback={LoadingFallback}>
                     <Lightwell />
                   </Suspense>
                 }

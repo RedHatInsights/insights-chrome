@@ -272,26 +272,3 @@ aside {
     grid-template-columns: min-content;
   }
 }
-
-// Fade masthead content in so items do not pop during the shell swap.
-.chr-c-masthead .pf-v6-c-masthead__main,
-.chr-c-masthead .pf-v6-c-masthead__content {
-  animation: chr-c-masthead-fade-in 200ms ease;
-}
-
-@keyframes chr-c-masthead-fade-in {
-  from {
-    opacity: 0.35;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chr-c-masthead .pf-v6-c-masthead__main,
-  .chr-c-masthead .pf-v6-c-masthead__content {
-    animation: none;
-  }
-}

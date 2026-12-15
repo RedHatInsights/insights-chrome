@@ -13,7 +13,6 @@ import OIDCProvider from './auth/OIDCConnector/OIDCProvider';
 import ErrorBoundary from './components/ErrorComponents/ErrorBoundary';
 import chromeStore from './state/chromeStore';
 import AppPlaceholder from './components/AppPlaceholder';
-import GlobalLoadingOverlay from './components/LoadingIndicators/GlobalLoadingOverlay';
 import useSessionConfig from './hooks/useSessionConfig';
 import GatewayErrorComponent from './components/ErrorComponents/GatewayErrorComponent';
 import ConfigCacheDegradedStateBridge from './components/ConfigCacheDegradedStateBridge/ConfigCacheDegradedStateBridge';
@@ -53,7 +52,6 @@ if (entry) {
       <ConfigCacheDegradedStateBridge />
       <ChromeIntlProvider>
         <ErrorBoundary>
-          <GlobalLoadingOverlay />
           <AuthProvider>
             <App />
           </AuthProvider>
