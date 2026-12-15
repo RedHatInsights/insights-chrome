@@ -114,22 +114,20 @@ const Lightwell = ({ Footer }: LightwellProps) => {
           isNotificationDrawerExpanded: isNotificationsDrawerExpanded,
         })}
       >
-        <div className="chr-c-page-loading-region">
-          <div className="chr-c-page-subnav">
-            <LightwellNavigation />
-          </div>
-          <ToolbarGroup className="chr-c-breadcrumbs__group">
-            <Breadcrumbs />
-          </ToolbarGroup>
-          <RedirectBanner />
-          <ScalprumComponent
-            scope={LIGHTWELL_EXPERIENCE_REMOTE.scope}
-            module={LIGHTWELL_EXPERIENCE_REMOTE.module}
-            appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
-            ErrorComponent={<ErrorComponent />}
-            fallback={null}
-          />
+        <div className="chr-c-page-subnav">
+          <LightwellNavigation />
         </div>
+        <ToolbarGroup className="chr-c-breadcrumbs__group">
+          <Breadcrumbs />
+        </ToolbarGroup>
+        <RedirectBanner />
+        <ScalprumComponent
+          scope={LIGHTWELL_EXPERIENCE_REMOTE.scope}
+          module={LIGHTWELL_EXPERIENCE_REMOTE.module}
+          appId={LIGHTWELL_EXPERIENCE_REMOTE.appId}
+          ErrorComponent={<ErrorComponent />}
+          fallback={null}
+        />
       </Page>
       {Footer}
     </div>

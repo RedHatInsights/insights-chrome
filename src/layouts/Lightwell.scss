@@ -75,17 +75,6 @@
     gap: var(--pf-t--global--spacer--lg);
   }
 
-  // Wraps everything below the masthead so the loading overlay can blur the
-  // nav, breadcrumbs and content as one surface.
-  .chr-c-page-loading-region {
-    position: relative;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--pf-t--global--spacer--lg);
-    min-height: 0;
-  }
-
   // No search field in the Lightwell masthead, so the All services toggle does not
   // need its search-overlap margin (the remote applies this after loading).
   .chr-c-link-service-toggle {

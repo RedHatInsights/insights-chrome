@@ -18,6 +18,7 @@ import { useBreadcrumbStoreRef } from '../../chrome/breadcrumbStoreBridge';
 import { type BreadcrumbStore } from '../../state/stores/breadcrumbStore';
 import { type AppBreadcrumbSegment, buildBreadcrumbSegments, normalizePathname } from '../../utils/breadcrumbUtils';
 import { useGetState } from '@scalprum/react-core';
+import './Breadcrumbs.scss';
 
 export type Breadcrumbsprops = {
   isNavOpen?: boolean;
