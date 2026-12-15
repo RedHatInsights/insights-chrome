@@ -1,6 +1,14 @@
 import { createStore } from 'jotai';
 import { beforeEach, describe, expect, it } from '@jest/globals';
+import { ITLess } from '../../utils/common';
 import { layoutBannerHiddenAtom, layoutForceFeltThemeAtom, layoutForceGlassThemeAtom, layoutLightwellHeaderAtom } from './releaseAtom';
+
+jest.mock('../../utils/common', () => ({
+  ...jest.requireActual('../../utils/common'),
+  ITLess: jest.fn(() => false),
+}));
+
+const mockedITLess = ITLess as jest.Mock;
 
 describe('Lightwell layout atoms', () => {
   let store: ReturnType<typeof createStore>;
@@ -35,6 +43,13 @@ describe('Lightwell layout atoms', () => {
     expect(store.get(layoutBannerHiddenAtom)).toBe(true);
   });
 
+  it('layoutBannerHiddenAtom should follow layout writes outside ITLess, as Lightwell does on mount and unmount', () => {
+    store.set(layoutBannerHiddenAtom, true);
+    expect(store.get(layoutBannerHiddenAtom)).toBe(true);
+    store.set(layoutBannerHiddenAtom, false);
+    expect(store.get(layoutBannerHiddenAtom)).toBe(false);
+  });
+
   it('layoutForceGlassThemeAtom should be writable', () => {
     store.set(layoutForceGlassThemeAtom, true);
     expect(store.get(layoutForceGlassThemeAtom)).toBe(true);
@@ -50,6 +65,35 @@ describe('Lightwell layout atoms', () => {
     expect(store.get(layoutBannerHiddenAtom)).toBe(false);
     expect(store.get(layoutForceGlassThemeAtom)).toBe(false);
     expect(store.get(layoutForceFeltThemeAtom)).toBe(false);
+  });
+});
+
+describe('layoutBannerHiddenAtom in ITLess environments', () => {
+  let store: ReturnType<typeof createStore>;
+
+  beforeEach(() => {
+    store = createStore();
+    mockedITLess.mockReturnValue(true);
+  });
+
+  afterEach(() => {
+    mockedITLess.mockReturnValue(false);
+  });
+
+  it('should default to true', () => {
+    expect(store.get(layoutBannerHiddenAtom)).toBe(true);
+  });
+
+  it('should stay true when a layout clears it, as Lightwell does on unmount', () => {
+    store.set(layoutBannerHiddenAtom, true);
+    store.set(layoutBannerHiddenAtom, false);
+    expect(store.get(layoutBannerHiddenAtom)).toBe(true);
+  });
+
+  it('should not change the other layout atoms', () => {
+    expect(store.get(layoutForceGlassThemeAtom)).toBe(false);
+    expect(store.get(layoutForceFeltThemeAtom)).toBe(false);
+    expect(store.get(layoutLightwellHeaderAtom)).toBe(false);
   });
 });
 
