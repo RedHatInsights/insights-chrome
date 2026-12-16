@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Alert, AlertActionCloseButton } from '@patternfly/react-core/dist/dynamic/components/Alert';
 import { Content } from '@patternfly/react-core/dist/dynamic/components/Content';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -7,6 +9,7 @@ import useMarketplacePartner from '../../hooks/useMarketplacePartner';
 import { activeProductAtom } from '../../state/atoms/activeProductAtom';
 
 const RedirectBanner = () => {
+  const intl = useIntl();
   const { pathname, hash, state } = useLocation();
   const { partnerId, partner, removePartnerParam } = useMarketplacePartner();
   const navigate = useNavigate();
@@ -34,21 +37,18 @@ const RedirectBanner = () => {
       actionClose={<AlertActionCloseButton data-testid="stratosphere-banner-close" onClose={handleClose} />}
       isInline
       variant="success"
-      title={`Congratulations, your Red Hat and ${partner} accounts are linked`}
+      title={intl.formatMessage(messages.marketplaceBannerAccountsLinked, { partner })}
     >
       <Content>
         {partnerId === 'from-azure' ? (
-          <Content component="p">
-            It may take up to two days for all subscription information between Red Hat and Microsoft to synchronize. If any subscription services are needed in
-            the meantime, like technical support, simply note this in your request to receive the full benefit of your new subscription.
-          </Content>
+          <Content component="p">{intl.formatMessage(messages.marketplaceAzureSubscriptionSync)}</Content>
         ) : (
           <Content component="p">
-            Welcome to the Red Hat Hybrid Cloud Console. If you cannot access production tools for a subscription that you have purchased, please wait 5 minutes
-            and and confirm your subscription at subscription inventory. {product ? `Here you can configure or manage ${product}.` : ''}
+            {intl.formatMessage(messages.marketplaceBannerSubscriptionWait)}{' '}
+            {product ? intl.formatMessage(messages.marketplaceBannerManageProduct, { product }) : ''}
           </Content>
         )}
-        <a href="#">View subscription inventory</a>
+        <a href="#">{intl.formatMessage(messages.marketplaceViewSubscriptionInventory)}</a>
       </Content>
     </Alert>
   ) : null;

@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import { IntlProvider } from 'react-intl';
 import ServiceTile from './ServiceTile';
 import useFavoritePagesWrapper from '../../hooks/useFavoritePagesWrapper';
 
+jest.unmock('react-intl');
 jest.mock('../../hooks/useFavoritePagesWrapper');
 jest.mock('../ChromeLink', () => ({
   __esModule: true,
@@ -16,7 +18,11 @@ jest.mock('../ChromeLink', () => ({
 it('renders the unfavorite action alongside the service link', () => {
   const unfavoritePage = jest.fn();
   jest.mocked(useFavoritePagesWrapper).mockReturnValue({ unfavoritePage } as unknown as ReturnType<typeof useFavoritePagesWrapper>);
-  const { container } = render(<ServiceTile name="User Access | Groups" pathname="/iam/user-access/groups" />);
+  const { container } = render(
+    <IntlProvider locale="en">
+      <ServiceTile name="User Access | Groups" pathname="/iam/user-access/groups" />
+    </IntlProvider>
+  );
 
   const link = screen.getByRole('menuitem', { name: 'User Access | Groups' });
   const item = link.closest('li');

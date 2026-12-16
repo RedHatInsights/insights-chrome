@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 import { NotificationDrawer } from '@patternfly/react-core/dist/dynamic/components/NotificationDrawer';
 import { EmptyState, EmptyStateBody } from '@patternfly/react-core/dist/dynamic/components/EmptyState';
@@ -10,15 +12,20 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDrawerAtom';
 
+import './DrawerPanelContent.scss';
+
 /**
  * Error fallback for drawer content. Prevents a failed remote module from
  * crashing the entire Chrome UI — only the drawer shows the error.
  */
-const DrawerErrorFallback = () => (
-  <EmptyState headingLevel="h4" titleText="Unable to load content" data-testid="drawer-error-fallback">
-    <EmptyStateBody>This feature could not be loaded. Please try again later.</EmptyStateBody>
-  </EmptyState>
-);
+const DrawerErrorFallback = () => {
+  const intl = useIntl();
+  return (
+    <EmptyState headingLevel="h4" titleText={intl.formatMessage(messages.drawerContentLoadErrorTitle)} data-testid="drawer-error-fallback">
+      <EmptyStateBody>{intl.formatMessage(messages.drawerContentLoadErrorBody)}</EmptyStateBody>
+    </EmptyState>
+  );
+};
 
 type DrawerErrorBoundaryState = {
   hasError: boolean;

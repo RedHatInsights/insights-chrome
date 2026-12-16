@@ -21,14 +21,25 @@ jest.mock('../../utils/isNavItemVisible', () => ({
 
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { IntlProvider } from 'react-intl';
 import LightwellNavigation from './LightwellNavigation';
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
-const renderNav = (route = '/lightwell') =>
+jest.unmock('react-intl');
+
+const renderNav = (route = '/lightwell', messages?: Record<string, string>) =>
   render(
-    <MemoryRouter initialEntries={[route]}>
-      <LightwellNavigation />
-    </MemoryRouter>
+    <IntlProvider
+      locale={messages ? 'fr' : 'en'}
+      messages={messages}
+      onError={(error) => {
+        if (error.code !== 'MISSING_TRANSLATION') throw error;
+      }}
+    >
+      <MemoryRouter initialEntries={[route]}>
+        <LightwellNavigation />
+      </MemoryRouter>
+    </IntlProvider>
   );
 
 describe('LightwellNavigation', () => {
@@ -52,6 +63,12 @@ describe('LightwellNavigation', () => {
     expect(screen.getByRole('link', { name: 'Lens' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Beacon' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Submissions' })).toBeInTheDocument();
+  });
+
+  it('translates the tab label without changing the route or telemetry ID', async () => {
+    renderNav('/lightwell', { lightwellRepositories: 'Dépôts' });
+    expect(await screen.findByRole('link', { name: 'Dépôts' })).toHaveAttribute('href', '/lightwell');
+    expect(mockIsNavItemVisible.mock.calls[0][1]).toEqual({ source: 'lightwell', itemId: 'Repositories' });
   });
 
   it('renders correct hrefs', async () => {

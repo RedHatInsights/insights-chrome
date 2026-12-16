@@ -7,6 +7,8 @@ import { Popper } from '@patternfly/react-core/dist/dynamic/helpers/Popper/Poppe
 import StarIcon from '@patternfly/react-icons/dist/dynamic/icons/star-icon';
 import CaretDownIcon from '@patternfly/react-icons/dist/dynamic/icons/caret-down-icon';
 import classNames from 'classnames';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 import './BreadcrumbsFavorites.scss';
 import ChromeLink from '../ChromeLink/ChromeLink';
@@ -20,6 +22,7 @@ const BreadcrumbsFavorites = ({
   favoritePage: () => void;
   unfavoritePage: () => void;
 }) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleRef = React.useRef<HTMLButtonElement>(null);
   const menuRef = React.useRef<HTMLDivElement>(null);
@@ -59,7 +62,7 @@ const BreadcrumbsFavorites = ({
   }, [isOpen, menuRef]);
   const toggle = (
     <MenuToggle
-      aria-label="Toggle"
+      aria-label={intl.formatMessage(messages.breadcrumbFavoritesToggle)}
       ref={toggleRef}
       variant="plain"
       onClick={onToggleClick}
@@ -91,7 +94,7 @@ const BreadcrumbsFavorites = ({
           }}
           isDisabled={isFavorited}
         >
-          Add to Favorites
+          {intl.formatMessage(messages.addToFavorites)}
         </MenuItem>
         <MenuItem
           onClick={() => {
@@ -100,9 +103,9 @@ const BreadcrumbsFavorites = ({
           }}
           isDisabled={!isFavorited}
         >
-          Remove from Favorites
+          {intl.formatMessage(messages.removeFromFavorites)}
         </MenuItem>
-        <MenuItem component={(props) => <ChromeLink {...props} href="/favoritedservices" />}>View all Favorites</MenuItem>
+        <MenuItem component={(props) => <ChromeLink {...props} href="/favoritedservices" />}>{intl.formatMessage(messages.viewAllFavorites)}</MenuItem>
       </MenuList>
     </Menu>
   );

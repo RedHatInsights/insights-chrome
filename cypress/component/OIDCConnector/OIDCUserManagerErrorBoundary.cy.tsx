@@ -69,9 +69,11 @@ describe('OIDCUserManagerErrorBoundary', () => {
       fakeManager.signinRedirect = signinRedirectSpy;
 
       cy.mount(
-        <OIDCUserManagerErrorBoundary userManager={fakeManager}>
-          <ThrowAbleComponent error={{ error_description: error }} />
-        </OIDCUserManagerErrorBoundary>
+        <IntlProvider locale="en">
+          <OIDCUserManagerErrorBoundary userManager={fakeManager}>
+            <ThrowAbleComponent error={{ error_description: error }} />
+          </OIDCUserManagerErrorBoundary>
+        </IntlProvider>
       );
 
       // Verify signinRedirect was called and AppPlaceholder is rendered

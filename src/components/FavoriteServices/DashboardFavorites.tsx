@@ -2,10 +2,12 @@ import { Gallery, GalleryItem } from '@patternfly/react-core/dist/dynamic/layout
 import { Split, SplitItem } from '@patternfly/react-core/dist/dynamic/layouts/Split';
 import { Content } from '@patternfly/react-core/dist/dynamic/components/Content';
 import React from 'react';
+import { useIntl } from 'react-intl';
 
 import useFavoritedServices from '../../hooks/useFavoritedServices';
+import withChromeIntl from '../ChromeIntlProvider/withChromeIntl';
 import EmptyState from '../FavoriteServices/EmptyState';
-import { bundleMapping } from '../../hooks/useBundle';
+import { getBundleDisplayTitle } from '../../hooks/useBundle';
 import { Link } from 'react-router-dom';
 
 import ServiceIcon from './ServiceIcon';
@@ -13,8 +15,9 @@ import ServiceIcon from './ServiceIcon';
 import './DashboardFavorites.scss';
 
 const DashboardFavorites = () => {
+  const intl = useIntl();
   const favoritedServices = useFavoritedServices();
-  const getBundle = (href: string) => bundleMapping[href.split('/')[1]];
+  const getBundle = (href: string) => getBundleDisplayTitle(href.split('/')[1], intl.formatMessage);
 
   return (
     <React.Fragment>
@@ -49,4 +52,4 @@ const DashboardFavorites = () => {
   );
 };
 
-export default DashboardFavorites;
+export default withChromeIntl(DashboardFavorites);

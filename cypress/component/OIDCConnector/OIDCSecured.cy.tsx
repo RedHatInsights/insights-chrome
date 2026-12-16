@@ -69,7 +69,11 @@ const ChildComponent = () => {
 };
 
 const Wrapper: React.FC<React.PropsWithChildren> = ({ children }) => {
-  return <JotaiProvider>{children}</JotaiProvider>;
+  return (
+    <JotaiProvider>
+      <IntlProvider locale="en">{children}</IntlProvider>
+    </JotaiProvider>
+  );
 };
 
 describe('ODIC Secured', () => {
@@ -349,14 +353,14 @@ describe('OIDCSecured entitlements outage', () => {
   const renderShell = (auth: AuthContextProps) => (
     <AuthContext.Provider value={auth}>
       <JotaiProvider store={chromeStore}>
-        <OIDCSecured ssoUrl="" microFrontendConfig={{}}>
-          <FeatureFlagsProvider>
-            <IntlProvider locale="en">
+        <IntlProvider locale="en">
+          <OIDCSecured ssoUrl="" microFrontendConfig={{}}>
+            <FeatureFlagsProvider>
               <EntitlementsChild />
               <DegradedStateBanner />
-            </IntlProvider>
-          </FeatureFlagsProvider>
-        </OIDCSecured>
+            </FeatureFlagsProvider>
+          </OIDCSecured>
+        </IntlProvider>
       </JotaiProvider>
     </AuthContext.Provider>
   );

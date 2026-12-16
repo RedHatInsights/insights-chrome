@@ -2,12 +2,15 @@ import React, { useEffect } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { InitialEntry } from 'history';
+import { IntlProvider } from 'react-intl';
 import { Provider as JotaiProvider } from 'jotai';
 import { useHydrateAtoms } from 'jotai/utils';
 
 import RedirectBanner from './RedirectBanner';
 import { AWS_BANNER_NAME, AZURE_BANNER_NAME } from '../../hooks/useMarketplacePartner';
 import { activeProductAtom } from '../../state/atoms/activeProductAtom';
+
+jest.unmock('react-intl');
 
 const HydrateAtoms: React.FC<{ initialValues: any[]; children: React.ReactNode }> = ({ initialValues, children }) => {
   useHydrateAtoms(initialValues);
@@ -37,7 +40,9 @@ const Wrapper: React.FC<React.PropsWithChildren<{ initialEntries?: InitialEntry[
     <JotaiProvider>
       <HydrateAtoms initialValues={atomValues}>
         <LocationSpy changeSpy={changeSpy} />
-        <div>{children}</div>
+        <IntlProvider locale="en">
+          <div>{children}</div>
+        </IntlProvider>
       </HydrateAtoms>
     </JotaiProvider>
   </MemoryRouter>
@@ -62,6 +67,15 @@ describe('<RedirectBanner>', () => {
       </Wrapper>
     );
     expect(screen.queryByText('Congratulations, your Red Hat and AWS accounts are linked')).toBeInTheDocument();
+  });
+
+  test('should include the product in the banner when a product is active', () => {
+    render(
+      <Wrapper initialEntries={[`/foo/bar?${AWS_BANNER_NAME}`]} atomValues={[[activeProductAtom, 'Red Hat Satellite']]}>
+        <RedirectBanner />
+      </Wrapper>
+    );
+    expect(screen.getByText(/Here you can configure or manage Red Hat Satellite\./)).toBeInTheDocument();
   });
 
   test('should return inline alert if Azure query param exists', () => {

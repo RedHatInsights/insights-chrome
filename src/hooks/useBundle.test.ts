@@ -1,5 +1,14 @@
+import { PropsWithChildren, createElement } from 'react';
 import { renderHook } from '@testing-library/react';
-import useBundle, { bundleMapping, getUrl, isAnsible } from './useBundle';
+import { IntlProvider, createIntl } from 'react-intl';
+import useBundle, { bundleMapping, getBundleData, getBundleDisplayTitle, getUrl, isAnsible } from './useBundle';
+
+jest.unmock('react-intl');
+
+const renderBundle = () =>
+  renderHook(useBundle, {
+    wrapper: ({ children }: PropsWithChildren) => createElement(IntlProvider, { locale: 'en' }, children),
+  });
 
 describe('useBundle', () => {
   describe('isAnsible', () => {
@@ -100,17 +109,35 @@ describe('useBundle', () => {
     });
   });
 
+  it('localizes a display label without changing the Chrome API bundle data', () => {
+    const intl = createIntl({ locale: 'fr', messages: { supportBundleName: 'Assistance' } });
+    expect(getBundleDisplayTitle('support', intl.formatMessage)).toBe('Assistance');
+    expect(getBundleDisplayTitle('unknown-bundle', intl.formatMessage)).toBeUndefined();
+    expect(bundleMapping.support).toBe('Support');
+
+    jsdomReconfigure({ url: 'https://localhost/support/cases' });
+    try {
+      const { result } = renderHook(useBundle, {
+        wrapper: ({ children }: PropsWithChildren) => createElement(IntlProvider, { locale: 'fr', messages: { supportBundleName: 'Assistance' } }, children),
+      });
+      expect(result.current).toEqual({ bundleId: 'support', bundleTitle: 'Assistance' });
+      expect(getBundleData()).toEqual({ bundleId: 'support', bundleTitle: 'Support' });
+    } finally {
+      jsdomReset();
+    }
+  });
+
   describe('useBundle hook', () => {
     it('returns bundleId and bundleTitle based on window.location.pathname', () => {
       // getUrl defaults to window.location.pathname which is '/' in jsdom
-      const { result } = renderHook(() => useBundle());
+      const { result } = renderBundle();
       expect(result.current.bundleId).toBe('landing');
       expect(result.current.bundleTitle).toBe('Home');
     });
 
     it('resolves support bundle from pathname', () => {
       jsdomReconfigure({ url: 'https://localhost/support/cases' });
-      const { result } = renderHook(() => useBundle());
+      const { result } = renderBundle();
       expect(result.current.bundleId).toBe('support');
       expect(result.current.bundleTitle).toBe('Support');
       jsdomReset();
@@ -124,9 +151,27 @@ describe('useBundle', () => {
 
     it('falls back to bundleId when mapping not found', () => {
       jsdomReconfigure({ url: 'https://localhost/unknown-bundle/page' });
-      const { result } = renderHook(() => useBundle());
+      const { result } = renderBundle();
       expect(result.current.bundleId).toBe('unknown-bundle');
       expect(result.current.bundleTitle).toBe('unknown-bundle');
+      jsdomReset();
+    });
+  });
+
+  describe('getBundleData (chrome.getBundleData API)', () => {
+    // Tenants call chrome.getBundleData() from effects and callbacks, outside
+    // a component render, so it must not use React hooks.
+    it('works when called outside a React render', () => {
+      expect(() => getBundleData()).not.toThrow();
+      expect(getBundleData()).toEqual({ bundleId: 'landing', bundleTitle: 'Home' });
+    });
+
+    it('localizes the bundle title from the given messages', () => {
+      jsdomReconfigure({ url: 'https://localhost/iam/user-access' });
+      expect(getBundleData({ 'bundle.iam.title': 'Gestion des identités et des accès' })).toEqual({
+        bundleId: 'iam',
+        bundleTitle: 'Gestion des identités et des accès',
+      });
       jsdomReset();
     });
   });

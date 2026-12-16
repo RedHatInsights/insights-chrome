@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Bullseye } from '@patternfly/react-core/dist/dynamic/layouts/Bullseye';
 import { Flex } from '@patternfly/react-core/dist/dynamic/layouts/Flex';
 import { Icon } from '@patternfly/react-core/dist/dynamic/components/Icon';
@@ -19,6 +21,7 @@ import useMarketplacePartner from '../../hooks/useMarketplacePartner';
 import './product-selection.scss';
 
 const ProductSelection = () => {
+  const intl = useIntl();
   const { partner, partnerId } = useMarketplacePartner();
   return (
     <div id="chrome-app-render-root">
@@ -43,13 +46,13 @@ const ProductSelection = () => {
                 <StackItem>
                   <Bullseye>
                     <Title size="3xl" headingLevel="h1">
-                      Congratulations,
+                      {intl.formatMessage(messages.marketplaceProductSelectionCongratulations)}
                     </Title>
                   </Bullseye>
                 </StackItem>
                 <StackItem>
                   <Title className="chr-c-product-selection__description" size="3xl" headingLevel="h1">
-                    your Red Hat and {partner} accounts are connected and you can now access Red Hat support resources
+                    {intl.formatMessage(messages.marketplaceProductSelectionAccountsConnected, { partner })}
                   </Title>
                 </StackItem>
               </Stack>
@@ -59,7 +62,7 @@ const ProductSelection = () => {
                 <StackItem>
                   <Bullseye>
                     <Content>
-                      <Content component="p">To get started using your Red Hat products, follow the links below</Content>
+                      <Content component="p">{intl.formatMessage(messages.marketplaceProductSelectionStart)}</Content>
                     </Content>
                   </Bullseye>
                 </StackItem>
@@ -67,7 +70,13 @@ const ProductSelection = () => {
                   <Flex>
                     <div className="chr-c-product-selection__layout">
                       {productsList.map((item, i) => (
-                        <ProductCard key={i} {...item} order={i} />
+                        <ProductCard
+                          key={i}
+                          img={item.img}
+                          description={intl.formatMessage(item.description)}
+                          link={{ ...item.link, label: intl.formatMessage(item.link.label) }}
+                          order={i}
+                        />
                       ))}
                     </div>
                   </Flex>
@@ -78,10 +87,13 @@ const ProductSelection = () => {
               <Bullseye>
                 <Content>
                   <Content component="p">
-                    To manage or learn more about your Red Hat subscriptions, visit{' '}
-                    <ChromeLink href="/insights/subscriptions/rhel" appId="subscriptions">
-                      subscriptions.
-                    </ChromeLink>
+                    {intl.formatMessage(messages.marketplaceManageSubscriptions, {
+                      SubscriptionsLink: (chunks) => (
+                        <ChromeLink href="/insights/subscriptions/rhel" appId="subscriptions">
+                          {chunks}
+                        </ChromeLink>
+                      ),
+                    })}
                   </Content>
                 </Content>
               </Bullseye>

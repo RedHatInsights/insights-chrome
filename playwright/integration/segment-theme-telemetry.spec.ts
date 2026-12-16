@@ -55,6 +55,7 @@ test.describe('Segment theme telemetry', () => {
     await page.addInitScript(() => {
       localStorage.removeItem('chrome:analytics:disable');
       localStorage.removeItem('chrome:segment:disable');
+      localStorage.setItem('chrome:analytics:local-dev', 'true');
       localStorage.setItem('chrome:theme', 'system');
       localStorage.setItem('chrome:high-contrast', 'high');
       localStorage.setItem('chrome:glass-theme', 'false');
@@ -73,6 +74,8 @@ test.describe('Segment theme telemetry', () => {
             parseErrors.push(error instanceof Error ? error.message : String(error));
           }
         }
+        await route.fulfill({ status: 200, json: { success: true } });
+        return;
       }
       await route.continue();
     });

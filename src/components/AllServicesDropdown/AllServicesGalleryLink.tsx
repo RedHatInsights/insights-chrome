@@ -1,4 +1,6 @@
 import { useContext } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { MenuItem, MenuItemAction } from '@patternfly/react-core/dist/dynamic/components/Menu';
 
 import ChromeLink from '../ChromeLink';
@@ -10,6 +12,7 @@ import type { AllServicesLink as AllServicesLinkType } from '../AllServices/allS
 type AllServicesGalleryLinkProps = AllServicesLinkType & { category: string; group?: string };
 
 const AllServicesGalleryLink = ({ href, title, description, isExternal, category, group }: AllServicesGalleryLinkProps) => {
+  const intl = useIntl();
   const { favoritePage, unfavoritePage, favoritePages } = useFavoritePagesWrapper();
   const { onLinkClick } = useContext(AllServicesDropdownContext);
 
@@ -36,7 +39,7 @@ const AllServicesGalleryLink = ({ href, title, description, isExternal, category
             isFavorited={isFavorite}
             icon="favorites"
             actionId={`${titleToId(title)}-favorite`}
-            aria-label={`${isFavorite ? 'Unfavorite' : 'Favorite'} ${title}`}
+            aria-label={intl.formatMessage(isFavorite ? messages.unfavoriteServiceAction : messages.favoriteServiceAction, { serviceName: title })}
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();
