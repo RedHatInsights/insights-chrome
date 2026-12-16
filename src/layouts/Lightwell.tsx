@@ -140,6 +140,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
                 hideHelp: true,
                 settingsGroups: {
                   showColorScheme: true,
+                  showIAM: true,
                 },
                 userMenu: {
                   showLogout: true,
