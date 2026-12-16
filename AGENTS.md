@@ -234,12 +234,15 @@ linked guides.
 
 ### Konflux detail
 
-Production, dev and stage push/PR pipeline definitions are in `.tekton/`;
-`run-tests-task.yml` runs ephemeral tests and `stage-access-poc.yml` covers stage
-access. The application is `chrome-frontend`, component `insights-chrome`,
-namespace `hcc-platex-services-tenant`; the Dockerfile is
-`build-tools/Dockerfile`. Pipelines use trusted clone/buildah/SBOM/summary
-catalog tasks, enterprise contract checks and ephemeral environments. Push images
-use the revision; PR images use `on-pr-<revision>` and expire after five days.
+Production, dev and security-compliance push/PR pipeline definitions are in
+`.tekton/`; `run-tests-task.yml` runs ephemeral tests and
+`platform-infra-tests-pipeline.yaml` runs platform tests against stage. In
+namespace `hcc-platex-services-tenant`, application `chrome-frontend` has
+components `insights-chrome` and `insights-chrome-dev`, using
+`build-tools/Dockerfile`. Application `chrome-frontend-sc` has component
+`insights-chrome-sc`, using a generated `Dockerfile`. Pipelines use trusted
+clone/buildah/SBOM/summary catalog tasks, enterprise contract checks and
+ephemeral environments. Push images use the revision; PR images use
+`on-pr-<revision>` and expire after five days.
 Pipeline changes require Tekton/Konflux expertise: check v1 syntax, catalog
 bundles, triggers, image tags, task references and retention settings.
