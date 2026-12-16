@@ -149,11 +149,11 @@ docs/              # Documentation (you are here)
 npm install          # Install dependencies
 npm run dev          # Dev server at https://stage.foo.redhat.com:1337
 npm run build        # Production build
-npm run lint         # ESLint check
+npm run lint         # ESLint and Prettier checks
 npm test             # Jest unit tests
 npm run test:ct      # Cypress component tests
 npm run playwright   # Playwright E2E tests
-npm run verify       # Full verification: lint + build + test
+npm run verify       # lint + CRD validation + build + test
 npm run analyze      # Bundle analyzer
 ```
 
@@ -164,3 +164,82 @@ npm run analyze      # Bundle analyzer
 - Node version: see `.nvmrc`
 - PR images expire after 5 days
 - Default branch: `master`
+
+## Contributor workflow
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, branching, checks, pull
+requests and review. Keep technical guidance here and domain details in the
+linked guides.
+
+### Architecture and integrations
+
+- Entry flow: `src/index.ts` → `src/bootstrap.tsx` (providers) →
+  `src/components/RootApp/RootApp.tsx` → `ScalprumRoot.tsx` (federation).
+- Chrome provides PatternFly base styles, the Chrome API, OIDC/Keycloak SSO,
+  global filter, search, Unleash flags and analytics. External integrations
+  include RBAC, entitlements, host inventory, Chrome Service REST/WebSocket,
+  Segment, Amplitude, Sentry, Pendo and Intercom.
+- Consumers use `useChrome()` for `auth`, `updateDocumentTitle`, global filter
+  and events; do not write `document.title` directly. See [API](docs/api.md).
+- Exposed federation modules include `./LandingNavFavorites`,
+  `./DashboardFavorites`, `./SatelliteToken`, `./ModularInventory`,
+  `./search/useSearch`, `./analytics/intercom/OpenShiftItercom`,
+  `./analytics/intercom/useOpenShiftIntercomStore` and
+  `./theme/useDarkModeStore`. Coordinate changes with consumers; see
+  [integration guidance](docs/integration-guidelines.md) and webpack config.
+- Track events using the existing Segment provider; document them in
+  [analytics](docs/analytics.md). See [preview](docs/preview.md) for beta.
+- Test cross-tab communication (`broadcast-channel`), navigation permissions,
+  feature flags and global filter changes carefully; localStorage has shared
+  feature flags. Use PatternFly design tokens for theming.
+
+### Tests, review and diagnostics
+
+- Jest uses `@swc/jest`, React Testing Library and `config/setupTests.js`;
+  Cypress component tests use `cypress/component/*.cy.tsx` and a webpack dev
+  server. Playwright specs are under `playwright/`; config is
+  `playwright.config.ts`. CI uses one worker; current config has no retries.
+- Codecov's project target is 60%, range 60–80%, with a 1% threshold; see
+  `codecov.yml` and [testing guidance](docs/testing-guidelines.md). Review
+  snapshot changes before using `npm run test:update`.
+- `npm run lint:js:fix` fixes JS lint issues; `npm run build:beta`,
+  `npm run build:dev`, `npm run playwright:headed`, `npm run playwright:ui`,
+  `npm run playwright:debug` and `npm run playwright:report` are additional
+  package scripts. `npm run verify` also validates the CRD.
+- Before review, check applicable auth, navigation, global filter and federated
+  module flows, browser console errors, tests, lint and build. Explain API
+  compatibility impacts. CodeRabbit's `.coderabbit.yaml` reviews tests, strict
+  types, auth abstraction, Chrome API and federation compatibility; it excludes
+  documentation-only changes from its test-required check. Its PR commands
+  include `@coderabbitai review`, `@coderabbitai configuration`, and
+  `@coderabbitai evaluate custom pre-merge check --name "Tests Required" --mode error`.
+- Browser MCP tools, when available, can help investigate critical flows: take
+  an accessibility snapshot before interacting, then inspect console and network
+  requests and use screenshots for visual debugging. Test authentication,
+  navigation, global filter, federation, permissions, flags, WebSockets and
+  forms as applicable; turn exploration into reproducible browser tests.
+  Playwright MCP offers `browser_navigate`, `browser_snapshot`, `browser_click`,
+  `browser_type`, `browser_fill_form`, `browser_wait_for`,
+  `browser_console_messages`, `browser_network_requests`, `browser_evaluate`,
+  `browser_run_code` and `browser_take_screenshot`. Snapshot refs identify
+  interaction targets; screenshots are for visual inspection, not refs.
+- For federation failures, inspect `/apps/chrome/fed-mods.json`, shared versions
+  and browser errors. For auth, inspect environment/SSO and enable `jwtDebug`;
+  never expose tokens. For build failures, clear `.webpack-cache/`, reinstall
+  and inspect TypeScript errors. For test failures, inspect mock setup and jsdom.
+  See [debugging](docs/debugging.md) and README's localStorage debugging flags.
+- Production builds use lazy loading, shared singletons, hashed assets,
+  minification and hidden source maps. Preserve chunk error recovery and its
+  refresh timeout; see [performance guidance](docs/performance-guidelines.md).
+
+### Konflux detail
+
+Production, dev and stage push/PR pipeline definitions are in `.tekton/`;
+`run-tests-task.yml` runs ephemeral tests and `stage-access-poc.yml` covers stage
+access. The application is `chrome-frontend`, component `insights-chrome`,
+namespace `hcc-platex-services-tenant`; the Dockerfile is
+`build-tools/Dockerfile`. Pipelines use trusted clone/buildah/SBOM/summary
+catalog tasks, enterprise contract checks and ephemeral environments. Push images
+use the revision; PR images use `on-pr-<revision>` and expire after five days.
+Pipeline changes require Tekton/Konflux expertise: check v1 syntax, catalog
+bundles, triggers, image tags, task references and retention settings.
