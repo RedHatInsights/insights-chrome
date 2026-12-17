@@ -19,7 +19,7 @@ The `platform.chrome.entitlements-fallback` bootstrap flag selects the availabil
 - **Off:** the legacy request uses its HTTP cache, has a 10-second timeout and returns an empty map on failure.
 - **On:** a network-first request has a 5-second bound and retries a 5xx once within that bound. Valid last-known-good responses can be stored per org for 24 hours in the Chrome config cache. On network, timeout or 5xx failure it can use that cache; otherwise it can reuse the same principal's in-memory map or minimum viable defaults. A 401/403 never replays either cache or the previous map. Cached `internal` entitlement is recalculated from the current user. Degraded state is reported and later successful authentication can refresh the map.
 
-The cache is best effort, not an authorization source. Obsolete identity requests are canceled, and in-memory fallback is scoped to the principal. See [entitlement constants](../src/auth/entitlementsConstants.ts), [minimum defaults](../src/auth/getMinimumViableEntitlements.ts), and [cache implementation](../src/utils/cacheFetch.ts) for details.
+The cache is best effort, not an authorization source. When entitlement fallback is enabled, Chrome aborts obsolete entitlement requests. With fallback disabled, an in-flight legacy request is not aborted; Chrome discards its result when it settles. In-memory fallback is scoped to the principal. See [entitlement constants](../src/auth/entitlementsConstants.ts), [minimum defaults](../src/auth/getMinimumViableEntitlements.ts), and [cache implementation](../src/utils/cacheFetch.ts) for details.
 
 ## Permissions and visibility
 
