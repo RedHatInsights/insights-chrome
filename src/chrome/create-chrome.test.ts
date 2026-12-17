@@ -129,6 +129,7 @@ describe('create chrome', () => {
     addNavListener: jest.fn(),
     deleteNavListener: jest.fn(),
     locale: 'en',
+    feoMessages: {},
   };
   beforeAll(() => {
     const mockAuthMethods = {

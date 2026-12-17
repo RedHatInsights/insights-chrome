@@ -7,7 +7,7 @@ import { FeoMessages } from '../../utils/feoLocalization';
 
 export type FeoLocale = { id: string; name: string; file?: string };
 const STATIC_PATH = '/api/chrome-service/v1/static';
-const ENGLISH_MESSAGES: FeoMessages = {};
+const ENGLISH_MESSAGES: FeoMessages = Object.freeze({});
 
 function reportLocaleFailure(asset: string, error: unknown) {
   captureException(error instanceof Error ? error : new Error('FEO locale asset unavailable'), {
@@ -51,7 +51,7 @@ const asyncFeoMessagesAtom = atom(async (get): Promise<FeoMessages> => {
     if (typeof data !== 'object' || data === null || Array.isArray(data)) throw new Error(`${entry.file}: invalid catalog`);
     const valid = Object.entries(data).filter((entry): entry is [string, string] => typeof entry[1] === 'string');
     if (valid.length !== Object.keys(data).length) reportLocaleFailure(entry.file, new Error(`${entry.file}: non-string translations`));
-    return Object.fromEntries(valid);
+    return Object.freeze(Object.fromEntries(valid));
   } catch (error) {
     reportLocaleFailure(entry.file, error);
     return ENGLISH_MESSAGES;

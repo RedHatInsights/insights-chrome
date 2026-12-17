@@ -20,6 +20,7 @@ import { RegisterModulePayload } from '../state/atoms/chromeModuleAtom';
 import requestPdf from '../pdf/requestPdf';
 import chromeStore from '../state/chromeStore';
 import { isFeedbackModalOpenAtom } from '../state/atoms/feedbackModalAtom';
+import type { FeoMessages } from '../utils/feoLocalization';
 import { feoMessagesAtom } from '../state/atoms/feoLocaleAtom';
 import { usePendoFeedback } from '../components/Feedback';
 import { NavListener, activeAppAtom } from '../state/atoms/activeAppAtom';
@@ -72,6 +73,7 @@ export type CreateChromeContextConfig = {
   addWsEventListener: AddChromeWsEventListener;
   /** Resolved console locale exposed as `chrome.locale`: one of the supported catalog IDs, or `'en'` while the language-detection flag is off. */
   locale: string;
+  feoMessages: FeoMessages;
 };
 
 export const createChromeContext = ({
@@ -87,6 +89,7 @@ export const createChromeContext = ({
   deleteNavListener,
   addWsEventListener,
   locale,
+  feoMessages,
 }: CreateChromeContextConfig): ChromeAPI => {
   const fetchPermissions = createFetchPermissionsWatcher(chromeAuth.getUser);
   const visibilityFunctions = getVisibilityFunctions();
@@ -149,7 +152,7 @@ export const createChromeContext = ({
 
   const isITLessEnv = ITLess();
 
-  const api: ChromeAPI & { locale: string } = {
+  const api: ChromeAPI & { locale: string; feoMessages: FeoMessages } = {
     ...actions,
     addWsEventListener,
     auth: {
@@ -208,6 +211,7 @@ export const createChromeContext = ({
     isBeta: () => isPreview,
     isChrome2: true,
     locale,
+    feoMessages,
     enable: debugFunctions,
     isDemo: () => Boolean(Cookies.get('cs_demo')),
     isPenTest: () => Boolean(Cookies.get('x-rh-insights-pentest')),

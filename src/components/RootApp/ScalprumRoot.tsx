@@ -33,6 +33,7 @@ import BetaSwitcher from '../BetaSwitcher';
 import DegradedStateBanner from '../DegradedStateBanner';
 import LanguageNotifier from '../LanguageNotifier/LanguageNotifier';
 import { useLanguageResolution } from '../../hooks/useLanguageResolution';
+import { feoMessagesAtom } from '../../state/atoms/feoLocaleAtom';
 import { languageAtom } from '../../state/atoms/languageAtom';
 import useHandlePendoScopeUpdate from '../../hooks/useHandlePendoScopeUpdate';
 import { activeModuleAtom } from '../../state/atoms/activeModuleAtom';
@@ -132,6 +133,7 @@ const ChromeApiRoot = ({ config }: ChromeApiRootProps) => {
   // language detection flow (spike): resolve + publish to the atom, expose on the chrome API
   useLanguageResolution(chromeAuth);
   const language = useAtomValue(languageAtom);
+  const feoMessages = useAtomValue(feoMessagesAtom);
   const mutableChromeApi = useRef<ChromeAPI>(undefined);
   const isPreview = useAtomValue(isPreviewAtom);
   const addNavListener = useSetAtom(addNavListenerAtom);
@@ -198,8 +200,9 @@ const ChromeApiRoot = ({ config }: ChromeApiRootProps) => {
       deleteNavListener,
       addWsEventListener,
       locale: language,
+      feoMessages,
     });
-  }, [isPreview, chromeAuth.token, chromeAuth.refreshToken, language]);
+  }, [isPreview, chromeAuth.token, chromeAuth.refreshToken, language, feoMessages]);
 
   if (!mutableChromeApi.current) {
     return null;
@@ -224,7 +227,7 @@ const ChromeApiRoot = ({ config }: ChromeApiRootProps) => {
         },
       },
     };
-  }, [isPreview, chromeAuth.token, chromeAuth.refreshToken, language]);
+  }, [isPreview, chromeAuth.token, chromeAuth.refreshToken, language, feoMessages]);
 
   return (
     <InternalChromeContext.Provider value={mutableChromeApi.current}>
