@@ -31,8 +31,32 @@ import { notificationDrawerExpandedAtom } from '../state/atoms/notificationDrawe
 import { computeDrawerToggle } from './computeDrawerToggle';
 import { TagRegisteredWith, globalFilterHiddenAtom, globalFilterScopeAtom, selectedTagsAtom } from '../state/atoms/globalFilterAtom';
 
-// Global event listeners registry for PUBLIC_EVENTS
-const eventListeners = new Map<string, Map<string, GenericCB>>();
+// API snapshots can be recreated while tenants are still listening. Share one
+// store subscription across those snapshots and stop it after the last listener.
+const globalFilterListeners = new Map<string, GenericCB>();
+let unsubscribeGlobalFilter: (() => void) | undefined;
+
+function onGlobalFilterUpdate(callback: GenericCB) {
+  const listenerId = crypto.randomUUID();
+  unsubscribeGlobalFilter ??= chromeStore.sub(selectedTagsAtom, () => {
+    const data = chromeStore.get(selectedTagsAtom);
+    globalFilterListeners.forEach((listener) => {
+      try {
+        listener({ data });
+      } catch (error) {
+        console.error('Error in GLOBAL_FILTER_UPDATE callback:', error);
+      }
+    });
+  });
+  globalFilterListeners.set(listenerId, callback);
+
+  return () => {
+    if (globalFilterListeners.delete(listenerId) && globalFilterListeners.size === 0) {
+      unsubscribeGlobalFilter?.();
+      unsubscribeGlobalFilter = undefined;
+    }
+  };
+}
 
 export type CreateChromeContextConfig = {
   useGlobalFilter: (callback: (selectedTags?: FlagTagsFilter) => any) => ReturnType<typeof callback>;
@@ -66,29 +90,6 @@ export const createChromeContext = ({
 }: CreateChromeContextConfig): ChromeAPI => {
   const fetchPermissions = createFetchPermissionsWatcher(chromeAuth.getUser);
   const visibilityFunctions = getVisibilityFunctions();
-
-  // Function to dispatch GLOBAL_FILTER_UPDATE events
-  const dispatchGlobalFilterUpdate = (data: FlagTagsFilter) => {
-    const listeners = eventListeners.get('GLOBAL_FILTER_UPDATE');
-    if (listeners) {
-      listeners.forEach((callback) => {
-        try {
-          callback({ data });
-        } catch (error) {
-          console.error('Error in GLOBAL_FILTER_UPDATE callback:', error);
-        }
-      });
-    }
-  };
-
-  // Set up global filter event dispatching
-  let globalFilterUnsubscribe: (() => void) | null = null;
-  if (!globalFilterUnsubscribe) {
-    globalFilterUnsubscribe = chromeStore.sub(selectedTagsAtom, () => {
-      const selectedTags = chromeStore.get(selectedTagsAtom);
-      dispatchGlobalFilterUpdate(selectedTags);
-    });
-  }
 
   const actions = {
     appAction: (action: string) => chromeStore.set(appActionAtom, action),
@@ -125,24 +126,7 @@ export const createChromeContext = ({
     }
 
     if (type === 'GLOBAL_FILTER_UPDATE') {
-      // Create a unique ID for this listener
-      const listenerId = crypto.randomUUID();
-
-      // Initialize event listeners map for this event type if it doesn't exist
-      if (!eventListeners.has('GLOBAL_FILTER_UPDATE')) {
-        eventListeners.set('GLOBAL_FILTER_UPDATE', new Map());
-      }
-
-      // Add the callback to the listeners (cast to GenericCB for GLOBAL_FILTER_UPDATE)
-      eventListeners.get('GLOBAL_FILTER_UPDATE')!.set(listenerId, callback as GenericCB);
-
-      // Return unsubscribe function
-      return () => {
-        const listeners = eventListeners.get('GLOBAL_FILTER_UPDATE');
-        if (listeners) {
-          listeners.delete(listenerId);
-        }
-      };
+      return onGlobalFilterUpdate(callback as GenericCB);
     }
 
     if (!Object.prototype.hasOwnProperty.call(PUBLIC_EVENTS, type)) {
