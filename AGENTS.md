@@ -26,7 +26,7 @@ Existing documentation for deeper reference:
 | [docs/api.md](docs/api.md)                                       | Chrome JavaScript API specification                     |
 | [docs/feo-localization.md](docs/feo-localization.md)             | FEO locale overlays, bilingual search, and fallback     |
 | [docs/navigation.md](docs/navigation.md)                         | Navigation configuration system                         |
-| [docs/auth.md](docs/auth.md)                                     | Authentication architecture                             |
+| [docs/auth.md](docs/auth.md)                                     | OIDC lifecycle, entitlements, permissions, and auth API |
 | [docs/analytics.md](docs/analytics.md)                           | Analytics integration                                   |
 | [docs/errorHandling.md](docs/errorHandling.md)                   | Sentry error handling                                   |
 | [docs/localSearchDevelopment.md](docs/localSearchDevelopment.md) | Search implementation                                   |
