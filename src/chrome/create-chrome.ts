@@ -21,6 +21,7 @@ import requestPdf from '../pdf/requestPdf';
 import chromeStore from '../state/chromeStore';
 import { isFeedbackModalOpenAtom } from '../state/atoms/feedbackModalAtom';
 import type { FeoMessages } from '../utils/feoLocalization';
+import type { SupportedLanguage } from '../utils/languageResolution';
 import { feoMessagesAtom } from '../state/atoms/feoLocaleAtom';
 import { usePendoFeedback } from '../components/Feedback';
 import { NavListener, activeAppAtom } from '../state/atoms/activeAppAtom';
@@ -72,7 +73,7 @@ export type CreateChromeContextConfig = {
   deleteNavListener: (id: number) => void;
   addWsEventListener: AddChromeWsEventListener;
   /** Resolved console locale exposed as `chrome.locale`: one of the supported catalog IDs, or `'en'` while the language-detection flag is off. */
-  locale: string;
+  locale: SupportedLanguage;
   feoMessages: FeoMessages;
 };
 
@@ -152,7 +153,7 @@ export const createChromeContext = ({
 
   const isITLessEnv = ITLess();
 
-  const api: ChromeAPI & { locale: string; feoMessages: FeoMessages } = {
+  const api: ChromeAPI & { locale: SupportedLanguage; feoMessages: FeoMessages } = {
     ...actions,
     addWsEventListener,
     auth: {
