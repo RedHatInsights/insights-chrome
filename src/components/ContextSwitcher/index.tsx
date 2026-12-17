@@ -168,8 +168,8 @@ const ContextSwitcher = ({ orgId, className, isInternal }: ContextSwitcherProps)
   const filteredData = data && data.filter((item) => `${resolveAccountIdentifier(item)}`.includes(searchValue));
 
   const contextSwitcherToggle = (toggleRef: React.RefObject<any>) => (
-    <MenuToggle ref={toggleRef} isExpanded={isOpen} onClick={onSelect} aria-label="Selected organization:">
-      Organization: {selectedOrgId}
+    <MenuToggle ref={toggleRef} isExpanded={isOpen} onClick={onSelect} aria-label={intl.formatMessage(messages.selectedOrganizationLabel)}>
+      {intl.formatMessage(messages.selectedOrganizationWithId, { orgId: selectedOrgId })}
     </MenuToggle>
   );
 
@@ -219,7 +219,7 @@ const ContextSwitcher = ({ orgId, className, isInternal }: ContextSwitcherProps)
             <DropdownItem onClick={() => handleItemClick(request_id, end_date, accountIdentifier)} key={request_id}>
               <Content className="chr-c-content-account">
                 <Content component="p" className="account-label pf-v6-u-mb-0">
-                  <span>{accountIdentifier ?? 'N/A'}</span>
+                  <span>{accountIdentifier ?? intl.formatMessage(messages.organizationIdUnavailable)}</span>
                   {accountIdentifier && accountIdentifier === selectedOrgId && (
                     <Icon size="sm" className="pf-v6-u-ml-auto">
                       <CheckIcon color="var(--pf-t--global--icon--color--brand--default)" />

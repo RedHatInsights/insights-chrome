@@ -21,7 +21,11 @@ exports[`ChromeNavExpandable should render nav item expandable 1`] = `
         class="pf-v6-c-nav__link"
         id="test-id"
       >
-        Foo
+        <span
+          class="pf-v6-c-nav__link-text"
+        >
+          Foo
+        </span>
         <span
           class="pf-v6-c-nav__toggle"
         >
@@ -97,7 +101,11 @@ exports[`ChromeNavExpandable should render nav item expandable with items 1`] = 
         class="pf-v6-c-nav__link"
         id="test-id"
       >
-        Foo
+        <span
+          class="pf-v6-c-nav__link-text"
+        >
+          Foo
+        </span>
         <span
           class="pf-v6-c-nav__toggle"
         >

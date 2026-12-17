@@ -1,4 +1,6 @@
 import React, { ReactNode, useEffect, useMemo, useState } from 'react';
+import { FormattedMessage } from 'react-intl';
+import messages from '../locales/Messages';
 import { BaseInventoryColumn, InventoryColumn, LocalColumnData } from './InventoryColumn';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { DateFormat } from '@redhat-cloud-services/frontend-components/DateFormat';
@@ -197,6 +199,10 @@ const ColumnEnabler = ({
   );
 };
 
+const unknownRecommendations = <FormattedMessage {...messages.inventoryUnknownRecommendations} />;
+const unknownAdvisories = <FormattedMessage {...messages.inventoryUnknownAdvisories} />;
+const unavailableOs = <FormattedMessage {...messages.inventoryOsUnavailable} />;
+
 const columnsRegistry: {
   [key: string]: (
     hosts: Host[],
@@ -206,12 +212,12 @@ const columnsRegistry: {
   ) => InventoryColumn | BaseInventoryColumn;
 } = {
   criticalCves: (_h, _c, systemPromises) => {
-    return new InventoryColumn('criticalCves', 'Critical', {
+    return new InventoryColumn('criticalCves', <FormattedMessage {...messages.inventoryCriticalColumn} />, {
       columnData: async () => {
         const res = await Promise.all(systemPromises);
         return res.map((r) => {
           if (r === 'unknown') {
-            return 'Unknown';
+            return unknownRecommendations;
           }
           return r.critical_hits;
         });
@@ -219,12 +225,12 @@ const columnsRegistry: {
     });
   },
   importantCves: (_h, _c, systemPromises) => {
-    return new InventoryColumn('importantCves', 'Important', {
+    return new InventoryColumn('importantCves', <FormattedMessage {...messages.inventoryImportantColumn} />, {
       columnData: async () => {
         const res = await Promise.all(systemPromises);
         return res.map((r) => {
           if (r === 'unknown') {
-            return 'Unknown';
+            return unknownRecommendations;
           }
           return r.important_hits;
         });
@@ -232,12 +238,12 @@ const columnsRegistry: {
     });
   },
   moderateCves: (_h, _c, systemPromises) => {
-    return new InventoryColumn('moderateCves', 'Moderate', {
+    return new InventoryColumn('moderateCves', <FormattedMessage {...messages.inventoryModerateColumn} />, {
       columnData: async () => {
         const res = await Promise.all(systemPromises);
         return res.map((r) => {
           if (r === 'unknown') {
-            return 'Unknown';
+            return unknownRecommendations;
           }
           return r.moderate_hits;
         });
@@ -245,12 +251,12 @@ const columnsRegistry: {
     });
   },
   lowCves: (_h, _c, systemPromises) => {
-    return new InventoryColumn('lowCves', 'Low', {
+    return new InventoryColumn('lowCves', <FormattedMessage {...messages.inventoryLowColumn} />, {
       columnData: async () => {
         const res = await Promise.all(systemPromises);
         return res.map((r) => {
           if (r === 'unknown') {
-            return 'Unknown';
+            return unknownRecommendations;
           }
           return r.low_hits;
         });
@@ -258,12 +264,12 @@ const columnsRegistry: {
     });
   },
   recommendations: (_h, _c, systemPromises) => {
-    return new InventoryColumn('recommendations', 'Recommendations', {
+    return new InventoryColumn('recommendations', <FormattedMessage {...messages.inventoryRecommendationsColumn} />, {
       columnData: async () => {
         const res = await Promise.all(systemPromises);
         return res.map((r) => {
           if (r === 'unknown') {
-            return 'Unknown';
+            return unknownRecommendations;
           }
           return r.low_hits + r.moderate_hits + r.important_hits + r.critical_hits;
         });
@@ -271,12 +277,12 @@ const columnsRegistry: {
     });
   },
   installAbleAdvisories: (_h, _c, _s, patchPromises) => {
-    return new InventoryColumn('installAbleAdvisories', 'Installable advisories', {
+    return new InventoryColumn('installAbleAdvisories', <FormattedMessage {...messages.inventoryInstallableAdvisoriesColumn} />, {
       columnData: async () => {
         const res = await Promise.all(patchPromises);
         return res.map((r) => {
           if (r === 'unknown') {
-            return 'unknown';
+            return unknownAdvisories;
           }
           return (
             <>
@@ -302,7 +308,7 @@ const columnsRegistry: {
   id: (hosts: Host[]) => {
     return new BaseInventoryColumn(
       'id',
-      'System ID',
+      <FormattedMessage {...messages.inventorySystemIdColumn} />,
       {
         columnData: hosts.map((host) => host.id),
       },
@@ -313,7 +319,7 @@ const columnsRegistry: {
   display_name: (hosts: Host[]) => {
     return new BaseInventoryColumn(
       'display_name',
-      'System Name',
+      <FormattedMessage {...messages.inventorySystemNameColumn} />,
       {
         columnData: hosts.map((host) => (
           <a key={host.id} href="#">
@@ -328,7 +334,7 @@ const columnsRegistry: {
   },
 
   'all-cves': (_e, cvePromises: ReturnType<typeof getHostCVEs>[]) => {
-    return new InventoryColumn('all-cves', 'Total CVEs', {
+    return new InventoryColumn('all-cves', <FormattedMessage {...messages.inventoryTotalCvesColumn} />, {
       columnData: async () => {
         const res = await Promise.all(cvePromises);
         return res.map((r, index) => (
@@ -341,7 +347,7 @@ const columnsRegistry: {
   },
 
   cves: (_e, cvePromises: ReturnType<typeof getHostCVEs>[]) => {
-    return new InventoryColumn('cves', 'High severity CVEs', {
+    return new InventoryColumn('cves', <FormattedMessage {...messages.inventoryHighSeverityCvesColumn} />, {
       columnData: async () => {
         const res = await Promise.all(cvePromises);
         return res.map((r, index) => {
@@ -367,7 +373,7 @@ const columnsRegistry: {
   },
 
   tags: (hosts: Host[]) =>
-    new InventoryColumn('tags', 'Tags??', {
+    new InventoryColumn('tags', <FormattedMessage {...messages.inventoryTagsColumn} />, {
       columnData: async () => {
         const promises = hosts.map((host) => {
           if (!host.id) {
@@ -389,7 +395,7 @@ const columnsRegistry: {
     }),
 
   os: (hosts: Host[]) => {
-    return new BaseInventoryColumn('os', 'OS', {
+    return new BaseInventoryColumn('os', <FormattedMessage {...messages.inventoryOsColumn} />, {
       columnData: hosts.map((host) =>
         host.system_profile.operating_system ? (
           <span key={host.id}>
@@ -397,7 +403,7 @@ const columnsRegistry: {
             {host.system_profile.operating_system.major}.{host.system_profile.operating_system.minor}
           </span>
         ) : (
-          'Not available'
+          unavailableOs
         )
       ),
     });
@@ -406,7 +412,7 @@ const columnsRegistry: {
   updated: (hosts: Host[]) => {
     return new BaseInventoryColumn(
       'updated',
-      'Last check-in',
+      <FormattedMessage {...messages.inventoryLastCheckInColumn} />,
       {
         columnData: hosts.map((host) =>
           host.per_reporter_staleness.puptoo?.last_check_in ? <DateFormat key={host.id} date={host.per_reporter_staleness.puptoo?.last_check_in} /> : null

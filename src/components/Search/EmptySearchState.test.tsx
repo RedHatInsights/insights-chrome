@@ -1,7 +1,17 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import * as unleashReact from '@unleash/proxy-client-react';
+import { IntlProvider } from 'react-intl';
 import EmptySearchState from './EmptySearchState';
+
+jest.unmock('react-intl');
+
+const renderEmptySearchState = () =>
+  render(
+    <IntlProvider locale="en">
+      <EmptySearchState />
+    </IntlProvider>
+  );
 
 // Mock Scalprum hooks used in the VA link sub-component
 jest.mock('@scalprum/react-core', () => ({
@@ -30,7 +40,7 @@ describe('EmptySearchState', () => {
   });
 
   it('should render the empty state with "No results found" title', () => {
-    render(<EmptySearchState />);
+    renderEmptySearchState();
 
     expect(screen.getByText('No results found')).toBeInTheDocument();
     expect(screen.getByText('No results match your criteria.')).toBeInTheDocument();
@@ -39,7 +49,7 @@ describe('EmptySearchState', () => {
   it('should hide the VA link when platform.va.environment.enabled flag is disabled', () => {
     setFlagMock({ 'platform.va.environment.enabled': false, 'platform.chrome.help-panel_chatbot': false });
 
-    render(<EmptySearchState />);
+    renderEmptySearchState();
 
     expect(screen.queryByText(/Virtual Assistant/)).not.toBeInTheDocument();
     expect(screen.getByText(/Try searching Hybrid Cloud help for more information/)).toBeInTheDocument();
@@ -48,16 +58,17 @@ describe('EmptySearchState', () => {
   it('should show the VA link when VA flag is enabled and chatbot tab is disabled', () => {
     setFlagMock({ 'platform.va.environment.enabled': true, 'platform.chrome.help-panel_chatbot': false });
 
-    render(<EmptySearchState />);
+    renderEmptySearchState();
 
-    expect(screen.getByText(/Virtual Assistant/)).toBeInTheDocument();
-    expect(screen.getByText(/start a conversation with our/)).toBeInTheDocument();
+    const assistantButton = screen.getByRole('button', { name: 'Virtual Assistant.' });
+    expect(assistantButton).toBeEnabled();
+    expect(assistantButton.closest('p')).toHaveTextContent('Try searching Hybrid Cloud help or start a conversation with our Virtual Assistant.');
   });
 
   it('should hide the VA link when chatbot tab is enabled', () => {
     setFlagMock({ 'platform.va.environment.enabled': true, 'platform.chrome.help-panel_chatbot': true });
 
-    render(<EmptySearchState />);
+    renderEmptySearchState();
 
     expect(screen.queryByText(/Virtual Assistant/)).not.toBeInTheDocument();
     expect(screen.getByText(/Try searching Hybrid Cloud help for more information/)).toBeInTheDocument();
@@ -66,7 +77,7 @@ describe('EmptySearchState', () => {
   it('should check the correct feature flag names', () => {
     setFlagMock({ 'platform.va.environment.enabled': false, 'platform.chrome.help-panel_chatbot': false });
 
-    render(<EmptySearchState />);
+    renderEmptySearchState();
 
     expect(useFlag).toHaveBeenCalledWith('platform.va.environment.enabled');
     expect(useFlag).toHaveBeenCalledWith('platform.chrome.help-panel_chatbot');

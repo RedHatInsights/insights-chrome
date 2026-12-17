@@ -6,8 +6,11 @@ import AnsibleIcon from '../AllServicesDropdown/icon-ansible';
 import OpenShiftIcon from '../AllServicesDropdown/icon-openshift';
 import RhelIcon from '../AllServicesDropdown/icon-rhel';
 import { useFlag } from '@unleash/proxy-client-react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 
 const PlatformServiceslinks = () => {
+  const intl = useIntl();
   const isITLess = useFlag('platform.chrome.itless');
 
   return (
@@ -19,7 +22,7 @@ const PlatformServiceslinks = () => {
           </SplitItem>
           <SplitItem className="pf-v6-u-pt-xs">
             <ChromeLink href="/ansible" data-ouia-component-id="AllServices-Dropdown-Ansible" className="pf-v6-u-pl-sm chr-m-plain">
-              Red Hat Ansible Automation Platform
+              {intl.formatMessage(messages.ansibleAutomationPlatformProductName)}
             </ChromeLink>
           </SplitItem>
         </Split>
@@ -30,7 +33,7 @@ const PlatformServiceslinks = () => {
         </SplitItem>
         <SplitItem className="pf-v6-u-pt-xs">
           <ChromeLink href="/insights" data-ouia-component-id="AllServices-Dropdown-RHEL" className="pf-v6-u-pl-sm chr-m-plain">
-            Red Hat Enterprise Linux
+            {intl.formatMessage(messages.enterpriseLinuxProductName)}
           </ChromeLink>
         </SplitItem>
       </Split>
@@ -40,7 +43,7 @@ const PlatformServiceslinks = () => {
         </SplitItem>
         <SplitItem className="pf-v6-u-pt-xs">
           <ChromeLink href="/openshift/overview" data-ouia-component-id="AllServices-Dropdown-Openshift" className="pf-v6-u-pl-sm pf-v6-u-pt-xs chr-m-plain">
-            Red Hat OpenShift
+            {intl.formatMessage(messages.openShiftProductName)}
           </ChromeLink>
         </SplitItem>
       </Split>

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import axios from 'axios';
 import { Table, TableText, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { Button } from '@patternfly/react-core/dist/dynamic/components/Button';
@@ -8,27 +10,23 @@ interface Registration {
   uid: string;
   display_name: string;
   created_at: string;
-  singleAction: string;
 }
 
 const SatelliteTable: React.FC = () => {
-  const [registrations, setRegistrations] = useState([]);
+  const intl = useIntl();
+  const [registrations, setRegistrations] = useState<Registration[]>([]);
   const [ready, setReady] = useState(false);
   const columnNames = {
-    display_name: 'Name',
-    created_at: 'Created At',
-    singleAction: 'Single action',
+    display_name: intl.formatMessage(messages.satelliteRegistrationNameColumn),
+    created_at: intl.formatMessage(messages.satelliteCreatedAtColumn),
+    singleAction: intl.formatMessage(messages.satelliteRegistrationActionColumn),
   };
 
   const getRegistrations = () => {
     axios
       .get('/api/identity/certificate/registrations')
       .then((res) => {
-        setRegistrations(
-          res.data.registrations.map((ele: Registration) => {
-            return { ...ele, singleAction: 'unregister' };
-          })
-        );
+        setRegistrations(res.data.registrations);
         setReady(true);
       })
       .catch((err) => {
@@ -53,10 +51,10 @@ const SatelliteTable: React.FC = () => {
     }
   }, [ready]);
   if (registrations?.length < 1) {
-    return <EmptyState>There are no registrations</EmptyState>;
+    return <EmptyState>{intl.formatMessage(messages.satelliteRegistrationsEmpty)}</EmptyState>;
   }
   return (
-    <Table aria-label="Misc table">
+    <Table aria-label={intl.formatMessage(messages.satelliteRegistrationsTableLabel)}>
       <Thead noWrap>
         <Tr>
           <Th>{columnNames.display_name}</Th>
@@ -64,11 +62,11 @@ const SatelliteTable: React.FC = () => {
         </Tr>
       </Thead>
       <Tbody>
-        {registrations?.map((reg: Registration) => {
+        {registrations?.map((reg) => {
           const unregisterButton = (
             <TableText>
               <Button variant="secondary" onClick={() => unregisterSystem(reg.uid)}>
-                {reg.singleAction}
+                {intl.formatMessage(messages.satelliteUnregister)}
               </Button>
             </TableText>
           );

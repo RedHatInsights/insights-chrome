@@ -1,40 +1,40 @@
-import { ProductCardProps } from './ProductCard';
+import messages from '../../locales/Messages';
 
-const productsList: Omit<ProductCardProps, 'order'>[] = [
+const productsList = [
   {
     img: '/apps/frontend-assets/platform-logos/rhel.svg',
-    description: 'You can create your own OS image to deploy to your cloud instance.',
+    description: messages.marketplaceOsImageDescription,
     link: {
       href: '/insights/dashboard',
       appId: 'dashboard',
-      label: 'Create an OS image',
+      label: messages.marketplaceCreateOsImage,
     },
   },
   {
     img: '/apps/frontend-assets/platform-logos/openshift.svg',
-    description: 'You can create a cluster to deploy to your cloud instance.',
+    description: messages.marketplaceClusterDescription,
     link: {
       href: '/openshift',
       appId: 'openshift',
-      label: 'Create a cluster',
+      label: messages.marketplaceCreateCluster,
     },
   },
   {
     img: '/apps/frontend-assets/platform-logos/ansible-automation-platform.svg',
-    description: 'Learn how to install and configure your Ansible infrastructure.',
+    description: messages.marketplaceAnsibleDescription,
     link: {
       href: '/ansible/ansible-dashboard',
       appId: 'ansibleDashboard',
-      label: 'Ansible Automation Platform',
+      label: messages.ansibleAutomationPlatformName,
     },
   },
   {
     img: '/apps/frontend-assets/platform-logos/application-services.svg',
-    description: 'Learn how to access your Application services.',
+    description: messages.marketplaceApplicationServicesDescription,
     link: {
       href: '/application-services/overview',
       appId: 'applicationServices',
-      label: 'Application Services',
+      label: messages.applicationServicesName,
     },
   },
 ];

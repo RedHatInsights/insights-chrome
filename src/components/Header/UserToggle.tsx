@@ -162,6 +162,7 @@ export type UserToggleProps = {
 };
 
 const UserToggle = ({ isSmall = false, extraItems = [], userMenu }: UserToggleProps) => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const {
     user: {
@@ -184,7 +185,7 @@ const UserToggle = ({ isSmall = false, extraItems = [], userMenu }: UserTogglePr
       popperProps={{
         position: 'right',
       }}
-      aria-label="Overflow actions"
+      aria-label={intl.formatMessage(messages.userMenuOverflowActions)}
       ouiaId="chrome-user-menu"
       onSelect={onSelect}
       onOpenChange={setIsOpen}

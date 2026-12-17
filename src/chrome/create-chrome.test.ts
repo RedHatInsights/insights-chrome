@@ -6,6 +6,8 @@ import { AxiosResponse } from 'axios';
 import { OfflineTokenResponse } from '../auth/offline';
 import { AnalyticsBrowser } from '@segment/analytics-next';
 import QuickStartCatalog from '../components/QuickStart/QuickStartCatalog';
+import { tenantDocumentTitleAtom } from '../state/atoms/pageAtom';
+import chromeStore from '../state/chromeStore';
 
 jest.mock('@scalprum/core', () => {
   return {
@@ -146,6 +148,18 @@ describe('create chrome', () => {
     const chrome = createChromeContext({ ...chromeContextOptionsMock, locale: 'fr' });
     expect(chrome).toHaveProperty('locale', 'fr');
     expect(chrome).not.toHaveProperty('language');
+  });
+
+  // Tenant apps call these from effects and callbacks, outside a React render.
+  it('serves getBundleData and updateDocumentTitle outside a React render', () => {
+    const chrome = createChromeContext(chromeContextOptionsMock);
+    expect(chrome.getBundleData()).toEqual({ bundleId: 'landing', bundleTitle: 'Home' });
+    chrome.updateDocumentTitle('Roles');
+    expect(document.title).toBe('Roles | Home');
+    const owner = { pathname: '/', title: 'Roles', noSuffix: undefined };
+    expect(chromeStore.get(tenantDocumentTitleAtom)).toEqual(owner);
+    chrome.updateDocumentTitle();
+    expect(chromeStore.get(tenantDocumentTitleAtom)).toEqual(owner);
   });
 
   it('should postpone getUserPermissions resolve, after chrome cache is initialized', async () => {

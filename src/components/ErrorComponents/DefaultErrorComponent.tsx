@@ -120,7 +120,7 @@ const DefaultErrorComponent = (props: DefaultErrorComponentProps) => {
           </p>
           <Flex alignContent={{ default: 'alignContentCenter' }} direction={{ default: 'column' }}>
             <FlexItem>
-              <ExpandableSection toggleTextExpanded="Show less" toggleTextCollapsed="Show more">
+              <ExpandableSection toggleTextExpanded={intl.formatMessage(messages.showLess)} toggleTextCollapsed={intl.formatMessage(messages.showMore)}>
                 <Content>
                   {typeof props?.error === 'string' && (
                     <Content component="p" className="error-text">

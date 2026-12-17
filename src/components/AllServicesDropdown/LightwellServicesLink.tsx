@@ -1,4 +1,6 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import ChromeLink from '../ChromeLink';
 import { Split, SplitItem } from '@patternfly/react-core/dist/dynamic/layouts/Split';
 import { useDarkModeIsDark } from '../../chrome/darkModeStoreBridge';
@@ -13,13 +15,14 @@ const LightwellIcon = () => {
 };
 
 const LightwellServicesLink = () => {
+  const intl = useIntl();
   return (
     <ChromeLink href="/lightwell" data-ouia-component-id="AllServices-Dropdown-Lightwell" className="chr-m-plain">
       <Split className="pf-v6-u-px-lg pf-v6-u-mb-0">
         <SplitItem>
           <LightwellIcon />
         </SplitItem>
-        <SplitItem className="pf-v6-u-pt-xs pf-v6-u-pl-sm">Lightwell</SplitItem>
+        <SplitItem className="pf-v6-u-pt-xs pf-v6-u-pl-sm">{intl.formatMessage(messages.lightwellProductName)}</SplitItem>
       </Split>
     </ChromeLink>
   );

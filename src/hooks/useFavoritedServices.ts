@@ -1,6 +1,8 @@
 import { ServiceTileProps } from '../components/FavoriteServices/ServiceTile';
 import useAllServices from './useAllServices';
 import { useMemo } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../locales/Messages';
 import { extractNavItemGroups } from '../utils/fetchNavigationFiles';
 import { BundleNavigation, NavItem, Navigation } from '../@types/types';
 import { LIGHTWELL_PATH, findNavLeafPath } from '../utils/common';
@@ -10,6 +12,7 @@ import useAllLinks from './useAllLinks';
 import { useVisibleBundles } from '../state/atoms/visibleBundlesAtom';
 
 const useFavoritedServices = () => {
+  const intl = useIntl();
   const { favoritePages } = useFavoritePagesWrapper();
   const { availableSections } = useAllServices();
   const allLinks = useAllLinks();
@@ -42,7 +45,7 @@ const useFavoritedServices = () => {
     // navigation bundles or service tiles. Inject it so /lightwell
     // favorites can be matched against the link catalog.
     if (!internalLinks.some((link) => link.href === LIGHTWELL_PATH)) {
-      internalLinks.push({ href: LIGHTWELL_PATH, title: 'Lightwell' });
+      internalLinks.push({ href: LIGHTWELL_PATH, title: intl.formatMessage(messages.lightwellProductName) });
     }
     return internalLinks.map((link) => {
       let linkLeaf: ReturnType<typeof findNavLeafPath> | undefined;
@@ -60,7 +63,7 @@ const useFavoritedServices = () => {
         linkLeaf,
       };
     });
-  }, [allLinks, bundles, fakeBundle]);
+  }, [allLinks, bundles, fakeBundle, intl]);
 
   // extract human friendly data from the all services data set
   const favoriteServices = favoritePages.reduce<ServiceTileProps[]>((acc, curr) => {

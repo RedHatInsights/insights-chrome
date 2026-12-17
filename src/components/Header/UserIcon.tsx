@@ -1,10 +1,13 @@
 import React, { useContext, useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { Avatar } from '@patternfly/react-core/dist/dynamic/components/Avatar';
 
 import ImgAvatar from '../../../static/images/img_avatar.svg';
 import ChromeAuthContext from '../../auth/ChromeAuthContext';
 
 const UserIcon = () => {
+  const intl = useIntl();
   const auth = useContext(ChromeAuthContext);
   const [avatar, setAvatar] = useState(ImgAvatar);
 
@@ -20,7 +23,7 @@ const UserIcon = () => {
     img.onload = () => getImage(img);
   }, []);
 
-  return <Avatar src={avatar} alt="User Avatar" size="sm" />;
+  return <Avatar src={avatar} alt={intl.formatMessage(messages.userAvatarAlt)} size="sm" />;
 };
 
 export default UserIcon;

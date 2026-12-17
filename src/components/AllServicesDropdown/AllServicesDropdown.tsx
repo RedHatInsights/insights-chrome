@@ -10,6 +10,8 @@ import { useAtomValue } from 'jotai';
 
 import './AllServicesDropdown.scss';
 import AllServicesPortal from './AllServicesMenu';
+import { useIntl } from 'react-intl';
+import messages from '../../locales/Messages';
 import { useLocation } from 'react-router-dom';
 import useAllServices from '../../hooks/useAllServices';
 import useFavoritedServices from '../../hooks/useFavoritedServices';
@@ -20,6 +22,7 @@ export type ServicesNewNavProps = {
 };
 
 const AllServicesDropdown = () => {
+  const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -74,7 +77,7 @@ const AllServicesDropdown = () => {
   const toggle = isLightwellHeader ? (
     <MenuToggle
       ouiaId="AllServices-DropdownToggle"
-      aria-label="All services"
+      aria-label={intl.formatMessage(messages.allServicesMenuToggle)}
       className="chr-c-link-service-toggle"
       ref={toggleRef}
       onClick={onToggleClick}
@@ -93,7 +96,7 @@ const AllServicesDropdown = () => {
       isFullHeight
     >
       <ThIcon className="pf-v6-u-mr-sm" />
-      Red Hat Hybrid Cloud Console
+      {intl.formatMessage(messages.hybridCloudConsoleProductName)}
     </MenuToggle>
   );
 

@@ -79,6 +79,9 @@ const useDebounce = (callback: DebounceCallback, perPage: number, activeTags?: F
   );
 };
 
+// Keep “All tags” in English: frontend-components TagModal prepends “All ” and needs to support complete localized titles.
+const tagTabNames = ['tags'];
+
 const TagsModal = ({ isOpen = false, filterTagsBy, onApplyTags = () => undefined, toggleModal = () => undefined, selectedTags = {} }: TagsModalProps) => {
   const intl = useIntl();
   const [tagsSelected, setTagsSelected] = useState<CommonSelectedTag[]>([]);
@@ -102,7 +105,7 @@ const TagsModal = ({ isOpen = false, filterTagsBy, onApplyTags = () => undefined
 
   return (
     <TagModal
-      tabNames={['tags']}
+      tabNames={tagTabNames}
       tableProps={{
         canSelectAll: false,
       }}

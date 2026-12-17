@@ -176,7 +176,14 @@ describe('visibility HTTP timeouts', () => {
       win.addEventListener('unhandledrejection', onUnhandled);
       const send = win.XMLHttpRequest.prototype.send;
       cy.stub(win.XMLHttpRequest.prototype, 'send').callsFake(function (this: XMLHttpRequest, body) {
-        this.addEventListener('timeout', () => timedOutRequests++);
+        // Axios may invoke its timeout handler before aborting the XHR, rather
+        // than waiting for a native timeout event. Observe both paths without
+        // replacing the real timeout or its handler.
+        const onTimeout = this.ontimeout;
+        this.ontimeout = function (event) {
+          timedOutRequests++;
+          return onTimeout?.call(this, event);
+        };
         return send.call(this, body);
       });
     });
@@ -288,7 +295,7 @@ describe('visibility HTTP timeouts', () => {
       cy.contains('a', 'Restricted Nav').should('not.exist');
       cy.contains('a', 'Restricted tile').should('not.exist');
       cy.then(() => {
-        if (!scenario.failureStatus) expect(timedOutRequests, 'native XHR timeout events').to.be.greaterThan(0);
+        if (!scenario.failureStatus) expect(timedOutRequests, 'XHR timeout handler calls').to.be.greaterThan(0);
         expect(browserErrors).to.deep.equal([]);
         visibility = getVisibilityFunctions();
         failedRequestCount = requests;

@@ -27,13 +27,69 @@
     "defaultMessage": "Add description",
     "description": "Add description"
   },
+  "addFirstFavoriteService": {
+    "defaultMessage": "Add a service to your favorites to get started here.",
+    "description": "Instruction in the empty favorite services panel explaining how to populate the list."
+  },
+  "addMoreFavoriteServicesHint": {
+    "defaultMessage": "Get quick access to your favorite services. To add more services to your favorites, <AllServicesLink>View all services</AllServicesLink>",
+    "description": "Alert explaining how to add more favorites. Keep the AllServicesLink tag around the link to the full services directory."
+  },
+  "addMoreFavoriteServicesTitle": {
+    "defaultMessage": "Want to add more favorites?",
+    "description": "Heading of the informational alert below the list of saved services."
+  },
+  "addToFavorites": {
+    "defaultMessage": "Add to Favorites",
+    "description": "Breadcrumb menu item that saves the current page in Favorites."
+  },
   "afterBetaUse": {
     "defaultMessage": "After you use a feature in preview, you’ll stay in the Preview Environment until you manually exit the preview release. Leave the Preview Environment any time by clicking on the settings (gear) icon or preview icon in the top toolbar.",
     "description": "After you use a feature in preview, you’ll stay in the Preview Environment until you manually exit the preview release. Leave the Preview Environment any time by clicking on the settings (gear) icon or preview icon in the top toolbar."
   },
+  "aiExperienceIconAlt": {
+    "defaultMessage": "AI Experience",
+    "description": "Alternative text for the AI Experience icon used on the Help button in Preview."
+  },
+  "allServicesClearFilters": {
+    "defaultMessage": "Clear all filters",
+    "description": "Button in the All Services empty state that resets catalog filters."
+  },
+  "allServicesFavoriteInstructions": {
+    "defaultMessage": "Every service available on Hybrid Cloud Console appears below. Hover over a service and click the star ( <StarIcon></StarIcon> ) to add it to your favorites.",
+    "description": "Introductory help on the All Services page. Keep the empty StarIcon tag where the icon should appear in the sentence."
+  },
+  "allServicesLoadError": {
+    "defaultMessage": "Some services could not be loaded. Try refreshing the page.",
+    "description": "Inline warning shown above the All Services catalog when service tiles fail to load."
+  },
+  "allServicesMenuToggle": {
+    "defaultMessage": "All services",
+    "description": "Accessible name for the icon button that opens the All Services menu in the header."
+  },
+  "allServicesNoMatch": {
+    "defaultMessage": "No results match the filter criteria. Clear all filters and try again.",
+    "description": "Empty-state instructions when filters hide all items in the All Services catalog."
+  },
+  "allServicesTitle": {
+    "defaultMessage": "All Services",
+    "description": "Heading at the top of the full console service catalog page."
+  },
+  "ansibleAutomationPlatformName": {
+    "defaultMessage": "Ansible Automation Platform",
+    "description": "Short Ansible product bundle name, used in navigation, Favorites, and the marketplace setup link."
+  },
+  "ansibleAutomationPlatformProductName": {
+    "defaultMessage": "Red Hat Ansible Automation Platform",
+    "description": "Product name used as a platform link in the All Services sidebar."
+  },
   "apiDocumentation": {
     "defaultMessage": "API documentation",
     "description": "API documentation"
+  },
+  "applicationServicesName": {
+    "defaultMessage": "Application Services",
+    "description": "Application Services product bundle name, used in navigation, Favorites, and the marketplace setup link."
   },
   "askRedHat": {
     "defaultMessage": "Ask Red Hat",
@@ -47,9 +103,41 @@
     "defaultMessage": "Back",
     "description": "Back"
   },
+  "betaInfoModalLabel": {
+    "defaultMessage": "Beta info modal",
+    "description": "Accessible name for the dialog that opens when a menu item requires Preview mode."
+  },
   "betaRelease": {
     "defaultMessage": "the preview release",
     "description": "the preview release"
+  },
+  "breadcrumbFavoritesToggle": {
+    "defaultMessage": "Toggle",
+    "description": "Accessible name for the star button that opens the Favorites actions next to the breadcrumbs."
+  },
+  "browserAcceptCookiesRequirement": {
+    "defaultMessage": "The browser must be configured to accept cookies",
+    "description": "List item in the browser support dialog stating the cookies requirement."
+  },
+  "browserCookiesAndJavascriptHeading": {
+    "defaultMessage": "Cookies and Javascript",
+    "description": "Subheading of the browser support dialog introducing required browser features."
+  },
+  "browserExecuteJavascriptRequirement": {
+    "defaultMessage": "The browser must be configured to execute JavaScript",
+    "description": "List item in the browser support dialog stating the JavaScript requirement."
+  },
+  "browserFeatureRequirements": {
+    "defaultMessage": "To successfully interact with our websites and services, your browser must meet the following feature requirements:",
+    "description": "Introduction to the list of required browser features in the browser support dialog."
+  },
+  "browserSupportDialogTitle": {
+    "defaultMessage": "Browser Support",
+    "description": "Heading of the browser support dialog opened from the footer."
+  },
+  "browserSupportPolicy": {
+    "defaultMessage": "Red Hat captures and regularly reviews statistical data from our actual web visitors and registered users, rather than generic industry data, to identify the browsers we need to support in alignment with our customers’ needs. Additionally, to safeguard customer data, only browsers which receive security updates from the browser manufacturer are considered for support. We have implemented this policy to ensure that we can provide an excellent experience to a wide user base.",
+    "description": "Opening paragraph of the footer’s browser support dialog explaining how Red Hat chooses supported browsers."
   },
   "bugReported": {
     "defaultMessage": "Bug Reported",
@@ -63,9 +151,17 @@
     "defaultMessage": "Changes are coming to cloud.redhat.com on July 29.",
     "description": "Changes are coming to cloud.redhat.com on July 29."
   },
+  "chromeBrowserProductName": {
+    "defaultMessage": "Google Chrome",
+    "description": "Product name in the supported browsers list."
+  },
   "close": {
     "defaultMessage": "Close",
     "description": "Close"
+  },
+  "closeServicesMenu": {
+    "defaultMessage": "Close menu",
+    "description": "Accessible name for the close button in the All Services menu."
   },
   "colorScheme": {
     "defaultMessage": "Color scheme",
@@ -82,6 +178,10 @@
   "colorSchemeSystem": {
     "defaultMessage": "System",
     "description": "System color scheme"
+  },
+  "contactOrgAdminWithAssistant": {
+    "defaultMessage": "Contact your org admin with the Virtual Assistant.",
+    "description": "Link-style button on the page-not-found screen that opens the Virtual Assistant to help contact an organization administrator."
   },
   "contrast": {
     "defaultMessage": "Contrast",
@@ -106,6 +206,10 @@
   "contrastSystem": {
     "defaultMessage": "System",
     "description": "System"
+  },
+  "costManagementName": {
+    "defaultMessage": "Cost Management",
+    "description": "Short name of the Cost Management service, used in service discovery and the entitlement dialog."
   },
   "degradedServiceConfigFromCache": {
     "defaultMessage": "Navigation Configuration",
@@ -151,17 +255,137 @@
     "defaultMessage": "Describe the bug you encountered. Include where it is located and what action caused it. If this issue is urgent or blocking your workflow, <SupportCaseLink>Open a support case</SupportCaseLink>.",
     "description": "Bug report instructions with an inline link to open a support case. Keep SupportCaseLink around the link."
   },
+  "documentationBundleName": {
+    "defaultMessage": "Documentation",
+    "description": "Console navigation name of the Documentation bundle."
+  },
+  "drawerContentLoadErrorBody": {
+    "defaultMessage": "This feature could not be loaded. Please try again later.",
+    "description": "Explanation below the error heading when a drawer feature fails to load."
+  },
+  "drawerContentLoadErrorTitle": {
+    "defaultMessage": "Unable to load content",
+    "description": "Heading in the drawer fallback when a feature inside the drawer fails to load."
+  },
+  "edgeProductName": {
+    "defaultMessage": "Microsoft Edge",
+    "description": "Product name in the supported browsers list."
+  },
   "email": {
     "defaultMessage": "Email",
     "description": "Email"
+  },
+  "emptySearchHelp": {
+    "defaultMessage": "Try searching Hybrid Cloud help for more information.",
+    "description": "Suggestion below the empty search result when there is no Virtual Assistant button."
+  },
+  "emptySearchHelpWithAssistant": {
+    "defaultMessage": "Try searching Hybrid Cloud help or start a conversation with our <AssistantButton>Virtual Assistant.</AssistantButton>",
+    "description": "Advice when console search has no results and Virtual Assistant is available. Keep AssistantButton around the text that opens the assistant."
+  },
+  "emptySearchNoMatch": {
+    "defaultMessage": "No results match your criteria.",
+    "description": "Text beneath the console search empty-state heading saying the query matched nothing."
   },
   "enterFeedback": {
     "defaultMessage": "Enter your feedback: Do not include any personal information or other sensitive information.",
     "description": "Enter your feedback: Do not include any personal information or other sensitive information."
   },
+  "enterpriseLinuxProductName": {
+    "defaultMessage": "Red Hat Enterprise Linux",
+    "description": "Product name used as a platform link in the All Services sidebar."
+  },
+  "entitlementAnsibleBody": {
+    "defaultMessage": "Red Hat Ansible Automation Platform simplifies the development and operation of automation workloads across diverse hybrid environments using Ansible Automation Controller, certified and supported content collections, and the hosted services on cloud.redhat.com.",
+    "description": "Explanation of what Red Hat Ansible Automation Platform does, shown in its missing entitlement dialog."
+  },
+  "entitlementAnsibleProduct": {
+    "defaultMessage": "Ansible Automation",
+    "description": "Short name of the Ansible product, used in the missing entitlement dialog’s image alternative text."
+  },
+  "entitlementAnsibleTitle": {
+    "defaultMessage": "Get started with Red Hat Ansible Automation Platform",
+    "description": "Heading of the missing entitlement dialog for Red Hat Ansible Automation Platform."
+  },
+  "entitlementContactUs": {
+    "defaultMessage": "Contact us",
+    "description": "Button in the Subscriptions entitlement dialog that links to the Red Hat account team."
+  },
+  "entitlementCostManagementBody": {
+    "defaultMessage": "Cost Management provides visibility and analysis for your OpenShift and cloud costs. To obtain access to Cost Management, become an OpenShift customer.",
+    "description": "Explanation and access requirements in the Cost Management entitlement dialog."
+  },
+  "entitlementCostManagementTitle": {
+    "defaultMessage": "Cost Management for OpenShift",
+    "description": "Heading of the missing entitlement dialog for the OpenShift Cost Management service."
+  },
+  "entitlementInsightsBody": {
+    "defaultMessage": "Red Hat Insights for Red Hat Enterprise Linux simplifies how IT teams maintain and optimize a stable, secure, and performant operating environment.<paragraphBreak></paragraphBreak>This is done by visualizing subscription and resource utilization of RHEL, and using powerful rule-based analytical models to proactively identify and prioritize operational and security risks so teams can take action faster and easier.<paragraphBreak></paragraphBreak>Start your trial today.",
+    "description": "Explanation and trial invitation in the Insights entitlement dialog. Each empty <paragraphBreak></paragraphBreak> tag separates two paragraphs."
+  },
+  "entitlementInsightsProduct": {
+    "defaultMessage": "Insights",
+    "description": "Short name of Red Hat Insights, used in the missing entitlement dialog’s image alternative text."
+  },
+  "entitlementInsightsTitle": {
+    "defaultMessage": "Red Hat Insights is included with your Red Hat Enterprise Linux subscription.",
+    "description": "Heading of the missing entitlement dialog for Red Hat Insights."
+  },
+  "entitlementLearnMore": {
+    "defaultMessage": "Learn more",
+    "description": "Secondary action in the missing entitlement modal for learning about the service."
+  },
+  "entitlementLogoAlt": {
+    "defaultMessage": "{product} logo",
+    "description": "Alternative text for the product illustration in a missing entitlement dialog. {product} is the product name."
+  },
+  "entitlementNotNow": {
+    "defaultMessage": "Not now",
+    "description": "Button that dismisses the missing entitlement dialog without opening an external page."
+  },
+  "entitlementRequestTrial": {
+    "defaultMessage": "Request a trial",
+    "description": "Button in the Insights entitlement dialog that opens the Red Hat Enterprise Linux trial page."
+  },
+  "entitlementSubscriptionsBody": {
+    "defaultMessage": "Subscriptions enables you to understand your total subscription usage and capacity across your hybrid infrastructure over time.<paragraphBreak></paragraphBreak>If you are interested in trying Subscriptions, your Red Hat account team can help.",
+    "description": "Explanation and contact instructions in the Subscriptions entitlement dialog. The empty <paragraphBreak></paragraphBreak> tag separates the paragraphs."
+  },
+  "entitlementTryIt": {
+    "defaultMessage": "Try it",
+    "description": "Button in the Ansible entitlement dialog that opens the external product trial page."
+  },
+  "expandableServiceSearchToggle": {
+    "defaultMessage": "Expandable search input toggle",
+    "description": "Accessible label for the button that expands the masthead search field."
+  },
+  "favoriteServiceAction": {
+    "defaultMessage": "Favorite {serviceName}",
+    "description": "Accessible name for the star button that adds the named service to Favorites. serviceName is the service title."
+  },
+  "favoritedServicesTitle": {
+    "defaultMessage": "Favorited Services",
+    "description": "Heading above the console services the user has marked as favorites."
+  },
+  "favoritesCategory": {
+    "defaultMessage": "Favorites",
+    "description": "Short label for the Favorites category in the All Services menu on narrow screens."
+  },
+  "favoritingIllustrationAlt": {
+    "defaultMessage": "favoriting image",
+    "description": "Alternative text for the illustration in the empty favorite services panel."
+  },
   "feedback": {
     "defaultMessage": "Feedback",
     "description": "Feedback"
+  },
+  "feedbackIllustrationAlt": {
+    "defaultMessage": "feedback illustration",
+    "description": "Alternative text for the illustration at the top of the feedback dialog."
+  },
+  "feedbackModalLabel": {
+    "defaultMessage": "Feedback modal",
+    "description": "Accessible name for the dialog where users submit feedback about the console."
   },
   "feedbackSent": {
     "defaultMessage": "Feedback Sent",
@@ -195,6 +419,78 @@
     "defaultMessage": "Find a service",
     "description": "Find a service"
   },
+  "firefoxProductName": {
+    "defaultMessage": "Mozilla Firefox",
+    "description": "Product name in the supported browsers list."
+  },
+  "footerAboutHeading": {
+    "defaultMessage": "About",
+    "description": "Footer section heading above the links about Red Hat as a company."
+  },
+  "footerAboutRedHat": {
+    "defaultMessage": "About Red Hat",
+    "description": "Footer link to the Red Hat company overview."
+  },
+  "footerBrowserSupportLink": {
+    "defaultMessage": "Browser support",
+    "description": "Footer link that opens the dialog listing supported browsers."
+  },
+  "footerContactRedHat": {
+    "defaultMessage": "Contact Red Hat",
+    "description": "Footer link to Red Hat contact information."
+  },
+  "footerCoolStuffStore": {
+    "defaultMessage": "Cool Stuff Store",
+    "description": "Store name used as the footer link to Red Hat merchandise."
+  },
+  "footerCopyright": {
+    "defaultMessage": "© 2026 Red Hat",
+    "description": "Copyright notice displayed at the bottom of the console footer."
+  },
+  "footerDigitalAccessibility": {
+    "defaultMessage": "Digital accessibility",
+    "description": "Footer link to Red Hat’s digital accessibility information."
+  },
+  "footerEvents": {
+    "defaultMessage": "Events",
+    "description": "Footer link to the Red Hat event listings."
+  },
+  "footerInclusion": {
+    "defaultMessage": "Inclusion at Red Hat",
+    "description": "Footer link to information about inclusion in Red Hat’s workplace culture."
+  },
+  "footerJobs": {
+    "defaultMessage": "Jobs",
+    "description": "Footer link to open positions and careers at Red Hat."
+  },
+  "footerLocations": {
+    "defaultMessage": "Locations",
+    "description": "Footer link to Red Hat office locations."
+  },
+  "footerPoliciesAndGuidelines": {
+    "defaultMessage": "All policies and guidelines",
+    "description": "Footer link to the directory of Red Hat policies and guidelines."
+  },
+  "footerPrivacyAndLegalHeading": {
+    "defaultMessage": "Privacy and legal",
+    "description": "Footer section heading above privacy notices and legal policies."
+  },
+  "footerPrivacyStatement": {
+    "defaultMessage": "Privacy statement",
+    "description": "Footer link to Red Hat’s privacy notice."
+  },
+  "footerRedHatBlog": {
+    "defaultMessage": "Red Hat Blog",
+    "description": "Footer link to the official Red Hat blog."
+  },
+  "footerRedHatSummit": {
+    "defaultMessage": "Red Hat Summit",
+    "description": "Event name used as the footer link to Red Hat’s annual technology conference."
+  },
+  "footerTermsOfUse": {
+    "defaultMessage": "Terms of use",
+    "description": "Footer link to the legal terms governing use of Red Hat websites."
+  },
   "getSupport": {
     "defaultMessage": "Get help from Red Hat support.",
     "description": "Get help from Red Hat support."
@@ -211,13 +507,37 @@
     "defaultMessage": "Global filter is not applicable for this page",
     "description": "Global filter is not applicable for this page"
   },
+  "globalFilterWorkloads": {
+    "defaultMessage": "Workloads",
+    "description": "Heading above the selected workload chips in the global inventory filter."
+  },
   "globalLearningResourcesPage": {
     "defaultMessage": "All learning resources",
     "description": "All learning resources"
   },
+  "globalNavigationToggle": {
+    "defaultMessage": "Global navigation",
+    "description": "Accessible label for the masthead button that opens or closes the global navigation sidebar."
+  },
   "globalRuntimeErrorId": {
     "defaultMessage": "Sentry error ID: {errorId}",
     "description": "Global runtime error Id"
+  },
+  "goToInternalTools": {
+    "defaultMessage": "Go to internal tools",
+    "description": "Accessible label for the icon link to the Red Hat employee tools in the masthead."
+  },
+  "headerHelp": {
+    "defaultMessage": "Help",
+    "description": "Label for the Help tool in the masthead, shown as button text or as a tooltip on the legacy icon."
+  },
+  "headerMoreOptions": {
+    "defaultMessage": "More options",
+    "description": "Tooltip over the masthead overflow menu that appears on small screens."
+  },
+  "helpMenuLabel": {
+    "defaultMessage": "Help menu",
+    "description": "Accessible label for the question mark button that opens the legacy help menu."
   },
   "helpPanel": {
     "defaultMessage": "Help panel",
@@ -231,6 +551,14 @@
     "defaultMessage": "Help us improve the Red Hat Hybrid Cloud Console.",
     "description": "Help us improve the Red Hat Hybrid Cloud Console."
   },
+  "hidePreviewBanner": {
+    "defaultMessage": "Hide \"Preview\" banner",
+    "description": "Menu item that hides the banner without changing the current mode."
+  },
+  "hidePreviewBannerMenuLabel": {
+    "defaultMessage": "hide preview banner",
+    "description": "Accessible name for the ellipsis button that opens the Preview banner menu."
+  },
   "home": {
     "defaultMessage": "Home",
     "description": "Home"
@@ -239,6 +567,18 @@
     "defaultMessage": "What has your console experience been like so far?",
     "description": "What has your console experience been like so far?"
   },
+  "hybridCloudConsoleProductName": {
+    "defaultMessage": "Red Hat Hybrid Cloud Console",
+    "description": "Product name shown on the header button that opens the All Services menu."
+  },
+  "hybridCloudConsoleServiceName": {
+    "defaultMessage": "Hybrid Cloud Console",
+    "description": "Short product name shown as the service the user cannot access on a console authorization error page."
+  },
+  "iamBundleName": {
+    "defaultMessage": "Identity & Access Management",
+    "description": "Console navigation name of the bundle for identity and access management."
+  },
   "informDirectionDescriptionWithResearchTeamLink": {
     "defaultMessage": "By participating in feedback sessions, usability tests, and interviews with our <ResearchTeamLink>User Research Team</ResearchTeamLink>, your feedback will directly influence the future of Red Hat’s products. Opt in below to hear about future research opportunities via email.",
     "description": "Research opportunity description with an inline link to the User Research Team. Keep ResearchTeamLink around the link."
@@ -246,6 +586,10 @@
   "informRedhatDirection": {
     "defaultMessage": "Inform the direction of Red Hat",
     "description": "Inform the direction of Red Hat"
+  },
+  "insightsGlobalNavigation": {
+    "defaultMessage": "Insights Global Navigation",
+    "description": "Accessible landmark name for the Insights sidebar, including its loading state."
   },
   "insightsRhelDocumentation": {
     "defaultMessage": "Insights for RHEL Documentation",
@@ -258,6 +602,70 @@
   "internalUser": {
     "defaultMessage": "Internal user",
     "description": "Internal user"
+  },
+  "inventoryCriticalColumn": {
+    "defaultMessage": "Critical",
+    "description": "Inventory column heading for the count of critical recommendations for a system."
+  },
+  "inventoryHighSeverityCvesColumn": {
+    "defaultMessage": "High severity CVEs",
+    "description": "Inventory column heading for the counts of critical and high-severity CVEs affecting a system."
+  },
+  "inventoryImportantColumn": {
+    "defaultMessage": "Important",
+    "description": "Inventory column heading for the count of important recommendations for a system."
+  },
+  "inventoryInstallableAdvisoriesColumn": {
+    "defaultMessage": "Installable advisories",
+    "description": "Inventory column heading for advisories that can be applied to a system."
+  },
+  "inventoryLastCheckInColumn": {
+    "defaultMessage": "Last check-in",
+    "description": "Inventory column heading for the date that the system last reported in."
+  },
+  "inventoryLowColumn": {
+    "defaultMessage": "Low",
+    "description": "Inventory column heading for the count of low-severity recommendations for a system."
+  },
+  "inventoryModerateColumn": {
+    "defaultMessage": "Moderate",
+    "description": "Inventory column heading for the count of moderate recommendations for a system."
+  },
+  "inventoryOsColumn": {
+    "defaultMessage": "OS",
+    "description": "Short heading for the operating system column in the inventory table."
+  },
+  "inventoryOsUnavailable": {
+    "defaultMessage": "Not available",
+    "description": "Inventory cell value when the system did not report an operating system."
+  },
+  "inventoryRecommendationsColumn": {
+    "defaultMessage": "Recommendations",
+    "description": "Inventory column heading for the total count of recommendations for a system."
+  },
+  "inventorySystemIdColumn": {
+    "defaultMessage": "System ID",
+    "description": "Inventory column heading for the system identifier."
+  },
+  "inventorySystemNameColumn": {
+    "defaultMessage": "System Name",
+    "description": "Inventory column heading for the system display name."
+  },
+  "inventoryTagsColumn": {
+    "defaultMessage": "Tags??",
+    "description": "Heading for the system tag count column in the inventory proof-of-concept table."
+  },
+  "inventoryTotalCvesColumn": {
+    "defaultMessage": "Total CVEs",
+    "description": "Inventory column heading for the total number of known CVEs affecting a system."
+  },
+  "inventoryUnknownAdvisories": {
+    "defaultMessage": "unknown",
+    "description": "Inventory cell value when the number of installable advisories could not be determined."
+  },
+  "inventoryUnknownRecommendations": {
+    "defaultMessage": "Unknown",
+    "description": "Inventory cell value when a recommendation count could not be determined."
   },
   "joinMailingList": {
     "defaultMessage": "Join mailing list",
@@ -307,6 +715,38 @@
     "defaultMessage": "Learn more about Preview Environment",
     "description": "Learn more about Preview Environment"
   },
+  "lightwellBeacon": {
+    "defaultMessage": "Beacon",
+    "description": "Navigation tab named Beacon in Lightwell."
+  },
+  "lightwellLens": {
+    "defaultMessage": "Lens",
+    "description": "Navigation tab named Lens in Lightwell."
+  },
+  "lightwellLogoAlt": {
+    "defaultMessage": "Lightwell Logo",
+    "description": "Alternative text for the Lightwell brand image in the masthead."
+  },
+  "lightwellNavigationLabel": {
+    "defaultMessage": "Lightwell navigation",
+    "description": "Accessible landmark name for the horizontal navigation within Lightwell, a product name."
+  },
+  "lightwellProductName": {
+    "defaultMessage": "Lightwell",
+    "description": "Product name. Shown as a section heading and link in the All Services sidebar, and as the masthead link to Lightwell home."
+  },
+  "lightwellRepositories": {
+    "defaultMessage": "Repositories",
+    "description": "Navigation tab for the Lightwell repository list."
+  },
+  "lightwellSubmissions": {
+    "defaultMessage": "Submissions",
+    "description": "Navigation tab for the Lightwell submissions list."
+  },
+  "loadingWorkspaceSelector": {
+    "defaultMessage": "Loading workspace selector",
+    "description": "Screen-reader text for the placeholder shown while the workspace selector loads."
+  },
   "loggedOut": {
     "defaultMessage": "You have successfully logged out.",
     "description": "You have successfully logged out."
@@ -319,9 +759,101 @@
     "defaultMessage": "Log out",
     "description": "Log out"
   },
+  "marketplaceAnsibleDescription": {
+    "defaultMessage": "Learn how to install and configure your Ansible infrastructure.",
+    "description": "Description of the Ansible card on the marketplace setup completion page."
+  },
+  "marketplaceApplicationServicesDescription": {
+    "defaultMessage": "Learn how to access your Application services.",
+    "description": "Description of the Application Services card on the marketplace setup completion page."
+  },
+  "marketplaceAzureSubscriptionSync": {
+    "defaultMessage": "It may take up to two days for all subscription information between Red Hat and Microsoft to synchronize. If any subscription services are needed in the meantime, like technical support, simply note this in your request to receive the full benefit of your new subscription.",
+    "description": "Body of the Microsoft Azure account-linking success banner, explaining the delay before subscriptions synchronize."
+  },
+  "marketplaceBannerAccountsLinked": {
+    "defaultMessage": "Congratulations, your Red Hat and {partner} accounts are linked",
+    "description": "Title of the success banner after a marketplace account is linked. {partner} is the marketplace name, such as AWS or Microsoft Azure."
+  },
+  "marketplaceBannerManageProduct": {
+    "defaultMessage": "Here you can configure or manage {product}.",
+    "description": "Optional final sentence in the account-linking success banner. {product} is the name of the product on the current page."
+  },
+  "marketplaceBannerSubscriptionWait": {
+    "defaultMessage": "Welcome to the Red Hat Hybrid Cloud Console. If you cannot access production tools for a subscription that you have purchased, please wait 5 minutes and and confirm your subscription at subscription inventory.",
+    "description": "Body of the non-Azure account-linking success banner, explaining what to do when a purchased subscription is not yet available."
+  },
+  "marketplaceClusterDescription": {
+    "defaultMessage": "You can create a cluster to deploy to your cloud instance.",
+    "description": "Description of the cluster card on the marketplace setup completion page."
+  },
+  "marketplaceCreateCluster": {
+    "defaultMessage": "Create a cluster",
+    "description": "Link on the marketplace setup completion page for creating an OpenShift cluster."
+  },
+  "marketplaceCreateOsImage": {
+    "defaultMessage": "Create an OS image",
+    "description": "Link on the marketplace setup completion page for creating an operating system image."
+  },
+  "marketplaceFooterCopyright": {
+    "defaultMessage": "Copyright c {year} Red Hat, Inc.",
+    "description": "Copyright notice in the marketplace product selection footer. {year} is the four-digit current year."
+  },
+  "marketplaceManageSubscriptions": {
+    "defaultMessage": "To manage or learn more about your Red Hat subscriptions, visit <SubscriptionsLink>subscriptions.</SubscriptionsLink>",
+    "description": "Help text below the marketplace product list. Keep SubscriptionsLink around the text that links to the subscriptions service."
+  },
+  "marketplaceOsImageDescription": {
+    "defaultMessage": "You can create your own OS image to deploy to your cloud instance.",
+    "description": "Description of the operating system image card on the marketplace setup completion page."
+  },
+  "marketplacePoliciesAndGuidelines": {
+    "defaultMessage": "All policies and guidelines",
+    "description": "Footer link to the full directory of Red Hat policies on the marketplace product selection page."
+  },
+  "marketplacePrivacyStatement": {
+    "defaultMessage": "Privacy statement",
+    "description": "Footer link to the Red Hat privacy policy on the marketplace product selection page."
+  },
+  "marketplaceProductSelectionAccountsConnected": {
+    "defaultMessage": "your Red Hat and {partner} accounts are connected and you can now access Red Hat support resources",
+    "description": "Second line of the product selection success heading, after Congratulations. {partner} is the marketplace name, such as AWS."
+  },
+  "marketplaceProductSelectionCongratulations": {
+    "defaultMessage": "Congratulations,",
+    "description": "First, centered line of the account-connection success heading on the marketplace product selection page."
+  },
+  "marketplaceProductSelectionStart": {
+    "defaultMessage": "To get started using your Red Hat products, follow the links below",
+    "description": "Introduction above the list of Red Hat product links on the marketplace product selection page."
+  },
+  "marketplaceTermsOfService": {
+    "defaultMessage": "Terms of service",
+    "description": "Footer link to the Red Hat terms of use on the marketplace product selection page."
+  },
+  "marketplaceViewSubscriptionInventory": {
+    "defaultMessage": "View subscription inventory",
+    "description": "Link label below the text in the marketplace account-linking success banner."
+  },
+  "mobileStopUsingPreview": {
+    "defaultMessage": "Stop using the preview release",
+    "description": "Action in the narrow-screen masthead menu that switches back to production."
+  },
+  "mobileUsePreview": {
+    "defaultMessage": "Use the preview release",
+    "description": "Action in the narrow-screen masthead menu that switches to the preview release."
+  },
   "myAccess": {
     "defaultMessage": "My Access",
     "description": "My Access"
+  },
+  "myFavoriteServicesLanding": {
+    "defaultMessage": "My favorite services",
+    "description": "Heading of the favorite services widget on the landing page."
+  },
+  "myFavoriteServicesMenu": {
+    "defaultMessage": "My Favorite services",
+    "description": "Label and heading for the user’s saved services in the All Services menu."
   },
   "myUserAccess": {
     "defaultMessage": "My User Access",
@@ -331,9 +863,17 @@
     "defaultMessage": "Name",
     "description": "Name"
   },
+  "navigationLoading": {
+    "defaultMessage": "Loading...",
+    "description": "Accessible name of a placeholder link in the side navigation while navigation is loading."
+  },
   "newRequestReview": {
     "defaultMessage": "You have a new access request that needs your review",
     "description": "You have a new access request that needs your review"
+  },
+  "noFavoritedServices": {
+    "defaultMessage": "No favorited services",
+    "description": "Heading in the empty favorite services panel when the user has not saved any services."
   },
   "noInventoryPermissions": {
     "defaultMessage": "You do not have the required inventory permissions to perform this action",
@@ -351,6 +891,22 @@
     "defaultMessage": "No results",
     "description": "No results"
   },
+  "noResultsFound": {
+    "defaultMessage": "No results found",
+    "description": "Empty-state heading when the console search or All Services filter has no matches."
+  },
+  "openShiftCustomerSuccess": {
+    "defaultMessage": "Customer Success",
+    "description": "Tooltip and accessible label for the Rocket button that opens OpenShift Customer Success chat."
+  },
+  "openShiftName": {
+    "defaultMessage": "OpenShift",
+    "description": "Short product name of the OpenShift bundle for console navigation."
+  },
+  "openShiftProductName": {
+    "defaultMessage": "Red Hat OpenShift",
+    "description": "Product name used as a platform link in the All Services sidebar."
+  },
   "openSupportCase": {
     "defaultMessage": "Open a support case",
     "description": "Open a support case "
@@ -362,6 +918,14 @@
   "orgId": {
     "defaultMessage": "Org ID:",
     "description": "Org ID:"
+  },
+  "organizationIdUnavailable": {
+    "defaultMessage": "N/A",
+    "description": "Placeholder displayed for a request with no organization identifier in the organization switcher."
+  },
+  "otherServicesTitle": {
+    "defaultMessage": "Other Services",
+    "description": "All Services directory section heading for services outside the main console product areas."
   },
   "permissionErrorDescription": {
     "defaultMessage": "Contact your organization administrator(s) for more information or visit <MuaLink>My Access</MuaLink> to learn more about your permissions.",
@@ -375,6 +939,42 @@
     "defaultMessage": "Personal account",
     "description": "Personal account"
   },
+  "platformsCategory": {
+    "defaultMessage": "Platforms",
+    "description": "Heading above the platform product links in the All Services sidebar."
+  },
+  "previewInformation": {
+    "defaultMessage": "Preview information",
+    "description": "Accessible name for the dialog that explains Preview mode before turning it on."
+  },
+  "previewModalExplanation": {
+    "defaultMessage": "You can enable Preview mode to try out upcoming features that are in technology preview. <LifecycleLink>Learn more</LifecycleLink>.",
+    "description": "Body of the Preview info modal. Keep the LifecycleLink tag around the link to the console lifecycle policy."
+  },
+  "previewModalTitle": {
+    "defaultMessage": "Preview",
+    "description": "Heading for the dialog that asks the user to turn on Preview mode."
+  },
+  "previewModeBanner": {
+    "defaultMessage": "You're in Hybrid Cloud Console Preview mode. <WideScreen> To return to production, turn off Preview mode</WideScreen>",
+    "description": "Switch label when Preview mode is on. Keep the WideScreen tag around the instruction shown only on wider screens."
+  },
+  "previewOnlyFeatureTitle": {
+    "defaultMessage": "{feature} is only available in our Preview Environment",
+    "description": "Heading of the modal opened by a Preview-only navigation link. {feature} is the name of the link the user clicked."
+  },
+  "previewServiceTooltip": {
+    "defaultMessage": "This service is a Preview.",
+    "description": "Tooltip on the flask icon next to a Preview service in the sidebar."
+  },
+  "previewSettingsHint": {
+    "defaultMessage": "You can enable \"Preview\" from the Settings menu <CogIcon></CogIcon> at any time.",
+    "description": "Help text under the option to hide the Preview banner. CogIcon inserts the Settings gear icon."
+  },
+  "previewToggle": {
+    "defaultMessage": "preview-toggle",
+    "description": "Accessible name for the banner switch that turns Preview mode on or off."
+  },
   "problemProcessingRequestWithSupportAndStatusLinks": {
     "defaultMessage": "There was a problem processing the request. Try reloading the page. If the problem persists, contact <SupportLink>Red Hat support</SupportLink> or check our <StatusLink>Status page</StatusLink> for known outages.",
     "description": "Error page instructions with inline links to support and service status. Keep SupportLink and StatusLink tags around their corresponding links."
@@ -383,9 +983,37 @@
     "defaultMessage": "There was a problem processing the request. Try reloading the page. If the problem persists, contact <SupportLink>Red Hat support</SupportLink>.",
     "description": "Feedback submission error with an inline link to Red Hat support. Keep the SupportLink tag around the link."
   },
+  "productionModeBanner": {
+    "defaultMessage": "You're in Hybrid Cloud Console production mode. <WideScreen> To see new pre-production features, turn on Preview mode</WideScreen>",
+    "description": "Switch label when production mode is on. Keep the WideScreen tag around the instruction shown only on wider screens."
+  },
+  "quayName": {
+    "defaultMessage": "Quay.io",
+    "description": "Product name of the Quay.io bundle for console navigation."
+  },
   "quickStarts": {
     "defaultMessage": "Quick starts",
     "description": "Quick starts"
+  },
+  "quickstartsNavigationTitle": {
+    "defaultMessage": "Quickstarts",
+    "description": "Sidebar link to the step-by-step Quickstarts catalog for the current console bundle."
+  },
+  "redHatAiCatalog": {
+    "defaultMessage": "Red Hat AI Catalog",
+    "description": "External link to the Red Hat AI Catalog in the Other Services section."
+  },
+  "redHatLogoAlt": {
+    "defaultMessage": "Red Hat Logo",
+    "description": "Alternative text for the Red Hat brand image in the masthead."
+  },
+  "redHatProductTrials": {
+    "defaultMessage": "Red Hat Product Trials",
+    "description": "External link to Red Hat’s product trial catalog in the Other Services section."
+  },
+  "removeFromFavorites": {
+    "defaultMessage": "Remove from Favorites",
+    "description": "Breadcrumb menu item that removes the current page from Favorites."
   },
   "reportABug": {
     "defaultMessage": "Report a bug",
@@ -411,9 +1039,165 @@
     "defaultMessage": "Return to home page",
     "description": "Return to home page"
   },
+  "rhelName": {
+    "defaultMessage": "RHEL",
+    "description": "Abbreviated name of the Red Hat Enterprise Linux bundle for console navigation."
+  },
+  "safariProductName": {
+    "defaultMessage": "Apple Safari",
+    "description": "Product name in the supported browsers list."
+  },
+  "satelliteAllowlistAddButton": {
+    "defaultMessage": "Add IP Addresses",
+    "description": "Button below the Satellite allowlist table that opens the add IP address dialog."
+  },
+  "satelliteAllowlistAddInstructions": {
+    "defaultMessage": "Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allowlist.",
+    "description": "Instructions above the IP address input in the Satellite allowlist add dialog."
+  },
+  "satelliteAllowlistAddTitle": {
+    "defaultMessage": "Add IP addresses to allowlist",
+    "description": "Title of the Satellite dialog where administrators add allowed IP addresses or ranges."
+  },
+  "satelliteAllowlistEmptyBody": {
+    "defaultMessage": "Before connecting to your satellite servers, Red Hat needs to add your IP address or range of IP addresses to an allow-list.",
+    "description": "Explanation under the empty Satellite allowlist table heading."
+  },
+  "satelliteAllowlistEmptyTitle": {
+    "defaultMessage": "No IP addresses allowed",
+    "description": "Empty-state heading in the Satellite allowlist table when no IP addresses have been added."
+  },
+  "satelliteAllowlistInvalidIp": {
+    "defaultMessage": "Enter a valid IP address or CIDR notation IP range",
+    "description": "Validation error below the IP address input in the Satellite allowlist add dialog. CIDR is an IP range notation."
+  },
+  "satelliteAllowlistRemove": {
+    "defaultMessage": "Remove",
+    "description": "Action for removing an IP address from the Satellite allowlist, in the table and confirmation dialog."
+  },
+  "satelliteAllowlistRemoveInstructions": {
+    "defaultMessage": "The following IP addresses will be removed from the allowlist",
+    "description": "Text above the list of IP addresses that will be removed if the administrator confirms."
+  },
+  "satelliteAllowlistRemoveTitle": {
+    "defaultMessage": "Remove IP addresses from allowlist",
+    "description": "Title of the confirmation dialog for removing IP addresses from the Satellite allowlist."
+  },
+  "satelliteAllowlistSubmit": {
+    "defaultMessage": "Submit",
+    "description": "Button that submits the IP addresses entered in the Satellite allowlist add dialog."
+  },
+  "satelliteClipboardCopied": {
+    "defaultMessage": "Copied",
+    "description": "Confirmation tooltip after copying a Satellite registration token or command to the clipboard."
+  },
+  "satelliteClipboardCopy": {
+    "defaultMessage": "Copy",
+    "description": "Tooltip before copying a Satellite registration token or command to the clipboard."
+  },
+  "satelliteCreatedAtColumn": {
+    "defaultMessage": "Created At",
+    "description": "Column heading for when a Satellite registration or IP allowlist entry was created."
+  },
+  "satelliteGenerateToken": {
+    "defaultMessage": "Generate Token",
+    "description": "Button in the Satellite registration card that requests a new registration token."
+  },
+  "satelliteIpAllowlist": {
+    "defaultMessage": "IP allowlist",
+    "description": "Section heading and table label for the list of approved Satellite server IP addresses."
+  },
+  "satelliteIpBlockColumn": {
+    "defaultMessage": "IP Block",
+    "description": "Column heading for an IP address or CIDR range in the Satellite IP allowlist."
+  },
+  "satelliteOrgIdColumn": {
+    "defaultMessage": "Org ID",
+    "description": "Column heading for the organization identifier in the Satellite IP allowlist."
+  },
+  "satelliteOrganizationRegistrationInstructions": {
+    "defaultMessage": "Every Satellite server organization must be registered following the steps below.",
+    "description": "Introduction above the numbered steps for registering a Satellite server organization."
+  },
+  "satelliteOrganizationRegistrationTitle": {
+    "defaultMessage": "Satellite organization registration.",
+    "description": "Heading of the Satellite card containing organization registration steps."
+  },
+  "satelliteRegistrationActionColumn": {
+    "defaultMessage": "Single action",
+    "description": "Responsive column label for the per-row action in the Satellite registrations table."
+  },
+  "satelliteRegistrationAddNodes": {
+    "defaultMessage": "Add nodes to the IP Allow list located below",
+    "description": "Registration step directing the administrator to the IP allowlist farther down the Satellite page."
+  },
+  "satelliteRegistrationCopyToken": {
+    "defaultMessage": "Copy the registration token above",
+    "description": "Registration step directing the administrator to copy the token from the Satellite card above."
+  },
+  "satelliteRegistrationFindOrganizationId": {
+    "defaultMessage": "Run the following command from your Satellite server to get the organization id you want to register",
+    "description": "Registration step introducing the command to look up an organization ID on the Satellite server."
+  },
+  "satelliteRegistrationNameColumn": {
+    "defaultMessage": "Name",
+    "description": "Column heading for the display name of a Satellite registration."
+  },
+  "satelliteRegistrationRunTask": {
+    "defaultMessage": "Run the Hybrid Cloud registration task to register your Red Hat Satellite organization, replacing \"{organizationIdPlaceholder}\" with the organization id from Step 2. You will prompted to enter the token from Step 1.",
+    "description": "Registration step explaining how to run the Satellite registration command. {organizationIdPlaceholder} is the literal command placeholder to replace."
+  },
+  "satelliteRegistrationTokenInstructions": {
+    "defaultMessage": "Use this token to register your Satellite server organization. Note: The token expires in 5 minutes.",
+    "description": "Explanation of the purpose and lifetime of the token in the Satellite registration token card."
+  },
+  "satelliteRegistrationTokenTitle": {
+    "defaultMessage": "Your Registration Token",
+    "description": "Heading of the Satellite card containing the user’s registration token."
+  },
+  "satelliteRegistrationsEmpty": {
+    "defaultMessage": "There are no registrations",
+    "description": "Empty-state text when no Satellite server organizations are registered."
+  },
+  "satelliteRegistrationsTableLabel": {
+    "defaultMessage": "Misc table",
+    "description": "Accessible name of the table of Satellite organization registrations."
+  },
+  "satelliteRegistrationsTitle": {
+    "defaultMessage": "Registrations",
+    "description": "Card heading above the list of registered Satellite server organizations."
+  },
+  "satelliteUnregister": {
+    "defaultMessage": "unregister",
+    "description": "Button on a Satellite registration row that unregisters that Satellite system."
+  },
   "searchAccount": {
     "defaultMessage": "Search account",
     "description": "Search account"
+  },
+  "searchExternalResources": {
+    "defaultMessage": "External resources",
+    "description": "Heading for the external links group in the masthead search results."
+  },
+  "searchFeedbackError": {
+    "defaultMessage": "Something went wrong. Please try again.",
+    "description": "Message above the search feedback controls when the rating cannot be submitted."
+  },
+  "searchFeedbackQuestion": {
+    "defaultMessage": "Are these results helpful?",
+    "description": "Question above the thumbs-up and thumbs-down controls under the search results."
+  },
+  "searchFeedbackThanks": {
+    "defaultMessage": "Thank you for your feedback!",
+    "description": "Confirmation displayed after the user rates the search results."
+  },
+  "searchForServices": {
+    "defaultMessage": "Search for services",
+    "description": "Placeholder in the console masthead search field."
+  },
+  "searchTopResults": {
+    "defaultMessage": "Top {count, number} results",
+    "description": "Group heading above the best matching console pages in global search. {count} is the number of results shown in this group."
   },
   "segmentError": {
     "defaultMessage": "Context used outside of its Provider!",
@@ -423,6 +1207,74 @@
     "defaultMessage": "Select one or more tags",
     "description": "Select one or more tags"
   },
+  "selectedOrganizationLabel": {
+    "defaultMessage": "Selected organization:",
+    "description": "Accessible name for the organization switcher button."
+  },
+  "selectedOrganizationWithId": {
+    "defaultMessage": "Organization: {orgId}",
+    "description": "Visible label of the organization switcher button. orgId is the currently selected organization identifier."
+  },
+  "serviceCategories": {
+    "defaultMessage": "Service categories",
+    "description": "Accessible name for the category sidebar in the All Services menu."
+  },
+  "servicesCategoryWithLink": {
+    "defaultMessage": "Services <AllServicesLink>View all services</AllServicesLink>",
+    "description": "Heading in the All Services sidebar with an adjacent link to the full services directory. Keep the AllServicesLink tag around the link."
+  },
+  "settingsAccessManagement": {
+    "defaultMessage": "Access management",
+    "description": "Settings menu link to access management for organization administrators using workspaces."
+  },
+  "settingsAuthenticationFactors": {
+    "defaultMessage": "Authentication Factors",
+    "description": "Settings menu link to the page for configuring authentication factors."
+  },
+  "settingsEnablePreview": {
+    "defaultMessage": "Enable \"Preview\" mode",
+    "description": "Desktop Settings menu action that turns on Preview mode."
+  },
+  "settingsExitPreview": {
+    "defaultMessage": "Exit \"Preview\" mode",
+    "description": "Desktop Settings menu action that switches from Preview mode to production."
+  },
+  "settingsIdentityAndAccessManagement": {
+    "defaultMessage": "Identity and Access Management",
+    "description": "Group heading in the Settings menu for identity, authentication, and access links."
+  },
+  "settingsIdentityProviderIntegration": {
+    "defaultMessage": "Identity Provider Integration",
+    "description": "Settings menu link to the page for configuring identity provider integration."
+  },
+  "settingsIntegrations": {
+    "defaultMessage": "Integrations",
+    "description": "Settings menu link to the console integrations page."
+  },
+  "settingsMenuLabel": {
+    "defaultMessage": "Settings menu",
+    "description": "Accessible label for the gear button that opens the console settings menu."
+  },
+  "settingsNotifications": {
+    "defaultMessage": "Notifications",
+    "description": "Settings menu link to the page for configuring notifications."
+  },
+  "settingsScheduler": {
+    "defaultMessage": "Scheduler",
+    "description": "Settings menu item that opens or closes the Scheduler drawer."
+  },
+  "settingsServiceAccounts": {
+    "defaultMessage": "Service Accounts",
+    "description": "Settings menu link to the page for managing service accounts."
+  },
+  "settingsTooltip": {
+    "defaultMessage": "Settings",
+    "description": "Tooltip shown over the gear button in the console masthead."
+  },
+  "settingsUserAccess": {
+    "defaultMessage": "User Access",
+    "description": "Settings menu link to the original User Access administration page."
+  },
   "shareFeedback": {
     "defaultMessage": "Share feedback",
     "description": "Share feedback"
@@ -431,6 +1283,10 @@
     "defaultMessage": "Share your feedback with us!",
     "description": "Share your feedback with us!"
   },
+  "showLess": {
+    "defaultMessage": "Show less",
+    "description": "Button label that collapses the expanded details of an error."
+  },
   "showMore": {
     "defaultMessage": "Show more",
     "description": "Show more"
@@ -438,6 +1294,10 @@
   "somethingWentWrong": {
     "defaultMessage": "Something went wrong",
     "description": "Something went wrong"
+  },
+  "specificBrowserSupportHeading": {
+    "defaultMessage": "Specific browser support",
+    "description": "Subheading of the browser support dialog introducing the supported browsers list."
   },
   "statusPage": {
     "defaultMessage": "Status page",
@@ -455,9 +1315,33 @@
     "defaultMessage": "Submitting feedback only works in prod and stage",
     "description": "Submitting feedback only works in prod and stage"
   },
+  "subscriptionServicesName": {
+    "defaultMessage": "Subscription Services",
+    "description": "Console navigation name of the Subscription Services bundle."
+  },
+  "subscriptionsName": {
+    "defaultMessage": "Subscriptions",
+    "description": "Short name of the Subscriptions service, used in service discovery and the entitlement dialog."
+  },
+  "supportBundleName": {
+    "defaultMessage": "Support",
+    "description": "Console navigation name of the Support bundle."
+  },
   "supportOptions": {
     "defaultMessage": "Support options",
     "description": "Support options"
+  },
+  "supportedBrowserReleases": {
+    "defaultMessage": "We validate against and fully support our customers' use of the past two major releases of the following browsers:",
+    "description": "Introduction to the list of browsers, specifying which releases Red Hat supports."
+  },
+  "tabTitle": {
+    "defaultMessage": "{page} | {bundle}",
+    "description": "Browser tab title for a page. {page} is the breadcrumb title of the current page and {bundle} is the product area."
+  },
+  "tabTitleWithParent": {
+    "defaultMessage": "{page} - {parent} | {bundle}",
+    "description": "Browser tab title for a nested page. {page} is the current breadcrumb, {parent} is its immediate parent, and {bundle} is the product area."
   },
   "tagSources": {
     "defaultMessage": "Tag sources",
@@ -466,6 +1350,14 @@
   "tagsFilter": {
     "defaultMessage": "Tags filter",
     "description": "Tags filter"
+  },
+  "tagsHelpButton": {
+    "defaultMessage": "Tags help",
+    "description": "Accessible name for the question-mark button that opens global tag filter help."
+  },
+  "tagsHelpPopover": {
+    "defaultMessage": "Tags help Popover",
+    "description": "Accessible name for the help popover explaining tag filters in the global filter."
   },
   "teamWillReviewBug": {
     "defaultMessage": "We appreciate your feedback and our team will review your report shortly",
@@ -499,6 +1391,22 @@
     "defaultMessage": "There will be a catalog page for {bundle} bundle",
     "description": "There will be a catalog page for {bundle} bundle"
   },
+  "toggleHelpPanel": {
+    "defaultMessage": "Toggle help panel",
+    "description": "Accessible label for the masthead button that opens or closes the help panel."
+  },
+  "togglePrimaryNavigation": {
+    "defaultMessage": "Toggle primary navigation",
+    "description": "Accessible label on the logged-out masthead button displayed as Log in."
+  },
+  "trustedArtifactSigner": {
+    "defaultMessage": "Trusted Artifact Signer",
+    "description": "External product link to Trusted Artifact Signer in the Other Services section."
+  },
+  "trustedProfileAnalyzer": {
+    "defaultMessage": "Trusted Profile Analyzer",
+    "description": "External product link to Trusted Profile Analyzer in the Other Services section."
+  },
   "tryAgain": {
     "defaultMessage": "Try again",
     "description": "Try again"
@@ -515,9 +1423,17 @@
     "defaultMessage": "Try using different account",
     "description": "Try using different account"
   },
+  "turnOnPreview": {
+    "defaultMessage": "Turn on",
+    "description": "Button in the Preview info modal that turns Preview mode on."
+  },
   "unableToLoadQuickstartsContent": {
     "defaultMessage": "Unable to load the quickstarts content.",
     "description": "Unable to load the quickstarts content."
+  },
+  "unfavoriteServiceAction": {
+    "defaultMessage": "Unfavorite {serviceName}",
+    "description": "Accessible name for the star button that removes the named service from Favorites. serviceName is the service title."
   },
   "use": {
     "defaultMessage": "Use",
@@ -531,6 +1447,14 @@
     "defaultMessage": "Use feature in preview",
     "description": "Use feature in preview"
   },
+  "userAvatarAlt": {
+    "defaultMessage": "User Avatar",
+    "description": "Alternative text for the signed-in user’s avatar in the masthead."
+  },
+  "userMenuOverflowActions": {
+    "defaultMessage": "Overflow actions",
+    "description": "Accessible label for the dropdown that contains account and overflow actions."
+  },
   "userPreferences": {
     "defaultMessage": "User Preferences",
     "description": "User Preferences"
@@ -542,6 +1466,14 @@
   "value": {
     "defaultMessage": "Value",
     "description": "Value"
+  },
+  "viewAllFavorites": {
+    "defaultMessage": "View all Favorites",
+    "description": "Breadcrumb menu link to the page listing all of the user’s favorites."
+  },
+  "viewAllServices": {
+    "defaultMessage": "View all services",
+    "description": "Link or button from a favorite services panel to the full services directory."
   },
   "viewAsCustomer": {
     "defaultMessage": "You are now viewing console.redhat.com as a customer, and will be interacting with real customer data.",
@@ -562,5 +1494,9 @@
   "weNeverSharePersonalInformation": {
     "defaultMessage": "We never share your personal information, and you can opt out at any time.",
     "description": "We never share your personal information, and you can opt out at any time."
+  },
+  "workspacesModelAvailable": {
+    "defaultMessage": "Workspaces model available",
+    "description": "Badge next to the masthead link to access management when the organization can use the Workspaces access model."
   }
 }
