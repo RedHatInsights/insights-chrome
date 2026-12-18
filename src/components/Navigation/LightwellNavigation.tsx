@@ -4,9 +4,11 @@ import messages from '../../locales/Messages';
 import { Nav, NavItem, NavList } from '@patternfly/react-core/dist/dynamic/components/Nav';
 import { useLocation } from 'react-router-dom';
 import ChromeLink, { LinkWrapperProps } from '../ChromeLink/ChromeLink';
+import LightwellNavSkeleton from './LightwellNavSkeleton';
 import { LIGHTWELL_PATH } from '../../utils/common';
 import { isNavItemVisible } from '../../utils/isNavItemVisible';
 import { NavItemPermission } from '../../@types/types';
+import './LightwellNavigation.scss';
 
 const CONTENT_SOURCES_FEATURES_URL = '/api/content-sources/v1.0/features/';
 
@@ -112,9 +114,14 @@ const LightwellNavigation = (): React.JSX.Element | null => {
     };
   }, []);
 
-  // Hide while loading permissions and when only one item remains (no tabs needed)
-  if (isLoading || visibleItems.length <= 1) {
-    return null;
+  // Keep the subnav band reserved while loading and when no tabs are needed,
+  // so the page below doesn't move.
+  if (isLoading) {
+    return <LightwellNavSkeleton />;
+  }
+
+  if (visibleItems.length <= 1) {
+    return <div className="chr-c-lightwell-nav-spacer" aria-hidden="true" />;
   }
 
   const activeNav = getActiveLightwellNav(pathname);
