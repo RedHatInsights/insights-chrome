@@ -154,6 +154,10 @@ const locale = chrome.locale; // e.g. 'fr'
 - **Updates**: the value follows the SSO profile. When the user changes their language in the account console and returns, a silent re-auth refreshes the token claims before the app renders. The wait is bounded by a five-second fallback: if re-auth is still pending, the page renders with the previously stored locale and `chrome.locale` updates once the re-auth completes; a failed re-auth leaves the value unchanged.
 - **Migration note**: `chrome.locale` replaces `chrome.language`. Consumers using the previous property must switch to `chrome.locale`; no alias is provided. Coordinate consumer changes with the Chrome deployment.
 
+### `chrome.feoMessages` — current Frontend Operator catalog
+
+The read-only dictionary is shared with Chrome and updates when the current locale catalog loads. It is empty for English, while loading, when FEO localization is disabled, or when the catalog is unavailable. Consumers should use the English value for each missing or blank translation and tolerate older Chrome deployments where this property is absent. Do not fetch the catalog separately.
+
 ## Global events
 
 The following events can be observed:

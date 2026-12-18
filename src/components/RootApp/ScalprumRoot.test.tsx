@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import ScalprumRoot from './ScalprumRoot';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import axios, { AxiosResponse } from 'axios';
 import { Provider as JotaiProvider } from 'jotai';
 import { PluginManifest, RemotePluginManifest } from '@openshift/dynamic-plugin-sdk';
 import { ScalprumProviderConfigurableProps } from '@scalprum/react-core';
@@ -172,6 +173,7 @@ import { degradedStateAtom } from '../../state/atoms/degradedStateAtom';
 import { useFlag } from '@unleash/proxy-client-react';
 import { selectedTagsAtom } from '../../state/atoms/globalFilterAtom';
 import { navigationAtom } from '../../state/atoms/navigationAtom';
+import { feoLocalizationEnabledAtom } from '../../state/atoms/feoLocaleAtom';
 import { languageAtom } from '../../state/atoms/languageAtom';
 import { LANGUAGE_DETECTION_FLAG } from '../../hooks/useLanguageResolution';
 
@@ -315,6 +317,49 @@ describe('ScalprumRoot', () => {
     const chrome = mockScalprumProviderProps?.api?.chrome;
     expect(chrome).toHaveProperty('locale', 'fr');
     expect(chrome).not.toHaveProperty('language');
+  });
+
+  it('pushes the FEO catalog to Scalprum after the locale is already resolved', async () => {
+    const { user } = chromeContextMockValue;
+    const chromeAuth = {
+      ...chromeContextMockValue,
+      user: { ...user, identity: { ...user.identity, user: { ...user.identity.user, locale: 'fr' } } },
+    };
+    const messages = { 'widget.rh.example.title': 'Services favoris' };
+    let resolveCatalog!: (response: Pick<AxiosResponse, 'data'>) => void;
+    const pendingCatalog = new Promise<Pick<AxiosResponse, 'data'>>((resolve) => {
+      resolveCatalog = resolve;
+    });
+    const originalGet = jest.mocked(axios.get).getMockImplementation()!;
+
+    await jest.mocked(axios.get).withImplementation(
+      async (url, config) => {
+        if (url.endsWith('/locales.json')) return { data: [{ id: 'fr', name: 'Français', file: 'messages.fr.json' }] };
+        if (url.endsWith('/messages.fr.json')) return pendingCatalog;
+        return originalGet(url, config);
+      },
+      async () => {
+        await jest.mocked(useFlag).withImplementation(
+          (flag: string) => flag === LANGUAGE_DETECTION_FLAG,
+          async () => {
+            await act(async () => {
+              render(
+                <JotaiTestProvider initialValues={[...defaultAtomValues, [languageAtom, 'fr'], [feoLocalizationEnabledAtom, true]]}>
+                  <ChromeAuthContext.Provider value={chromeAuth}>
+                    <MemoryRouter initialEntries={['/insights']}>
+                      <ScalprumRoot config={config} />
+                    </MemoryRouter>
+                  </ChromeAuthContext.Provider>
+                </JotaiTestProvider>
+              );
+            });
+            expect(mockScalprumProviderProps?.api?.chrome).toMatchObject({ locale: 'fr', feoMessages: {} });
+            await act(async () => resolveCatalog({ data: messages }));
+            expect(mockScalprumProviderProps?.api?.chrome).toMatchObject({ locale: 'fr', feoMessages: messages });
+          }
+        );
+      }
+    );
   });
 
   describe('responsive sidebar toggle', () => {
