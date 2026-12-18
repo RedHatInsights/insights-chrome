@@ -1,5 +1,5 @@
 import { initializeVisibilityFunctions } from '../utils/VisibilitySingleton';
-import { createChromeContext } from './create-chrome';
+import { type CreateChromeContextConfig, createChromeContext } from './create-chrome';
 import { ChromeUser } from '@redhat-cloud-services/types';
 import { ChromeAuthContextValue } from '../auth/ChromeAuthContext';
 import { AxiosResponse } from 'axios';
@@ -130,7 +130,7 @@ describe('create chrome', () => {
     deleteNavListener: jest.fn(),
     locale: 'en',
     feoMessages: {},
-  };
+  } satisfies CreateChromeContextConfig;
   beforeAll(() => {
     const mockAuthMethods = {
       getUser: () => Promise.resolve(mockUser),
