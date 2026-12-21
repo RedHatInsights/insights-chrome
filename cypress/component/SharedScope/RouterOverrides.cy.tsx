@@ -1,27 +1,8 @@
-import { getSharedScope } from '@scalprum/core';
-import ScalprumProvider from '@scalprum/react-core';
-import React, { ComponentType, PropsWithChildren, Suspense, lazy, useEffect, useState } from 'react';
-import updateSharedScope, { hacApps } from '../../../src/chrome/update-shared-scope';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import * as router from 'react-router-dom';
+import { createLegacySharedRouter, hacApps } from '../../../src/chrome/router-compatibility';
 
-const PatchedLink = lazy<ComponentType<PropsWithChildren<{ to: string }>>>(async () => {
-  const m = await getSharedScope()['react-router-dom']['*'].get();
-  return {
-    default: m().NavLink,
-  };
-});
-
-const ScalprumBase = ({ children }: PropsWithChildren) => {
-  const [ok, setOk] = useState(false);
-  useEffect(() => {
-    updateSharedScope();
-    setTimeout(() => {
-      // delay the render to ensure the shared scope was patched
-      setOk(true);
-    });
-  }, []);
-  return <ScalprumProvider config={{}}>{ok && <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>}</ScalprumProvider>;
-};
+const { NavLink } = createLegacySharedRouter(router, () => undefined);
 
 describe('RouterOverrides', () => {
   const cases = [
@@ -41,22 +22,15 @@ describe('RouterOverrides', () => {
     it(name, () => {
       cy.mount(
         <BrowserRouter>
-          <div>
-            <Link to={pathname}>navigate</Link>
-          </div>
-          <ScalprumBase>
-            <Routes>
-              <Route path={pathname} element={<PatchedLink to="/application-pipeline/workspaces">trigger</PatchedLink>} />
-            </Routes>
-          </ScalprumBase>
+          <Link to={pathname}>navigate</Link>
+          <Routes>
+            <Route path={pathname} element={<NavLink to="/application-pipeline/workspaces">trigger</NavLink>} />
+          </Routes>
         </BrowserRouter>
       );
 
       cy.contains('navigate').click();
-      cy.contains('trigger')
-        .first()
-        .invoke('attr', 'href')
-        .should('eq', `${hasPrefix ? '/hac' : ''}/application-pipeline/workspaces`);
+      cy.contains('trigger').should('have.attr', 'href', `${hasPrefix ? '/hac' : ''}/application-pipeline/workspaces`);
     });
   });
 });
