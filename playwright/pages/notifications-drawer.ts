@@ -16,7 +16,7 @@ export class NotificationsDrawer {
   /** Opens the drawer and waits for its heading and panel to render. */
   async open(): Promise<void> {
     await this.page.getByRole('button', { name: 'Notifications' }).click();
-    await expect(this.page.getByRole('heading', { name: 'Notifications' })).toBeVisible();
+    await expect(this.drawer.getByRole('heading', { name: 'Notifications', exact: true })).toBeVisible();
     await expect(this.drawer).toBeVisible();
   }
 
