@@ -2,10 +2,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import webpack, { type Configuration } from 'webpack';
 
-const root = fileURLToPath(new URL('../..', import.meta.url));
+// The launcher starts this process from the Chrome checkout.
+const root = process.cwd();
 const fixture = resolve(root, 'testdata/router-federation');
 const { ModuleFederationPlugin } = webpack.container;
 
