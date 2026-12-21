@@ -266,7 +266,10 @@
   "warningCount": 0,
   "locales": {
     "fr": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "546c79f48e9a69cea023b0be45dc4fecaaf079ad"
+      ]
     },
     "ja": {
       "phase": "pr-created",
