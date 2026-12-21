@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "65d1a4a7c99376db2fdb34c01de4dfb86b2c9f2e756b24373e1ec7a150f96fb9",
-  "phase": "importing",
+  "phase": "ready",
   "repository": "RedHatInsights/insights-chrome",
   "baseRef": "master",
   "sourceCommit": "62c1da639886705052628686c5ab385cd959c298",
@@ -47,99 +47,187 @@
   "jobs": [
     {
       "uid": "CpkfumF3F9FmfdfQOR1TC3",
+      "innerId": "91",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "zh_cn",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "insights-chrome.ui.en.json",
       "fullFilename": "insights-chrome.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-21T05:26:35+0000",
+      "wordsCount": 2110,
+      "beginIndex": 0,
+      "endIndex": 374,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-21T05:26:35+0000",
+      "jobReference": {
+        "uid": "qPXu7bs4BlGQ4RoPtDj1D1",
+        "filename": "insights-chrome.ui.en.json",
+        "fullFilename": "insights-chrome.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "cSddp12q5mRt8igFbqzHG0"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "uYld8tQI1dO5N5BR0_dc12"
     },
     {
       "uid": "cxn3zxcvm4Vmb5MZLWSy02",
+      "innerId": "92",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "fr",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "insights-chrome.ui.en.json",
       "fullFilename": "insights-chrome.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-21T05:26:35+0000",
+      "wordsCount": 2110,
+      "beginIndex": 0,
+      "endIndex": 374,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-21T05:26:35+0000",
+      "jobReference": {
+        "uid": "5kQTNQtdgxo98VqUU1wrd0",
+        "filename": "insights-chrome.ui.en.json",
+        "fullFilename": "insights-chrome.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "cSddp12q5mRt8igFbqzHG0"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "UXs1Q0dAuMnbybaH1_dc11"
     },
     {
       "uid": "pAPGytdx4uot4Zqk20n4G0",
+      "innerId": "93",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "ko",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "insights-chrome.ui.en.json",
       "fullFilename": "insights-chrome.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-21T05:26:35+0000",
+      "wordsCount": 2110,
+      "beginIndex": 0,
+      "endIndex": 374,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-21T05:26:35+0000",
+      "jobReference": {
+        "uid": "B06xY7L91rLNvQaBhtyY2a",
+        "filename": "insights-chrome.ui.en.json",
+        "fullFilename": "insights-chrome.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "cSddp12q5mRt8igFbqzHG0"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "ldDF3ClYTi15N5BR0_dc11"
     },
     {
       "uid": "asY8TYyjuLVuaFhy6B8ir1",
+      "innerId": "94",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "ja",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "insights-chrome.ui.en.json",
       "fullFilename": "insights-chrome.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-21T05:26:35+0000",
+      "wordsCount": 2110,
+      "beginIndex": 0,
+      "endIndex": 374,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-21T05:26:35+0000",
+      "jobReference": {
+        "uid": "CZ07UPOCtFmzmqZoO1oCV8",
+        "filename": "insights-chrome.ui.en.json",
+        "fullFilename": "insights-chrome.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "cSddp12q5mRt8igFbqzHG0"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "491Qo5AhqhQ5N5BR0_dc12"
     }
   ],
   "warningCount": 0,
