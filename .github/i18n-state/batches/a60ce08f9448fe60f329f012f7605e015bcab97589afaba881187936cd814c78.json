@@ -276,8 +276,10 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/insights-chrome/pull/3858",
       "pullRequestBranch": "i18n/phrase-a60ce08f9448fe60-fr",
       "pullRequestBatchKey": "a60ce08f9448fe60f329f012f7605e015bcab97589afaba881187936cd814c78",
-      "pullRequestAssigneesPending": true,
-      "toolingCommitSha": "546c79f48e9a69cea023b0be45dc4fecaaf079ad"
+      "toolingCommitSha": "546c79f48e9a69cea023b0be45dc4fecaaf079ad",
+      "pullRequestAssignees": [
+        "platex-rehor-bot"
+      ]
     },
     "ja": {
       "phase": "pr-created",
