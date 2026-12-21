@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { expect, test as base } from '../setup/test-setup';
-import type { Asset, Run } from './matrix';
+import { type Asset, type Run, normalizePathname } from './matrix';
 import { NotificationsDrawer } from '../pages/notifications-drawer';
 
 const test = base.extend<{ rollout: Run }>({
@@ -56,9 +56,9 @@ function expectPath(page: Page, expected: string, baseURL: string | undefined) {
   return expect
     .poll(() => {
       const { origin: currentOrigin, pathname } = new URL(page.url());
-      return { origin: currentOrigin, pathname: pathname.replace(/\/$/, '') };
+      return { origin: currentOrigin, pathname: normalizePathname(pathname) };
     })
-    .toEqual({ origin, pathname: expected.replace(/\/$/, '') });
+    .toEqual({ origin, pathname: normalizePathname(expected) });
 }
 
 async function openInMode(page: Page, target: string, baseURL: string | undefined, channel: Run['channel']) {
