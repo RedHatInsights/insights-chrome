@@ -92,3 +92,18 @@ test('requires distinct private stage personas and expected detail query', (t) =
   Reflect.deleteProperty(value.remotes.preview.vulnerability, 'destinationQuery');
   assert.throws(load, /seeded canonical CVE journey/);
 });
+
+test('requires a distinct Notifications start and destination even with a trailing slash', (t) => {
+  const { value, load } = setup(t);
+  const notifications = value.remotes.stable.notifications;
+  const destination = notifications.preferencesPath;
+
+  for (const suffix of ['', '/']) {
+    notifications.start = destination + suffix;
+    assert.throws(load, /Notifications start must differ from its preferences target/);
+  }
+
+  notifications.start = '/';
+  notifications.preferencesPath = destination + '/';
+  assert.equal(load().length, 4);
+});

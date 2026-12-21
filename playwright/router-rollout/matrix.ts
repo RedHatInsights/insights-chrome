@@ -23,6 +23,7 @@ const sha256 = /^[a-f0-9]{64}$/;
 const hasLabel = (x: unknown): x is string => typeof x === 'string' && x.trim().length > 0;
 const isPath = (x: unknown): x is string =>
   typeof x === 'string' && /^\/(?!\/)[^?#\s\\]*$/.test(x) && new URL(x, 'https://console.stage.redhat.com').pathname === x;
+export const normalizePathname = (pathname: string) => pathname.replace(/\/$/, '');
 const isAsset = (x: unknown): x is Asset => isRecord(x) && isPath(x.path) && x.path !== '/' && typeof x.sha256 === 'string' && sha256.test(x.sha256);
 const isJourney = (x: Record<string, unknown>): x is Journey & Record<string, unknown> =>
   isRecord(x) &&
@@ -109,6 +110,9 @@ function readRemotes(value: unknown, channel: Channel): Remotes {
     !isAsset(notifications.asset)
   ) {
     throw new Error(`${channel}: supply the Notifications start, preferences target and exact entry.`);
+  }
+  if (normalizePathname(notifications.start) === normalizePathname(notifications.preferencesPath)) {
+    throw new Error(`${channel}: Notifications start must differ from its preferences target.`);
   }
   if (
     !isRecord(vulnerability) ||
