@@ -17,6 +17,7 @@ import useSessionConfig from './hooks/useSessionConfig';
 import GatewayErrorComponent from './components/ErrorComponents/GatewayErrorComponent';
 import ConfigCacheDegradedStateBridge from './components/ConfigCacheDegradedStateBridge/ConfigCacheDegradedStateBridge';
 import ChromeIntlProvider from './components/ChromeIntlProvider/ChromeIntlProvider';
+import { updateSharedScope } from './chrome/update-shared-scope';
 
 const AuthProvider = OIDCProvider;
 
@@ -44,19 +45,35 @@ const App = () => {
   return <RootApp />;
 };
 
+function BootstrapError({ error }: { error: unknown }): never {
+  throw error instanceof Error ? error : new Error(String(error));
+}
+
 const entry = document.getElementById('chrome-entry');
 if (entry) {
   const reactRoot = createRoot(entry);
-  reactRoot.render(
-    <JotaiProvider store={chromeStore}>
-      <ConfigCacheDegradedStateBridge />
-      <ChromeIntlProvider>
-        <ErrorBoundary>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </ErrorBoundary>
-      </ChromeIntlProvider>
-    </JotaiProvider>
+  const render = (failure?: { error: unknown }) => {
+    reactRoot.render(
+      <JotaiProvider store={chromeStore}>
+        <ConfigCacheDegradedStateBridge />
+        <ChromeIntlProvider>
+          <ErrorBoundary>
+            {failure ? (
+              <BootstrapError error={failure.error} />
+            ) : (
+              <AuthProvider>
+                <App />
+              </AuthProvider>
+            )}
+          </ErrorBoundary>
+        </ChromeIntlProvider>
+      </JotaiProvider>
+    );
+  };
+
+  // Register the wrapped router before Scalprum can initialize any remote.
+  void updateSharedScope().then(
+    () => render(),
+    (error: unknown) => render({ error })
   );
 }

@@ -17,7 +17,7 @@ export const storeFilter = (tags: FlagTagsFilter, isEnabled: boolean, navigate: 
     searchParams.append('tags', Array.isArray(mappedTags) && mappedTags.length > 0 ? mappedTags.join(',') : '');
 
     const navigationTarget = {
-      pathname: location.pathname.replace(/^(\/beta\/|\/preview\/)/, ''),
+      pathname: location.pathname.replace(/^\/(beta|preview)\//, '/'),
       search: location.search,
       hash: searchParams.toString(),
     };
