@@ -257,8 +257,11 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/insights-chrome/pull/3860",
       "pullRequestBranch": "i18n/phrase-65d1a4a7c99376db-ja",
       "pullRequestBatchKey": "65d1a4a7c99376db2fdb34c01de4dfb86b2c9f2e756b24373e1ec7a150f96fb9",
-      "pullRequestAssigneesPending": true,
-      "toolingCommitSha": "f3555be990add4023e2504ca70058e4ec52e0781"
+      "toolingCommitSha": "f3555be990add4023e2504ca70058e4ec52e0781",
+      "pullRequestAssignees": [
+        "catastrophe-brandon",
+        "petrsimon"
+      ]
     },
     "ko": {
       "phase": "pending"
