@@ -329,7 +329,8 @@
       "toolingCommitSha": "5353b1fab5bbde4d332e4626ec9d28fdf6c63064",
       "pullRequestAssignees": [
         "platex-rehor-bot"
-      ]
+      ],
+      "pullRequestSupersededCheckedAt": "2026-12-22T12:30:50.940Z"
     }
   },
   "importAsyncRequestId": "1933422961"
