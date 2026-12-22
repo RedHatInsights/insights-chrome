@@ -24,6 +24,12 @@ const hasLabel = (x: unknown): x is string => typeof x === 'string' && x.trim().
 const isPath = (x: unknown): x is string =>
   typeof x === 'string' && /^\/(?!\/)[^?#\s\\]*$/.test(x) && new URL(x, 'https://console.stage.redhat.com').pathname === x;
 export const normalizePathname = (pathname: string) => pathname.replace(/\/$/, '');
+// Match the normalization used by Playwright's exact text locator.
+const normalizeLocatorText = (text: string) =>
+  text
+    .replace(/[\u200b\u00ad]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ');
 const isAsset = (x: unknown): x is Asset => isRecord(x) && isPath(x.path) && x.path !== '/' && typeof x.sha256 === 'string' && sha256.test(x.sha256);
 const isJourney = (x: Record<string, unknown>): x is Journey & Record<string, unknown> =>
   isRecord(x) &&
@@ -126,6 +132,10 @@ function readRemotes(value: unknown, channel: Channel): Remotes {
     !Object.entries(vulnerability.destinationQuery).every(([key, val]) => hasLabel(key) && typeof val === 'string')
   ) {
     throw new Error(`${channel}: supply a seeded canonical CVE journey with expected detail query and body text, plus its exact entry.`);
+  }
+  const detailText = normalizeLocatorText(vulnerability.detailText);
+  if (!detailText || detailText === normalizeLocatorText(vulnerability.destinationHeading)) {
+    throw new Error(`${channel}: Vulnerability detail text must be non-empty and distinct from its heading.`);
   }
   if (
     !isRecord(v7BuiltRemote) ||
