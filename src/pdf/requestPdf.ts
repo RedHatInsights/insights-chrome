@@ -84,7 +84,14 @@ export const pollStatus = async (statusID: string): Promise<PdfStatus> => {
   });
 };
 
-const requestPdf = async (options: PDFRequestOptions, getRefreshToken: () => Promise<string>) => {
+type PdfPayload = PDFRequestOptions['payload'];
+
+// The generator renders in the console locale unless the caller asks for another.
+// It accepts a single payload or a list of them.
+const withLocale = (payload: PdfPayload | PdfPayload[], locale: string) =>
+  Array.isArray(payload) ? payload.map((item) => ({ locale, ...item })) : { locale, ...payload };
+
+const requestPdf = async (options: PDFRequestOptions, getRefreshToken: () => Promise<string>, locale: string) => {
   const { filename, payload } = options;
   try {
     const refreshToken = await getRefreshToken();
@@ -92,7 +99,7 @@ const requestPdf = async (options: PDFRequestOptions, getRefreshToken: () => Pro
       data: { statusID },
     } = await axios.post<{ statusID: string }>(
       `/api/crc-pdf-generator/v2/create`,
-      { payload },
+      { payload: withLocale(payload, locale) },
       { headers: { 'x-rh-refresh-token': `Bearer ${refreshToken}` } }
     );
     const { status } = await pollStatus(statusID);
