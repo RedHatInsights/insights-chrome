@@ -1,4 +1,5 @@
 import './sass/chrome.scss';
+import './styles/eager';
 import { chunkLoadErrorRefreshKey } from './utils/common';
 
 Object.keys(localStorage).map((key) => {
