@@ -247,10 +247,18 @@
       "phase": "pending"
     },
     "ja": {
-      "phase": "exporting",
+      "phase": "pr-created",
       "toolingCommitShas": [
         "f3555be990add4023e2504ca70058e4ec52e0781"
-      ]
+      ],
+      "validationErrors": [],
+      "validationWarnings": [],
+      "pullRequestBodyDigest": "44f2a335a3c9b4998970b232f0b896552e7917e80d9ca142e0b65a2adc8c1393",
+      "pullRequestUrl": "https://github.com/RedHatInsights/insights-chrome/pull/3860",
+      "pullRequestBranch": "i18n/phrase-65d1a4a7c99376db-ja",
+      "pullRequestBatchKey": "65d1a4a7c99376db2fdb34c01de4dfb86b2c9f2e756b24373e1ec7a150f96fb9",
+      "pullRequestAssigneesPending": true,
+      "toolingCommitSha": "f3555be990add4023e2504ca70058e4ec52e0781"
     },
     "ko": {
       "phase": "pending"
