@@ -107,3 +107,17 @@ test('requires a distinct Notifications start and destination even with a traili
   notifications.preferencesPath = destination + '/';
   assert.equal(load().length, 4);
 });
+
+test('requires Vulnerability detail text that cannot match the heading', (t) => {
+  const { value, load } = setup(t);
+  const vulnerability = value.remotes.preview.vulnerability;
+  vulnerability.destinationHeading = 'CVE details';
+
+  for (const text of ['CVE details', ' CVE  details\n', 'CVE\u200b details', '\u200b']) {
+    vulnerability.detailText = text;
+    assert.throws(load, /Vulnerability detail text must be non-empty and distinct from its heading/);
+  }
+
+  vulnerability.detailText = 'Systems affected by this CVE';
+  assert.equal(load().length, 4);
+});
