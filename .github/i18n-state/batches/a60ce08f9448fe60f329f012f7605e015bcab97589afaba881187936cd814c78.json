@@ -280,7 +280,8 @@
       "pullRequestAssignees": [
         "platex-rehor-bot"
       ],
-      "pullRequestSupersededCheckedAt": "2026-12-23T12:30:44.269Z"
+      "pullRequestSupersededCheckedAt": "2026-12-23T12:30:44.269Z",
+      "pullRequestSupersededNoticePosted": true
     },
     "ja": {
       "phase": "pr-created",
