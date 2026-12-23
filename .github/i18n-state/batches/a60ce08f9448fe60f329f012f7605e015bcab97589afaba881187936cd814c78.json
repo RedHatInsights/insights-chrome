@@ -314,7 +314,8 @@
       "pullRequestAssignees": [
         "platex-rehor-bot"
       ],
-      "pullRequestSupersededCheckedAt": "2026-12-23T05:26:24.524Z"
+      "pullRequestSupersededCheckedAt": "2026-12-23T05:26:24.524Z",
+      "pullRequestSupersededNoticePosted": true
     },
     "zh_cn": {
       "phase": "pr-created",
