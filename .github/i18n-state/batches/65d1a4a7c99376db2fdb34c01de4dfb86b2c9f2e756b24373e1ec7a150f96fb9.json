@@ -261,7 +261,9 @@
       "pullRequestAssignees": [
         "catastrophe-brandon",
         "petrsimon"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ko": {
       "phase": "pending"
@@ -281,7 +283,9 @@
       "pullRequestAssignees": [
         "catastrophe-brandon",
         "petrsimon"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     }
   },
   "importAsyncRequestId": "1961191233"
