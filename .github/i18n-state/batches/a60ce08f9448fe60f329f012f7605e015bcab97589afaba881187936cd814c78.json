@@ -313,7 +313,8 @@
       "toolingCommitSha": "45d24b3003830b0bc9f64a61bc95a4f408022397",
       "pullRequestAssignees": [
         "platex-rehor-bot"
-      ]
+      ],
+      "pullRequestSupersededCheckedAt": "2026-12-23T05:26:24.524Z"
     },
     "zh_cn": {
       "phase": "pr-created",
