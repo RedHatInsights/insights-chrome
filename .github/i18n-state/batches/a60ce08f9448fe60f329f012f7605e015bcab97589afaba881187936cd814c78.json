@@ -335,7 +335,8 @@
       ],
       "pullRequestSupersededCheckedAt": "2026-12-22T12:30:50.940Z",
       "pullRequestSupersededNoticePosted": true,
-      "pullRequestSupersededReviewerCommits": true
+      "pullRequestSupersededReviewerCommits": true,
+      "pullRequestFinalized": true
     }
   },
   "importAsyncRequestId": "1933422961"
