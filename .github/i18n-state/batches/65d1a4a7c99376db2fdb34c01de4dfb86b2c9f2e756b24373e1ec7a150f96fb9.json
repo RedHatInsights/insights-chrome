@@ -277,7 +277,10 @@
       "pullRequestMerged": true
     },
     "ko": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "21b7772655bce37fd2303b19b7acd7a1dd305a12"
+      ]
     },
     "zh_cn": {
       "phase": "pr-created",
