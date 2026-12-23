@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "a60ce08f9448fe60f329f012f7605e015bcab97589afaba881187936cd814c78",
-  "phase": "ready",
+  "phase": "completed",
   "repository": "RedHatInsights/insights-chrome",
   "baseRef": "master",
   "sourceCommit": "a8c801338a7c1a964cd65480d604316bf7c795cb",
