@@ -130,6 +130,7 @@ const plugins = (dev = false, beta = false, restricted = false) => {
       __SENTRY_DEBUG__: false,
       // Expose only the existing CI release identifier, never the build environment or auth token.
       'process.env.SENTRY_RELEASE': JSON.stringify(process.env.SENTRY_RELEASE || ''),
+      'process.env.CHROME_ROUTER_REHEARSAL': JSON.stringify(process.env.CHROME_ROUTER_REHEARSAL || ''),
     }),
     ...(dev
       ? [

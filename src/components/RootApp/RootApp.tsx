@@ -5,7 +5,8 @@ import chromeHistory from '../../utils/chromeHistory';
 import { FeatureFlagsProvider } from '../FeatureFlags';
 import ScalprumRoot from './ScalprumRoot';
 import SegmentProvider from '../../analytics/SegmentProvider';
-import { ITLess, chunkLoadErrorRefreshKey } from '../../utils/common';
+import { ITLess, chunkLoadErrorRefreshKey, getEnv } from '../../utils/common';
+import { routerRehearsalFlags } from '../../chrome/router-rehearsal';
 import { lazyWithRetry } from '../../utils/chunkLoadErrorUtils';
 import useUserSSOScopes from '../../hooks/useUserSSOScopes';
 import { DeepRequired } from 'utility-types';
@@ -46,7 +47,10 @@ const RootApp = memo(() => {
   }, [activeModule]);
 
   return (
-    <HistoryRouter history={chromeHistory as unknown as HistoryRouterProps['history']}>
+    <HistoryRouter
+      history={chromeHistory as unknown as HistoryRouterProps['history']}
+      future={routerRehearsalFlags(process.env.CHROME_ROUTER_REHEARSAL, getEnv())}
+    >
       <FeatureFlagsProvider>
         <SegmentProvider>
           <VisibleBundlesInitializer />

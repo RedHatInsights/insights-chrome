@@ -16,7 +16,6 @@ import { FlagTagsFilter } from '../../@types/types';
 import { createChromeContext } from '../../chrome/create-chrome';
 import Navigation from '../Navigation';
 import ChromeFooter from '../Footer/Footer';
-import updateSharedScope from '../../chrome/update-shared-scope';
 import useBundleVisitDetection from '../../hooks/useBundleVisitDetection';
 import chromeApiWrapper from './chromeApiWrapper';
 import { ITLess, LIGHTWELL_PATH } from '../../utils/common';
@@ -164,8 +163,6 @@ const ChromeApiRoot = ({ config }: ChromeApiRootProps) => {
   usePf5Styles();
 
   useEffect(() => {
-    // prepare webpack module sharing scope overrides
-    updateSharedScope();
     const unregister = chromeHistory.listen(historyListener);
     return () => {
       if (typeof unregister === 'function') {
