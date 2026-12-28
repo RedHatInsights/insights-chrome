@@ -1,5 +1,6 @@
+import { PDFRequestOptions } from '@redhat-cloud-services/types';
 import axios from 'axios';
-import { pollStatus } from './requestPdf';
+import requestPdf, { pollStatus } from './requestPdf';
 
 jest.mock('axios');
 const mockedAxios = axios as jest.Mocked<typeof axios>;
@@ -154,6 +155,48 @@ describe('pollStatus', () => {
       await advancePolls();
       await assertion;
       expect(mockedAxios.get).toHaveBeenCalledTimes(1);
+    });
+  });
+});
+
+describe('requestPdf', () => {
+  const payload = { manifestLocation: '/apps/foo/fed-mods.json', scope: 'foo', module: './PdfTemplate' };
+  const getRefreshToken = jest.fn().mockResolvedValue('refresh-token');
+
+  // Runs the request to completion and returns the payload sent to the generator.
+  const createdPayload = async (requested: unknown, locale: string) => {
+    const request = requestPdf({ payload: requested } as PDFRequestOptions, getRefreshToken, locale);
+    await advancePolls();
+    await request;
+    return mockedAxios.post.mock.calls[0][1];
+  };
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    mockedAxios.post.mockReset().mockResolvedValue({ data: { statusID: STATUS_ID } });
+    mockedAxios.get.mockReset().mockResolvedValue(generatedResponse);
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, blob: async () => new Blob() });
+    window.URL.createObjectURL = jest.fn().mockReturnValue('#report');
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('sends the console locale with the payload', async () => {
+    await expect(createdPayload(payload, 'fr')).resolves.toEqual({ payload: { ...payload, locale: 'fr' } });
+  });
+
+  it('keeps a locale set by the caller', async () => {
+    await expect(createdPayload({ ...payload, locale: 'ja' }, 'fr')).resolves.toEqual({ payload: { ...payload, locale: 'ja' } });
+  });
+
+  it('adds the locale to every payload in a list', async () => {
+    await expect(createdPayload([payload, { ...payload, locale: 'ja' }], 'fr')).resolves.toEqual({
+      payload: [
+        { ...payload, locale: 'fr' },
+        { ...payload, locale: 'ja' },
+      ],
     });
   });
 });
