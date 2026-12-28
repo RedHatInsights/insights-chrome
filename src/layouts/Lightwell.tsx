@@ -16,7 +16,6 @@ import DrawerPanel from '../components/NotificationsDrawer/DrawerPanelContent';
 import useLightwellRouteSetup from '../hooks/useLightwellRouteSetup';
 import Breadcrumbs from '../components/Breadcrumbs/Breadcrumbs';
 import LightwellNavigation from '../components/Navigation/LightwellNavigation';
-import { withHorizontalSubnav } from './layoutUtils';
 import './Lightwell.scss';
 
 const LIGHTWELL_EXPERIENCE_REMOTE = {
@@ -86,7 +85,7 @@ const Lightwell = ({ Footer }: LightwellProps) => {
         isPlain
         sidebar={null}
         onPageResize={null}
-        masthead={withHorizontalSubnav(
+        masthead={
           <Masthead className="chr-c-masthead" display={{ default: 'inline' }}>
             <Header
               breadcrumbsProps={{ hideNav: true }}
@@ -102,15 +101,17 @@ const Lightwell = ({ Footer }: LightwellProps) => {
                 },
               }}
             />
-          </Masthead>,
-          <LightwellNavigation />
-        )}
+          </Masthead>
+        }
         {...(isDrawerEnabled && {
           onNotificationDrawerExpand: focusDrawer,
           notificationDrawer: <DrawerPanel ref={drawerPanelRef} toggleDrawer={toggleDrawer} />,
           isNotificationDrawerExpanded: isNotificationsDrawerExpanded,
         })}
       >
+        <div className="chr-c-page-subnav">
+          <LightwellNavigation />
+        </div>
         <ToolbarGroup className="chr-c-breadcrumbs__group">
           <Breadcrumbs />
         </ToolbarGroup>

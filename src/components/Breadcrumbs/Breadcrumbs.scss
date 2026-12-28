@@ -1,0 +1,22 @@
+// Values are CSS variables so layouts can adjust spacing without !important.
+// Defaults match the previous utility classes exactly.
+.chr-c-breadcrumbs {
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    // Layouts that render a favorites toggle can reserve its height so the row
+    // doesn't grow when breadcrumb segments resolve after first paint.
+    min-block-size: var(--chr-c-breadcrumbs--min-block-size, auto);
+    align-items: var(--chr-c-breadcrumbs--align-items, stretch);
+    padding-block: var(--chr-c-breadcrumbs--row-padding-block-start, var(--pf-t--global--spacer--sm)) var(--chr-c-breadcrumbs--row-padding-block-end, 0);
+    padding-inline: var(--chr-c-breadcrumbs--row-padding-inline-start, var(--pf-t--global--spacer--lg)) var(--chr-c-breadcrumbs--row-padding-inline-end, 0);
+  }
+
+  &__list {
+    padding-block-start: var(--chr-c-breadcrumbs--list-padding-block-start, var(--pf-t--global--spacer--sm));
+  }
+
+  &__item {
+    padding-block-end: var(--chr-c-breadcrumbs--item-padding-block-end, var(--pf-t--global--spacer--sm));
+  }
+}
