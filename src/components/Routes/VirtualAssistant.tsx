@@ -9,6 +9,7 @@ import { notificationDrawerExpandedAtom } from '../../state/atoms/notificationDr
 import { drawerPanelContentAtom } from '../../state/atoms/drawerPanelContentAtom';
 import './virtual-assistant.scss';
 import SilentErrorBoundary from './SilentErrorBoundary';
+import { HideDuringStandalone } from './StandaloneFullscreenHost';
 
 const flaggedRoutes: { [flagName: string]: string } = {
   'platform.va.openshift.insights': '/openshift/insights/*',
@@ -68,11 +69,13 @@ const VirtualAssistant = () => {
   };
 
   return (
-    <SilentErrorBoundary>
-      <div className="virtualAssistant astro__virtual-assistant pf-v6-u-mr-xs">
-        <ScalprumComponent {...virtualAssistantProps} />
-      </div>
-    </SilentErrorBoundary>
+    <HideDuringStandalone>
+      <SilentErrorBoundary>
+        <div className="virtualAssistant astro__virtual-assistant pf-v6-u-mr-xs">
+          <ScalprumComponent {...virtualAssistantProps} />
+        </div>
+      </SilentErrorBoundary>
+    </HideDuringStandalone>
   );
 };
 

@@ -7,3 +7,9 @@
   flex: 1 1 auto;
   min-height: 0;
 }
+
+// Keep the Help panel mounted (including search and filters), while hiding only
+// the embedded Astro instance behind the standalone fullscreen assistant.
+.learningResources--standalone .virtualAssistant {
+  display: none;
+}
