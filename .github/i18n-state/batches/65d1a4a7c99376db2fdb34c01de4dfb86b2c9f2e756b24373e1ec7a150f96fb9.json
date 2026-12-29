@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "65d1a4a7c99376db2fdb34c01de4dfb86b2c9f2e756b24373e1ec7a150f96fb9",
-  "phase": "ready",
+  "phase": "completed",
   "repository": "RedHatInsights/insights-chrome",
   "baseRef": "master",
   "sourceCommit": "62c1da639886705052628686c5ab385cd959c298",
@@ -280,7 +280,9 @@
       "pullRequestAssignees": [
         "catastrophe-brandon",
         "petrsimon"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ja": {
       "phase": "pr-created",
@@ -316,7 +318,9 @@
       "pullRequestAssignees": [
         "catastrophe-brandon",
         "petrsimon"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "zh_cn": {
       "phase": "pr-created",
