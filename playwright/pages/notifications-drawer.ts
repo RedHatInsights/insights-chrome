@@ -16,29 +16,29 @@ export class NotificationsDrawer {
   /** Opens the drawer and waits for its heading and panel to render. */
   async open(): Promise<void> {
     await this.page.getByRole('button', { name: 'Notifications' }).click();
-    await expect(this.page.getByRole('heading', { name: 'Notifications' })).toBeVisible();
+    await expect(this.drawer.getByRole('heading', { name: 'Notifications', exact: true })).toBeVisible();
     await expect(this.drawer).toBeVisible();
   }
 
   /** Asserts the drawer's empty state has explanatory copy. */
   async assertEmptyState(): Promise<void> {
-    const heading = this.page.getByRole('heading', { name: 'No notifications found' });
-    await expect(heading).toBeVisible();
-    const emptyStateText = await heading.locator('xpath=../..').innerText();
-    expect(emptyStateText.trim().length).toBeGreaterThan('No notifications found'.length);
+    // PatternFly's EmptyState also wraps the remote's Title in a heading.
+    await expect(this.drawer.getByRole('heading', { name: 'No notifications found', level: 4, exact: true })).toBeVisible();
+    await expect(this.drawer.getByText('There are currently no notifications for you.', { exact: true })).toBeVisible();
   }
 
   /** Clicks an empty-state link by its accessible name. */
   async clickEmptyStateLink(name: RegExp): Promise<void> {
-    const link = this.page.getByRole('link', { name });
+    const link = this.drawer.getByRole('link', { name });
     await expect(link).toBeVisible({ timeout: NotificationsDrawer.LOAD_TIMEOUT });
     await link.click();
   }
 
   /** Asserts an empty-state link is visible but unavailable to this persona. */
   async expectEmptyStateLinkDisabled(name: RegExp): Promise<void> {
-    await expect(this.page.getByRole('link', { name })).toBeVisible({ timeout: NotificationsDrawer.LOAD_TIMEOUT });
-    await expect(this.page.getByRole('link', { name })).toBeDisabled();
+    const link = this.drawer.getByRole('link', { name });
+    await expect(link).toBeVisible({ timeout: NotificationsDrawer.LOAD_TIMEOUT });
+    await expect(link).toBeDisabled();
   }
 
   /** Returns a notification row by its accessible title. */
