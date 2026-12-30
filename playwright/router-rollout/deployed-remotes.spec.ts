@@ -93,25 +93,28 @@ test('RBAC Roles → Members supports Back and canceling Add member without savi
   const { groupPath } = rollout.rbac;
   await openInMode(page, `${groupPath}/roles`, baseURL, rollout.channel);
   const roles = page.getByRole('tab', { name: 'Roles', exact: true });
-  const rolesTable = page.getByRole('table', { name: 'Roles', exact: true });
-  await expect(rolesTable).toBeVisible();
+  const rolesGrid = page.getByRole('grid', { name: 'Roles', exact: true });
+  const roleRowAction = rolesGrid.getByRole('button', { name: /^Actions for role / }).first();
+  // TableView's loading skeleton also has the same named grid.
+  await expect(roleRowAction).toBeVisible();
   await expect(roles).toHaveAttribute('aria-selected', 'true');
   await expectPath(page, `${groupPath}/roles`, baseURL);
   const sameDocument = await markDocument(page);
-  const members = page.getByRole('table', { name: 'Group members table' });
+  const membersGrid = page.getByRole('grid', { name: 'Group members table', exact: true });
+  const memberRowAction = membersGrid.getByRole('button', { name: /^Actions for / }).first();
   const openMembers = async () => {
     await page.getByRole('tab', { name: 'Members', exact: true }).click();
     await expectPath(page, `${groupPath}/members`, baseURL);
-    await expect(members).toBeVisible();
-    await expect(rolesTable).toBeHidden();
+    await expect(memberRowAction).toBeVisible();
+    await expect(rolesGrid).toBeHidden();
     await sameDocument();
   };
   await openMembers();
   await page.goBack();
   await expectPath(page, `${groupPath}/roles`, baseURL);
   await expect(roles).toHaveAttribute('aria-selected', 'true');
-  await expect(members).toBeHidden();
-  await expect(rolesTable).toBeVisible();
+  await expect(membersGrid).toBeHidden();
+  await expect(roleRowAction).toBeVisible();
   await sameDocument();
 
   // The modal and its cancellation both push entries. They would change the
@@ -123,22 +126,23 @@ test('RBAC Roles → Members supports Back and canceling Add member without savi
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expectPath(page, `${groupPath}/members`, baseURL);
   await expect(dialog).toBeHidden();
-  await expect(members).toBeVisible();
+  await expect(memberRowAction).toBeVisible();
   await sameDocument();
   await verify();
 });
 
 test('the Notifications drawer cold-loads and its preference link opens the destination view', async ({ page, baseURL, rollout }) => {
-  const verify = observeAssets(page, baseURL, rollout.asset, rollout.notifications.asset);
-  await openInMode(page, rollout.notifications.start, baseURL, rollout.channel);
+  const { notifications } = rollout;
+  const verify = observeAssets(page, baseURL, rollout.asset, notifications.asset, notifications.preferencesAsset);
+  await openInMode(page, notifications.start, baseURL, rollout.channel);
   const drawer = new NotificationsDrawer(page);
   await drawer.open();
   await drawer.assertEmptyState();
-  await expectPath(page, rollout.notifications.start, baseURL);
+  await expectPath(page, notifications.start, baseURL);
   const sameDocument = await markDocument(page);
   await drawer.clickEmptyStateLink(/notification preferences/i);
-  await expectPath(page, rollout.notifications.preferencesPath, baseURL);
-  await expect(page.getByRole('heading', { name: rollout.notifications.preferencesHeading, exact: true })).toBeVisible();
+  await expectPath(page, notifications.preferencesPath, baseURL);
+  await expect(page.getByRole('heading', { name: notifications.preferencesHeading, exact: true })).toBeVisible();
   await sameDocument();
   await verify();
 });

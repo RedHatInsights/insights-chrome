@@ -10,7 +10,7 @@ type Journey = { start: string; linkName: string; destination: string; destinati
 export type VulnerabilityJourney = Journey & { destinationQuery: Record<string, string>; detailText: string };
 type Remotes = {
   rbac: { groupPath: string; asset: Asset };
-  notifications: { start: string; preferencesPath: string; preferencesHeading: string; asset: Asset };
+  notifications: { start: string; preferencesPath: string; preferencesHeading: string; asset: Asset; preferencesAsset: Asset };
   vulnerability: VulnerabilityJourney;
   v7BuiltRemote: Journey & { builtWithRouter: string; buildRef: string };
 };
@@ -117,6 +117,7 @@ function readRemotes(value: unknown, channel: Channel): Remotes {
   ) {
     throw new Error(`${channel}: supply the Notifications start, preferences target and exact entry.`);
   }
+  if (!isAsset(notifications.preferencesAsset)) throw new Error(`${channel}: supply a valid User Preferences entry.`);
   if (normalizePathname(notifications.start) === normalizePathname(notifications.preferencesPath)) {
     throw new Error(`${channel}: Notifications start must differ from its preferences target.`);
   }
@@ -146,8 +147,8 @@ function readRemotes(value: unknown, channel: Channel): Remotes {
   ) {
     throw new Error(`${channel}: supply a verified deployed v7-built remote with its build reference, router version and exact entry.`);
   }
-  const assets = [rbac.asset, notifications.asset, vulnerability.asset, v7BuiltRemote.asset];
-  if (new Set(assets.map(({ path }) => path)).size !== assets.length) throw new Error(`${channel}: require distinct entries for each of the four remotes.`);
+  const assets = [rbac.asset, notifications.asset, notifications.preferencesAsset, vulnerability.asset, v7BuiltRemote.asset];
+  if (new Set(assets.map(({ path }) => path)).size !== assets.length) throw new Error(`${channel}: require distinct remote entry paths.`);
   return { rbac, notifications, vulnerability, v7BuiltRemote } as Remotes;
 }
 
@@ -172,6 +173,12 @@ export function loadRolloutMatrix(file: string | undefined): Pairing[] {
     throw new Error('Require distinct stage origins, image digests, and Chrome bootstrap bytes for candidate and rollback.');
   }
   const shared = { stable: readRemotes(remotes.stable, 'stable'), preview: readRemotes(remotes.preview, 'preview') };
+  for (const channel of channels) {
+    const { path } = shared[channel].notifications.preferencesAsset;
+    if (path === candidate.asset.path || path === rollback.asset.path) {
+      throw new Error(`${channel}: User Preferences entry must not reuse a Chrome bootstrap path.`);
+    }
+  }
   return roles.flatMap((role) => {
     const host = role === 'candidate' ? candidate : rollback;
     return channels.map((channel) => ({ ...shared[channel], ...host, role, channel, storageState: host.storageState[channel] }));

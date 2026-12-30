@@ -18,7 +18,13 @@ function setup(t: TestContext) {
   const start = '/insights/vulnerability/cves';
   const remotes = {
     rbac: { groupPath: '/iam/user-access/groups/detail/fixture', asset: asset('rbac') },
-    notifications: { start: '/', preferencesPath: '/user-preferences/notifications', preferencesHeading: 'Preferences', asset: asset('notifications') },
+    notifications: {
+      start: '/',
+      preferencesPath: '/user-preferences/notifications',
+      preferencesHeading: 'Preferences',
+      asset: asset('notifications'),
+      preferencesAsset: asset('user-preferences'),
+    },
     vulnerability: {
       start,
       linkName: cve,
@@ -62,6 +68,8 @@ test('requires input and produces exactly four pairings with identical remote as
   );
   assert.deepEqual(runs[0].vulnerability.asset, runs[2].vulnerability.asset);
   assert.deepEqual(runs[1].v7BuiltRemote.asset, runs[3].v7BuiltRemote.asset);
+  assert.deepEqual(runs[0].notifications.preferencesAsset, runs[2].notifications.preferencesAsset);
+  assert.deepEqual(runs[1].notifications.preferencesAsset, runs[3].notifications.preferencesAsset);
 });
 
 test('does not accept production, loopback, or a reused host or artifact', (t) => {
@@ -105,6 +113,23 @@ test('requires a distinct Notifications start and destination even with a traili
 
   notifications.start = '/';
   notifications.preferencesPath = destination + '/';
+  assert.equal(load().length, 4);
+});
+
+test('requires its own valid User Preferences asset in both modes', (t) => {
+  const { value, load } = setup(t);
+  const notifications = value.remotes.preview.notifications;
+  const approvedAsset = notifications.preferencesAsset;
+
+  Reflect.deleteProperty(notifications, 'preferencesAsset');
+  assert.throws(load, /preview: supply a valid User Preferences entry/);
+  notifications.preferencesAsset = { ...approvedAsset, sha256: 'not-a-digest' };
+  assert.throws(load, /preview: supply a valid User Preferences entry/);
+  notifications.preferencesAsset = { ...approvedAsset, path: notifications.asset.path };
+  assert.throws(load, /preview: require distinct remote entry paths/);
+  notifications.preferencesAsset = { ...approvedAsset, path: value.hosts.rollback.asset.path };
+  assert.throws(load, /preview: User Preferences entry must not reuse a Chrome bootstrap path/);
+  notifications.preferencesAsset = approvedAsset;
   assert.equal(load().length, 4);
 });
 
