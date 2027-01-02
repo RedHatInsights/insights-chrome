@@ -219,7 +219,7 @@ spec:
             limits:
               cpu: "2"
               memory: "4Gi"
-          image: registry.access.redhat.com/ubi10/nodejs-24:latest@sha256:9d0c097fcb792e9f95dbef720bdfd4bd1e47b882bc9bb2439fbd8eddb7f7b18f
+          image: registry.access.redhat.com/ubi10/nodejs-24:latest@sha256:90e576f33c99940fcda8ff758b01ae5a728fe8e6c09437c2243bc304c406a82e
           script: |
             #!/bin/bash
             set -ex
