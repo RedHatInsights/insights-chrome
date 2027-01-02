@@ -212,7 +212,7 @@ spec:
           - use
           - $(params.SOURCE_ARTIFACT)=/var/workdir
           computeResources: {}
-          image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:b60c24ccd6df949b905739b36f4664a5a7571ca0d15436b1798612c485d7970b
+          image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:93b6ffeaeb9d11e0deeb06c288ce68c8b85f982eb3c2ba361e107068d6685d54
           name: use-trusted-artifact
         - name: unit-tests
           computeResources:
@@ -271,7 +271,7 @@ spec:
           - use
           - $(params.SOURCE_ARTIFACT)=/var/workdir
           computeResources: {}
-          image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:b60c24ccd6df949b905739b36f4664a5a7571ca0d15436b1798612c485d7970b
+          image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:93b6ffeaeb9d11e0deeb06c288ce68c8b85f982eb3c2ba361e107068d6685d54
           name: use-trusted-artifact
           env:
           - name: HOME
@@ -383,7 +383,7 @@ spec:
           - use
           - $(params.SOURCE_ARTIFACT)=/var/workdir
           computeResources: {}
-          image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:b60c24ccd6df949b905739b36f4664a5a7571ca0d15436b1798612c485d7970b
+          image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:93b6ffeaeb9d11e0deeb06c288ce68c8b85f982eb3c2ba361e107068d6685d54
           name: use-trusted-artifact
         - name: caddy-config-tests
           computeResources: {}
